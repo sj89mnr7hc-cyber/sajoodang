@@ -2318,7 +2318,7 @@ function sinsalDeepContent(ctx){
       '<div class="md-cell"><span class="t">행운의 색</span><span class="v">'+ELEM[lack].k+' 계열 — '+colorList(lack)+'</span></div>'+
       '<div class="md-cell"><span class="t">피할 색</span><span class="v">'+colorList(over)+'의 쨍한 톤</span></div>'+
       '<div class="md-cell"><span class="t">방향·숫자</span><span class="v">'+ELEM[lack].dir+' · '+ELEM[lack].num+'</span></div>'+
-      '<div class="md-cell"><span class="t">채우는 행동</span><span class="v">'+ELEM[lack].boost.split(",").slice(0,2).join(" · ")+'</span></div>'+
+      '<div class="md-cell"><span class="t">채우는 행동</span><span class="v">'+ELEM[lack].boost.split(/,\s*/).slice(0,2).join(" · ")+'</span></div>'+
       '<div class="md-cell"><span class="t">쓰는 행동</span><span class="v">'+ELEM[over].act+'</span></div>'+
       '<div class="md-cell"><span class="t">한 줄 처방</span><span class="v">'+remapTip((worstRel(ctx)||{kind:""}).kind)+'</span></div>'+
     '</div>'+
@@ -2615,7 +2615,7 @@ function summaryText(ctx){
   lines.push("■ 06 신살·합충형파해 & 개운 처방");
   lines.push("신살: "+allSinsal(ctx).slice(0,6).map(function(s){ return s.name+(s.pos.length?"("+s.pos.join("·")+")":""); }).join(", "));
   lines.push("관계: "+(ctx.rel.length? uniqList(ctx.rel.map(function(r){ return BRANCHES[r.a]+BRANCHES[r.b]+r.kind; })).join(", ") : "흉한 관계선 없음"));
-  lines.push("개운: 행운 색 "+ELEM[ctx.lackEl].k+" 계열("+colorList(ctx.lackEl)+") · 방향 "+ELEM[ctx.lackEl].dir+" · 처방 "+ELEM[ctx.lackEl].boost.split(",").slice(0,2).join(", "));
+  lines.push("개운: 행운 색 "+ELEM[ctx.lackEl].k+" 계열("+colorList(ctx.lackEl)+") · 방향 "+ELEM[ctx.lackEl].dir+" · 처방 "+ELEM[ctx.lackEl].boost.split(/,\s*/).slice(0,2).join(", "));
   lines.push("");
   lines.push("※ 전통 만세력 해석 · 재미와 참고용");
   return lines.join("\n");
