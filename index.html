@@ -2154,6 +2154,12 @@ function yearOverall(ctx, year){
   y.overall=Math.round(y.score*0.55 + avg*0.45);
   return y;
 }
+/* 가장 낮은 달 — 동점이면 달력에서 이른 달(그래프 표시와 동일 규칙) */
+function worstMonth(ms){
+  return ms.reduce(function(a,x){
+    return (x.score<a.score || (x.score===a.score && x.m<a.m)) ? x : a;
+  });
+}
 function luckLabel(score){
   if(score>=80) return "최상";
   if(score>=68) return "좋음";
@@ -2198,7 +2204,7 @@ function timingSummaryHTML(ctx){
   var ms=monthLuckOf(ctx, year);
   var sorted=ms.slice().sort(function(a,b){ return b.score-a.score; });
   var top2=sorted.slice(0,2).sort(function(a,b){ return a.m-b.m; });
-  var low1=sorted[sorted.length-1];
+  var low1=worstMonth(ms);
   var years=[year-1,year,year+1,year+2,year+3].map(function(y){ return yearOverall(ctx, y); });
   var bestY=years.slice().sort(function(a,b){ return b.overall-a.overall; })[0];
   var curDw=ctx.daewoon.current>=0 ? ctx.daewoon.items[ctx.daewoon.current] : ctx.daewoon.items[0];
@@ -2286,7 +2292,7 @@ function sinsalDeepContent(ctx){
   var y28=ctx.seuns.filter(function(s){ return s.year===2028; })[0];
   var ms=monthLuckOf(ctx,reportYear());
   var top2=ms.slice().sort(function(a,b){ return b.score-a.score; }).slice(0,2);
-  var low1=ms.slice().sort(function(a,b){ return b.score-a.score; })[ms.length-1];
+  var low1=worstMonth(ms);
   var bestY=[reportYear()-1,reportYear(),reportYear()+1,reportYear()+2,reportYear()+3].map(function(y){ return yearOverall(ctx,y); })
     .sort(function(a,b){ return b.overall-a.overall; })[0];
 
