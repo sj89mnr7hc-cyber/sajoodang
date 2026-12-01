@@ -168,7 +168,7 @@ select{
 .date-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 /* iOS Safari는 글자가 16px보다 작은 입력칸에 포커스하면 화면을 확대하므로 16px 고정 */
 input[type=text].date-in,#name{font-size:16px}
-#direct-name,#direct-year,#direct-month,#direct-day{font-size:16px}
+#direct-code{font-size:17px}
 .date-row input{
   text-align:center;padding-left:8px;padding-right:8px;letter-spacing:.04em;
   font-variant-numeric:tabular-nums;
@@ -499,9 +499,11 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
 input.code-in{
   width:100%;min-width:0;padding:13px 12px;border:1px solid var(--line-2);border-radius:13px;background:#fff;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
-  font-size:21px;font-weight:700;letter-spacing:.34em;text-align:center;text-transform:uppercase;color:var(--ink)
+  font-size:19px;font-weight:700;letter-spacing:.14em;text-align:center;text-transform:uppercase;color:var(--ink)
 }
-.code-in::placeholder{color:#CFC5B6;letter-spacing:.34em;font-weight:600}
+/* 12자리 코드(XXXX-XXXX-XXXX) — 작은 화면에서도 한 줄에 들어가게 */
+input.code-in.code-in-12{font-size:17px;letter-spacing:.10em;padding-left:.10em}
+.code-in::placeholder{color:#CFC5B6;letter-spacing:.10em;font-weight:600}
 .code-in.invalid{border-color:var(--terra);background:#FDF3F0}
 .code-in:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,107,59,.13)}
 .code-row .btn-primary{padding:15px 12px;font-size:15px;border-radius:13px}
@@ -528,10 +530,11 @@ body.viewing-admin .price-pill{display:none}
 .admin-result-k{margin:0;font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
 .admin-code{
   margin:6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
-  font-size:34px;font-weight:800;letter-spacing:.16em;color:var(--ink);word-break:break-all
+  font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--ink);word-break:break-all
 }
-.admin-who{margin:5px 0 0;font-size:12px;color:var(--ink3)}
-@media(max-width:420px){ .admin-code{font-size:29px;letter-spacing:.11em} }
+.admin-who{margin:5px 0 0;font-size:12px;color:var(--ink3);line-height:1.6}
+#admin-hour,#admin-tz{width:100%}
+@media(max-width:420px){ .admin-code{font-size:22px;letter-spacing:.05em} }
 .admin-sep{margin:18px 0 0;padding-top:15px;border-top:1px dashed var(--line-2)}
 .admin-history{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}
 .admin-history li{
@@ -776,7 +779,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
 
       <div class="pay-notice" id="pay-notice">
         <span>💬</span>
-        <div>4,900원 송금 후 아래 오픈채팅으로 입금자명과 생년월일을 보내주시면 전용 열람 코드를 바로 보내드립니다.</div>
+        <div>4,900원 송금 후 아래 오픈채팅으로 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 열람 코드를 바로 보내드립니다.</div>
       </div>
 
       <a class="btn-kakao" id="btn-kakao" href="https://open.kakao.com/o/s0vagvZi" target="_blank" rel="noopener">
@@ -785,22 +788,22 @@ body.viewing-pay .topbar{padding-bottom:4px}
       <p class="pay-delay" id="pay-delay">입금 확인 및 전용 코드 발급에는 다소 시간이 걸릴 수 있습니다. (최대 24시간 이내 발송)</p>
 
       <div class="pay-code">
-        <div class="pay-code-head">전용 열람 코드 <small>6자리 · 입금 확인 후 받은 코드</small></div>
+        <div class="pay-code-head">전용 열람 코드 <small>12자리 · 입금 확인 후 받은 코드</small></div>
         <div class="code-row">
-          <input id="code-input" class="code-in" type="text" maxlength="6" inputmode="text" autocomplete="off"
-                 autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="A7K9M2"
-                 aria-label="전용 열람 코드 6자리">
+          <input id="code-input" class="code-in code-in-12" type="text" maxlength="14" inputmode="text" autocomplete="off"
+                 autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX"
+                 aria-label="전용 열람 코드 12자리">
           <button type="button" class="btn-primary" id="btn-code-open">코드 확인하고 리포트 열기</button>
         </div>
         <p class="code-msg" id="code-msg" role="alert" hidden></p>
-        <p class="code-help">코드는 이름·생년월일마다 다르게 발급됩니다.</p>
+        <p class="code-help">코드 한 줄에 생년월일·성별·태어난 시간이 담겨 있습니다. 코드만 넣으면 바로 열립니다.</p>
       </div>
 
       <div class="pay-actions">
         <button type="button" class="btn-ghost" id="btn-pay-back">정보 다시 수정하기</button>
       </div>
     </div>
-    <p class="disclaimer">입금 확인과 전용 열람 코드 발송은 판매자가 직접 합니다.<br>코드는 입력하신 이름·생년월일에 맞춰 하나만 발급됩니다.</p>
+    <p class="disclaimer">입금 확인과 전용 열람 코드 발송은 판매자가 직접 합니다.<br>코드는 손님마다 하나씩, 받은 코드 한 줄로 리포트가 열립니다.</p>
   </section>
 
   <!-- ───────── 코드 발급기 (관리자 · ?admin=1) ───────── -->
@@ -811,7 +814,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
         <span class="num">ADMIN</span>
         <div class="grow">
           <h2>사주당 코드 발급기</h2>
-          <p>손님 이름과 생년월일로 전용 열람 코드를 발급합니다.</p>
+          <p>손님 정보를 넣으면 그 손님 전용 12자리 열람 코드가 나옵니다.</p>
         </div>
       </div>
 
@@ -828,8 +831,16 @@ body.viewing-pay .topbar{padding-bottom:4px}
 
       <div id="admin-body" hidden>
         <div class="field">
-          <label for="admin-name">손님 이름 <span class="req">필수</span></label>
+          <label for="admin-name">손님 이름 <span class="opt">선택</span></label>
           <input id="admin-name" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next">
+          <p class="hint">안내 문구의 호칭에만 씁니다. 비우면 ‘고객 님’으로 나갑니다.</p>
+        </div>
+        <div class="field">
+          <span class="label">성별</span>
+          <div class="seg" role="group" aria-label="성별">
+            <button type="button" class="seg-btn" data-agender="여성" aria-pressed="true">여성</button>
+            <button type="button" class="seg-btn" data-agender="남성" aria-pressed="false">남성</button>
+          </div>
         </div>
         <div class="field">
           <label for="admin-birth">생년월일 <span class="opt">양력 8자리</span></label>
@@ -837,6 +848,33 @@ body.viewing-pay .topbar{padding-bottom:4px}
                  placeholder="19940517" autocomplete="off" enterkeyhint="done" aria-describedby="admin-birth-hint">
           <p class="hint" id="admin-birth-hint">예: 1994년 5월 17일 → 19940517</p>
           <p class="code-msg" id="admin-issue-msg" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="admin-hour">태어난 시간</label>
+          <select id="admin-hour" aria-label="태어난 시간">
+            <option value="unknown" selected>시간 모름</option>
+            <option value="0">자시 子時 · 밤 11시~새벽 1시</option>
+            <option value="1">축시 丑時 · 새벽 1~3시</option>
+            <option value="2">인시 寅時 · 새벽 3~5시</option>
+            <option value="3">묘시 卯時 · 새벽 5~7시</option>
+            <option value="4">진시 辰時 · 아침 7~9시</option>
+            <option value="5">사시 巳時 · 오전 9~11시</option>
+            <option value="6">오시 午時 · 오전 11시~오후 1시</option>
+            <option value="7">미시 未時 · 오후 1~3시</option>
+            <option value="8">신시 申時 · 오후 3~5시</option>
+            <option value="9">유시 酉時 · 오후 5~7시</option>
+            <option value="10">술시 戌時 · 저녁 7~9시</option>
+            <option value="11">해시 亥時 · 밤 9~11시</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="label">표준시 보정</span>
+          <label class="check" for="admin-tz">
+            <input type="checkbox" id="admin-tz">
+            <span>한국 표준시 보정 (-30분)
+              <em>1954~1961년 출생, 또는 절입·시 경계에 걸친 시간일 때 켜세요</em>
+            </span>
+          </label>
         </div>
         <button type="button" class="btn-primary" id="btn-admin-issue">전용 열람 코드 발급</button>
 
@@ -890,70 +928,23 @@ body.viewing-pay .topbar{padding-bottom:4px}
       <span class="num">CODE</span>
       <div class="grow">
         <h2 id="direct-title">전용 열람 코드로 바로 열기</h2>
-        <p>카톡으로 받은 6자리 코드를 넣으면 결제 안내를 거치지 않고 리포트가 열립니다.</p>
+        <p>카톡으로 받은 12자리 코드를 붙여 넣으면 결제 안내를 거치지 않고 리포트가 열립니다.</p>
       </div>
-    </div>
-
-    <div class="field" id="direct-field-name">
-      <label for="direct-name">이름 <span class="req">필수</span></label>
-      <input id="direct-name" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next">
-      <p class="field-msg" id="direct-name-msg" hidden></p>
-    </div>
-
-    <div class="field">
-      <span class="label">성별</span>
-      <div class="seg" role="group" aria-label="성별">
-        <button type="button" class="seg-btn" data-dgender="여성" aria-pressed="true">여성</button>
-        <button type="button" class="seg-btn" data-dgender="남성" aria-pressed="false">남성</button>
-      </div>
-    </div>
-
-    <div class="field" id="direct-field-date">
-      <span class="label" id="direct-date-label">생년월일 <span class="opt">양력</span></span>
-      <div class="date-row" role="group" aria-labelledby="direct-date-label">
-        <input id="direct-year" class="date-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4"
-               placeholder="1999" aria-label="태어난 연도 4자리" autocomplete="off" enterkeyhint="next">
-        <input id="direct-month" class="date-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2"
-               placeholder="1~12" aria-label="태어난 월" autocomplete="off" enterkeyhint="next">
-        <input id="direct-day" class="date-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2"
-               placeholder="1~31" aria-label="태어난 일" autocomplete="off" enterkeyhint="done">
-      </div>
-      <p class="field-msg" id="direct-date-msg" hidden></p>
-    </div>
-
-    <div class="field">
-      <label for="direct-hour">태어난 시간</label>
-      <select id="direct-hour" aria-label="태어난 시간">
-        <option value="unknown" selected>시간 모름</option>
-        <option value="0">자시 子時 · 밤 11시~새벽 1시</option>
-        <option value="1">축시 丑時 · 새벽 1~3시</option>
-        <option value="2">인시 寅時 · 새벽 3~5시</option>
-        <option value="3">묘시 卯時 · 새벽 5~7시</option>
-        <option value="4">진시 辰時 · 아침 7~9시</option>
-        <option value="5">사시 巳時 · 오전 9~11시</option>
-        <option value="6">오시 午時 · 오전 11시~오후 1시</option>
-        <option value="7">미시 未時 · 오후 1~3시</option>
-        <option value="8">신시 申時 · 오후 3~5시</option>
-        <option value="9">유시 酉時 · 오후 5~7시</option>
-        <option value="10">술시 戌時 · 저녁 7~9시</option>
-        <option value="11">해시 亥時 · 밤 9~11시</option>
-      </select>
-      <p class="hint">코드를 받을 때 알려 준 정보와 같아야 합니다. 모르면 ‘시간 모름’ 그대로 두세요.</p>
     </div>
 
     <div class="pay-code">
-      <div class="pay-code-head">전용 열람 코드 <small>6자리 · 카톡으로 받은 코드</small></div>
+      <div class="pay-code-head">전용 열람 코드 <small>12자리 · 카톡으로 받은 코드</small></div>
       <div class="code-row">
-        <input id="direct-code" class="code-in" type="text" maxlength="6" inputmode="text" autocomplete="off"
-               autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="A7K9M2"
-               aria-label="전용 열람 코드 6자리">
+        <input id="direct-code" class="code-in code-in-12" type="text" maxlength="14" inputmode="text" autocomplete="off"
+               autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX"
+               aria-label="전용 열람 코드 12자리">
         <button type="button" class="btn-primary" id="btn-direct-submit">코드 확인하고 리포트 열기</button>
       </div>
       <p class="code-msg" id="direct-code-msg" role="alert" hidden></p>
-      <p class="code-help">코드는 이름·생년월일마다 다르게 발급됩니다.</p>
+      <p class="code-help">코드 한 줄에 생년월일·성별·태어난 시간이 담겨 있어, 따로 입력하지 않아도 됩니다.</p>
     </div>
 
-    <p class="hint" id="direct-prefill-note" hidden>앞서 입력해 둔 정보를 불러왔습니다. 다르면 고쳐 주세요.</p>
+    <p class="hint" id="direct-hint">코드가 열리지 않으면 카톡 오픈채팅으로 받은 코드를 다시 확인해 주세요.</p>
   </div>
 </div>
 
@@ -2607,7 +2598,7 @@ function renderReport(ctx){
 
   /* 헤더 */
   h+='<div class="res-head">'+
-     '<p class="who">'+(ctx.name? esc(ctx.name)+" 님의 사주 리포트" : "당신의 사주 리포트")+"</p>"+
+     '<p class="who">'+(ctx.name? esc(ctx.name)+" 님의 사주 리포트" : "사주당 정밀 사주 리포트")+"</p>"+
      '<p class="meta">양력 '+raw.y+"."+pad2(raw.m)+"."+pad2(raw.d)+" · "+timeTxt+" · "+ctx.gender+
      '<i>|</i>'+ctx.zodiac+"띠<i>|</i>"+ctx.strength+
      (ctx.tzFix?'<i>|</i>표준시 -30분':'')+'</p></div>';
@@ -2702,7 +2693,7 @@ function summaryText(ctx){
   var raw=ctx.raw;
   var order = ctx.timeKnown ? ["시","일","월","연"] : ["일","월","연"];
   var lines=[];
-  lines.push("[사주당] "+(ctx.name? ctx.name+" 님의" : "당신의")+" 사주 리포트");
+  lines.push("[사주당] "+(ctx.name? ctx.name+" 님의" : "정밀")+" 사주 리포트");
   lines.push("양력 "+raw.y+"."+pad2(raw.m)+"."+pad2(raw.d)+" · "+(ctx.timeKnown?HOURS[raw.hourBranch].label.split(" · ")[0]:"시간 모름")+" · "+ctx.gender);
   lines.push("");
   lines.push("■ 명식 ("+order.join(" ")+")");
@@ -2915,11 +2906,15 @@ var PAY={
 var COPY_LABELS={"btn-copy-acct":"계좌번호 복사","btn-copy-acct-raw":"숫자만 복사"};
 
 /* ════════════════════════════════════════════════════════════════
-   전용 열람 코드 — 손님마다 하나, 이름+생년월일이 같으면 늘 같은 코드
-   (SHA-256(이름·생년월일·내부 키) → 32진 문자 6자리)
+   전용 열람 코드 v2 — 코드 한 줄에 사주 정보를 담는다 (XXXX-XXXX-XXXX)
+   60비트 = 정보 25비트 + 서명 35비트 → 안전한 32문자로 5비트씩 12자리
+   정보: 생년(1900~2099)·월·일·성별·태어난 시간(모름 포함)·표준시 보정
+   서명: SECRET_SALT 기반 SHA-256 앞 35비트 → 위조·오타 차단
    ════════════════════════════════════════════════════════════════ */
-var CODE_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   /* 헷갈리는 I O 0 1 제외 */
-var CODE_KEY=[0x3b,0x69,0x3c,0x63,0x60,0x60,0x34,0x35,0x3f,0x32,0x39,0x34,0x2f,0x29,0x60,0x60,0x68,0x6b,0x77,0x6c,0x68,0x6a,0x68,0x60,0x60,0x6b,0x2c,0x77,0x3f,0x3e,0x35,0x39,0x60,0x60,0x3d,0x34,0x3b,0x3e,0x35,0x35,0x30,0x3b,0x29];
+var CODE_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   /* 헷갈리는 I O 0 1 제외 32문자 */
+var CODE_LEN=12, CODE_PAY_BITS=25, CODE_SIG_BITS=35;
+var CODE_YEAR_FIRST=1900, CODE_YEAR_LAST=2099;
+var CODE_KEY=[0x6c,0x6a,0x62,0x6e,0x3e,0x68,0x3f,0x6f,0x38,0x6d,0x3b,0x6b,0x39,0x69,0x3c,0x63,0x60,0x60,0x6c,0x68,0x6a,0x68,0x60,0x60,0x68,0x2c,0x74,0x3f,0x3e,0x35,0x39,0x74,0x3d,0x34,0x3b,0x3e,0x35,0x35,0x30,0x3b,0x29];
 var _codeSalt=null;
 function codeSalt(){
   if(_codeSalt) return _codeSalt;
@@ -3000,39 +2995,91 @@ function normAccessName(v){
   if(s.normalize){ try{ s=s.normalize("NFC"); }catch(e){} }
   return s.replace(/[\s·.\-_'"]/g,"").toLowerCase();
 }
-function accessKey(name,y,m,d){
-  return "SD1|"+normAccessName(name)+"|"+String(y).replace(/\D/g,"")+pad2(+m)+pad2(+d)+"|"+codeSalt();
+
+/* ── 비트 다루기 ─────────────────────────────────── */
+function padBits(v,n){
+  var s=Number(v).toString(2);
+  while(s.length<n) s="0"+s;
+  return s.slice(-n);
 }
-function accessCodeFromBytes(bytes){
+function bitsToInt(s){
+  var v=0;
+  for(var i=0;i<s.length;i++) v=v*2+(s.charAt(i)==="1"?1:0);
+  return v;
+}
+function hourIndex(hb){
+  if(hb===null || hb===undefined || hb==="") return 0;   /* 0 = 시간 모름 */
+  var n=parseInt(hb,10);
+  return (n>=0 && n<=11) ? n+1 : 0;
+}
+function codePayloadBits(o){
+  return padBits(o.y-CODE_YEAR_FIRST,8)+padBits(o.m-1,4)+padBits(o.d-1,5)+
+    (o.gender==="남성"?"1":"0")+padBits(hourIndex(o.hourBranch),4)+(o.tzFix?"1":"0")+"01";
+}
+function codeSigBits(payloadBits){
+  var bytes=sha256Bytes(utf8Bytes("SD2|"+payloadBits+"|"+codeSalt()));
+  var s="";
+  for(var i=0;i<CODE_SIG_BITS;i++) s+=((bytes[Math.floor(i/8)]>>(7-(i%8)))&1)?"1":"0";
+  return s;
+}
+function bitsToCode(bits){
   var out="";
-  for(var i=0;i<6;i++){
-    var v=(bytes[i]^bytes[(i+9)%32]^bytes[(i+21)%32])&31;
-    out+=CODE_ABC.charAt(v);
+  for(var i=0;i<bits.length;i+=5) out+=CODE_ABC.charAt(bitsToInt(bits.substr(i,5)));
+  return out;
+}
+function codeToBits(code){
+  var s="";
+  for(var i=0;i<code.length;i++){
+    var idx=CODE_ABC.indexOf(code.charAt(i));
+    if(idx<0) return null;
+    s+=padBits(idx,5);
+  }
+  return s;
+}
+
+/* 손님 정보 → 12자리 코드 (같은 정보면 늘 같은 코드) */
+function makeAccessCode(o){
+  var pay=codePayloadBits(o);
+  return bitsToCode(pay+codeSigBits(pay));
+}
+function normalizeCodeInput(v){
+  return (v==null?"":String(v)).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,CODE_LEN);
+}
+/* 4자리씩 묶어 보여 준다 (입력 중에도 같은 모양) */
+function groupCode(raw){
+  var out="";
+  for(var i=0;i<raw.length;i++){
+    if(i>0 && i%4===0) out+="-";
+    out+=raw.charAt(i);
   }
   return out;
 }
-function accessCode(name,y,m,d){
-  return accessCodeFromBytes(sha256Bytes(utf8Bytes(accessKey(name,y,m,d))));
+function formatAccessCode(code){
+  return groupCode(normalizeCodeInput(code));
 }
-/* SubtleCrypto 우선, 없으면(비보안 상황·구형 브라우저) 같은 값을 내는 정적 해시 */
-function accessCodeAsync(name,y,m,d){
-  var key=accessKey(name,y,m,d);
-  if(typeof window!=="undefined" && window.crypto && window.crypto.subtle && typeof TextEncoder!=="undefined"){
-    try{
-      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)).then(function(buf){
-        return accessCodeFromBytes(new Uint8Array(buf));
-      })["catch"](function(){ return accessCode(name,y,m,d); });
-    }catch(e){}
-  }
-  return Promise.resolve(accessCode(name,y,m,d));
-}
-function normalizeCodeInput(v){
-  return (v==null?"":String(v)).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
-}
-function codeMatches(name,y,m,d,input){
+/* 코드 → 손님 정보. 12자리가 아니거나 서명·범위가 틀리면 ok:false */
+function parseAccessCode(input){
   var c=normalizeCodeInput(input);
-  return c.length===6 && c===accessCode(name,y,m,d);
+  var bad={ok:false, code:c, pretty:formatAccessCode(c)};
+  if(c.length!==CODE_LEN) return bad;
+  var bits=codeToBits(c);
+  if(!bits) return bad;
+  var pay=bits.slice(0,CODE_PAY_BITS), sig=bits.slice(CODE_PAY_BITS);
+  if(codeSigBits(pay)!==sig) return bad;      /* 위조·오타 차단 */
+  if(pay.slice(23,25)!=="01") return bad;     /* 버전 태그 */
+  var y=CODE_YEAR_FIRST+bitsToInt(pay.slice(0,8));
+  var m=bitsToInt(pay.slice(8,12))+1;
+  var d=bitsToInt(pay.slice(12,17))+1;
+  var hi=bitsToInt(pay.slice(18,22));
+  if(!(y>=CODE_YEAR_FIRST && y<=CODE_YEAR_LAST)) return bad;
+  if(!(m>=1 && m<=12)) return bad;
+  if(!(d>=1 && d<=daysInMonth(y,m))) return bad;
+  if(!(hi>=0 && hi<=12)) return bad;
+  return {ok:true, code:c, pretty:formatAccessCode(c), y:y, m:m, d:d,
+    gender:(pay.charAt(17)==="1"?"남성":"여성"),
+    hourBranch:(hi===0?null:hi-1), tzFix:(pay.charAt(22)==="1")};
 }
+function codeMatches(input){ return parseAccessCode(input).ok; }
 function siteURL(){
   var live="https://sj89mnr7hc-cyber.github.io/sajoodang/";
   try{
@@ -3043,16 +3090,17 @@ function siteURL(){
   return live;
 }
 function customerMessage(name,code){
-  return name+" 님, 안녕하세요. 사주당입니다.\n\n"+
+  var nm=String(name==null?"":name).trim();
+  return (nm||"고객")+" 님, 안녕하세요. 사주당입니다.\n\n"+
     "4,900원 입금 확인했습니다. 감사합니다!\n\n"+
-    "· 전용 열람 코드: "+code+"\n"+
+    "· 전용 열람 코드: "+formatAccessCode(code)+"\n"+
     "· 사이트: "+siteURL();
 }
 
 /* ── 관리자 잠금 · 발급기 ─────────────────── */
 var ADMIN_PIN_HASH="298242a3e2990639c1a3a424c97e7545db01b059dfcfecabde520bbea611951c";
 var ADMIN_TRIES=5, ADMIN_WAIT=30000;
-var admin={open:false,fails:0,until:0,current:null,history:[]};
+var admin={open:false,fails:0,until:0,current:null,history:[],gender:"여성"};
 function adminPinOk(pin){
   return sha256Hex("sajoodang::admin::v1|"+String(pin==null?"":pin).replace(/\D/g,""))===ADMIN_PIN_HASH;
 }
@@ -3123,7 +3171,7 @@ function openReport(){
 }
 
 /* ── 결제 화면: 전용 열람 코드 확인 ─────────────── */
-var CODE_ERR="유효하지 않은 열람 코드입니다. 이름과 생년월일에 맞는 6자리 코드를 입력해 주세요.";
+var CODE_ERR="유효하지 않은 열람 코드입니다. 12자리 코드(XXXX-XXXX-XXXX)를 다시 확인해 주세요.";
 
 function codeMsg(text){
   var e=$("code-msg"); if(!e) return;
@@ -3135,26 +3183,94 @@ function codeFail(){
   if(el){ el.classList.add("invalid"); try{ el.focus(); el.select(); }catch(e){} }
   codeMsg(CODE_ERR);
 }
+
+/* 코드 입력칸 — 영숫자만 남겨 4자리씩 하이픈으로 묶고 커서 위치를 지킨다 */
+function codeInputSync(el, msgId){
+  var raw=normalizeCodeInput(el.value);
+  var caret=raw.length;
+  try{
+    if(el.selectionStart!=null) caret=normalizeCodeInput(el.value.slice(0,el.selectionStart)).length;
+  }catch(e){}
+  var pretty=groupCode(raw);
+  if(el.value!==pretty) el.value=pretty;
+  var pos=0, seen=0;
+  while(pos<pretty.length && seen<caret){ if(pretty.charAt(pos)!=="-") seen++; pos++; }
+  try{ el.setSelectionRange(pos,pos); }catch(e){}
+  el.classList.remove("invalid");
+  if(msgId) setMsg(msgId,"");
+  return raw;
+}
+/* 붙여넣기 — 코드 글자만 남기고 하이픈은 다시 붙인다 */
+function codeInputPaste(e, el, msgId){
+  var d=e.clipboardData||window.clipboardData;
+  if(!d) return;
+  var v=normalizeCodeInput(d.getData("text"));
+  if(!v) return;
+  e.preventDefault();
+  el.value=groupCode(v);
+  el.classList.remove("invalid");
+  if(msgId) setMsg(msgId,"");
+}
+
+/* ── 코드가 담고 있는 사람 그대로 리포트를 연다 ──────────── */
+function samePerson(a,p){
+  if(!a) return false;
+  var hour=(a.hour===undefined)?a.hourBranch:a.hour;
+  if(hour===undefined) hour=null;
+  return a.y===p.y && a.m===p.m && a.d===p.d && a.gender===p.gender &&
+    (hour===null ? p.hourBranch===null : hour===p.hourBranch) && !!a.tzFix===!!p.tzFix;
+}
+/* 같은 사람 이름이 이 브라우저에 남아 있으면 리포트 제목에만 쓴다 */
+function nameForCode(p){
+  if(lastCtx && lastCtx.raw &&
+     samePerson({y:lastCtx.raw.y,m:lastCtx.raw.m,d:lastCtx.raw.d,gender:lastCtx.gender,hour:lastCtx.raw.hourBranch,tzFix:lastCtx.tzFix},p)){
+    return lastCtx.name||"";
+  }
+  var st=loadLastInput();
+  if(st && samePerson(st,p)) return st.name||"";
+  return "";
+}
+function applyPersonToForm(p, name){
+  state.name=name||""; state.gender=p.gender;
+  state.y=p.y; state.m=p.m; state.d=p.d; state.hour=p.hourBranch; state.tzFix=p.tzFix;
+  if($("name")) $("name").value=name||"";
+  setDateInputs(p.y,p.m,p.d);
+  if($("sel-hour")) $("sel-hour").value=(p.hourBranch===null?"unknown":String(p.hourBranch));
+  if($("tz-fix")) $("tz-fix").checked=!!p.tzFix;
+  var btns=document.querySelectorAll("#form .seg-btn");
+  for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-gender")===p.gender));
+  if(name) saveLastInput({name:name, gender:p.gender, y:p.y, m:p.m, d:p.d, hour:p.hourBranch, tzFix:p.tzFix});
+}
+function openCodeReport(p, name){
+  var ctx=analyze({ name:name||"", gender:p.gender, y:p.y, m:p.m, d:p.d, hourBranch:p.hourBranch, tzFix:p.tzFix });
+  applyPersonToForm(p, name);
+  lastCtx=ctx;
+  openReport();
+  return ctx;
+}
 function tryOpenWithCode(){
-  if(!lastCtx){ showScreen("input"); return; }
-  var c=normalizeCodeInput($("code-input") ? $("code-input").value : "");
-  if(c.length!==6){ codeFail(); return; }
-  var nm=lastCtx.name, y=lastCtx.raw.y, m=lastCtx.raw.m, d=lastCtx.raw.d, btn=$("btn-code-open");
+  var el=$("code-input");
+  var p=parseAccessCode(el?el.value:"");
+  if(!p.ok){ codeFail(); return; }
+  var btn=$("btn-code-open");
   if(btn) btn.disabled=true;
-  accessCodeAsync(nm,y,m,d).then(function(code){
-    if(btn) btn.disabled=false;
-    if(c===code){ codeMsg(""); openReport(); }
-    else { codeFail(); }
-  }, function(){ if(btn) btn.disabled=false; codeFail(); });
+  try{
+    codeMsg("");
+    openCodeReport(p, nameForCode(p));
+    toast("전용 열람 코드 확인 · 리포트를 열었어요");
+  }catch(err){
+    console.error(err);
+    codeMsg("리포트를 만드는 중 문제가 생겼습니다: "+err.message);
+  }
+  if(btn) btn.disabled=false;
 }
 
 /* ════════════════════════════════════════════════════════════════
-   첫 화면 바로 열기 — 이미 카톡으로 전용 코드를 받은 손님이
-   결제 안내를 거치지 않고 이름·생년월일·코드만으로 리포트를 연다.
-   마지막으로 입력한 정보는 localStorage에 두었다가 다시 채워 준다.
+   첫 화면 바로 열기 — 이미 카톡으로 12자리 코드를 받은 손님은
+   결제 안내도, 이름·생년월일 입력도 없이 코드 한 줄로 리포트를 연다.
+   같은 브라우저에 그 사람 이름이 남아 있으면 제목에만 쓴다.
    ════════════════════════════════════════════════════════════════ */
 var DIRECT_STORE_KEY="sajoodang::last-input::v1";
-var directState={ gender:"여성", tzFix:false };
 
 /* localStorage 문자열 → 검증된 입력값(깨졌거나 낡은 값이면 null) */
 function parseStoredInput(raw){
@@ -3187,89 +3303,14 @@ function setMsg(id, text){
   else { e.hidden=true; e.textContent=""; }
 }
 
-var DIRECT_DATE_INPUTS=[
-  {id:"direct-year",  field:"year",  max:4, next:"direct-month", advance:function(v){ return v.length>=4; }},
-  {id:"direct-month", field:"month", max:2, next:"direct-day",   advance:function(v){ return v.length>=2 || parseInt(v,10)>=2; }},
-  {id:"direct-day",   field:"day",   max:2, next:null,           advance:function(){ return false; }}
-];
-var DIRECT_DATE_ID={year:"direct-year", month:"direct-month", day:"direct-day"};
-
-function bindDirectDateInputs(){
-  DIRECT_DATE_INPUTS.forEach(function(cfg){
-    var el=$(cfg.id); if(!el) return;
-    el.addEventListener("input", function(){
-      var v=onlyDigits(el.value).slice(0,cfg.max);
-      if(el.value!==v) el.value=v;
-      el.removeAttribute("aria-invalid");
-      el.classList.remove("invalid");
-      var box=el.closest?el.closest(".field"):null;
-      if(box) box.classList.remove("invalid");
-      directClearMsgs();
-      if(cfg.next && cfg.advance(v)){
-        var nx=$(cfg.next);
-        if(nx){ try{ nx.focus(); nx.select(); }catch(e){ nx.focus(); } }
-      }
-    });
-    el.addEventListener("keydown", function(e){
-      if(e.key==="Backspace" && el.value===""){
-        var prev=DIRECT_DATE_INPUTS.filter(function(c){ return c.next===cfg.id; })[0];
-        if(prev){
-          e.preventDefault();
-          var pv=$(prev.id);
-          if(pv){ pv.focus(); try{ pv.setSelectionRange(pv.value.length,pv.value.length); }catch(e2){} }
-        }
-        return;
-      }
-      if(e.key==="Enter"){
-        e.preventDefault();
-        if(cfg.next){ var n2=$(cfg.next); if(n2) n2.focus(); }
-        else directOpenReport();
-      }
-    });
-    el.addEventListener("focus", function(){ try{ el.select(); }catch(e){} });
-  });
-}
-
-function directSetGender(g){
-  directState.gender=(g==="남성"?"남성":"여성");
-  var box=$("direct-modal"); if(!box) return;
-  var btns=box.querySelectorAll(".seg-btn");
-  for(var i=0;i<btns.length;i++){
-    btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-dgender")===directState.gender));
-  }
-}
 function directClearMsgs(){
-  ["direct-name-msg","direct-date-msg","direct-code-msg"].forEach(function(id){ setMsg(id,""); });
-}
-function directTickPicker(v){
-  var s=(v==null?"":String(v));
-  if(s===""||s==="unknown") return "unknown";
-  var n=parseInt(s,10);
-  return (n>=0 && n<=11) ? String(n) : "unknown";
-}
-function directFill(o){
-  $("direct-name").value=o?o.name:"";
-  directSetGender(o?o.gender:"여성");
-  $("direct-year").value=o?String(o.y):"";
-  $("direct-month").value=o?((o.m<10?"0":"")+o.m):"";
-  $("direct-day").value=o?((o.d<10?"0":"")+o.d):"";
-  $("direct-hour").value=(o&&o.hour!==null&&o.hour!==undefined)?String(o.hour):"unknown";
-  directState.tzFix=!!(o&&o.tzFix);
+  setMsg("direct-code-msg","");
 }
 function openDirect(){
   var box=$("direct-modal"); if(!box) return;
-  var last=loadLastInput();
-  directFill(last);
-  $("direct-code").value="";
-  $("direct-code").classList.remove("invalid");
-  $("direct-name").classList.remove("invalid");
-  $("direct-field-name").classList.remove("invalid");
-  $("direct-field-date").classList.remove("invalid");
-  ["direct-year","direct-month","direct-day"].forEach(function(id){
-    var el=$(id); if(el){ el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }
-  });
+  var code=$("direct-code");
+  if(code){ code.value=""; code.classList.remove("invalid"); }
   directClearMsgs();
-  var note=$("direct-prefill-note"); if(note) note.hidden=!last;
   box.hidden=false;
   document.body.classList.add("viewing-direct");
   var card=box.querySelector(".modal-card");
@@ -3286,69 +3327,21 @@ function directCodeFail(){
 }
 function directOpenReport(){
   directClearMsgs();
-  $("direct-name").classList.remove("invalid");
-  $("direct-field-name").classList.remove("invalid");
-  $("direct-field-date").classList.remove("invalid");
-  ["direct-year","direct-month","direct-day"].forEach(function(id){
-    var el=$(id); if(el){ el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }
-  });
-  $("direct-code").classList.remove("invalid");
-
-  /* 1) 이름 */
-  var nm=parseNameValue($("direct-name").value);
-  if(!nm.ok){
-    setMsg("direct-name-msg", nm.message);
-    $("direct-field-name").classList.add("invalid");
-    $("direct-name").classList.add("invalid");
-    try{ $("direct-name").focus(); }catch(e){}
-    return;
-  }
-  /* 2) 생년월일 */
-  var dt=parseDateParts($("direct-year").value, $("direct-month").value, $("direct-day").value);
-  if(!dt.ok){
-    setMsg("direct-date-msg", dt.message);
-    $("direct-field-date").classList.add("invalid");
-    var fe=$(DIRECT_DATE_ID[dt.field]);
-    if(fe){ fe.classList.add("invalid"); fe.setAttribute("aria-invalid","true"); try{ fe.focus(); }catch(e){} }
-    return;
-  }
-  /* 3) 코드 — 6자리 형태 확인 */
-  var code=normalizeCodeInput($("direct-code").value);
-  if(code.length!==6){ directCodeFail(); return; }
-
-  var hour=directTickPicker($("direct-hour").value);
-  hour=(hour==="unknown")?null:parseInt(hour,10);
-  var inp={ name:nm.name, gender:directState.gender, y:dt.y, m:dt.m, d:dt.d, hourBranch:hour, tzFix:directState.tzFix };
-  saveLastInput({ name:nm.name, gender:directState.gender, y:dt.y, m:dt.m, d:dt.d, hour:hour, tzFix:directState.tzFix });
-
+  var el=$("direct-code");
+  if(el) el.classList.remove("invalid");
+  var p=parseAccessCode(el?el.value:"");
+  if(!p.ok){ directCodeFail(); return; }
   var btn=$("btn-direct-submit");
   if(btn) btn.disabled=true;
-  accessCodeAsync(nm.name, dt.y, dt.m, dt.d).then(function(real){
-    if(btn) btn.disabled=false;
-    if(code!==real){ directCodeFail(); return; }
-    setMsg("direct-code-msg","");
-    var ctx;
-    try{ ctx=analyze(inp); }
-    catch(err){
-      console.error(err);
-      setMsg("direct-code-msg","리포트를 만드는 중 문제가 생겼습니다: "+err.message);
-      return;
-    }
-    /* 입력 화면도 같은 값으로 맞춰 두어 ‘다시 입력하기’에서 그대로 이어진다 */
-    state.name=nm.name; state.gender=directState.gender;
-    state.y=dt.y; state.m=dt.m; state.d=dt.d; state.hour=hour; state.tzFix=directState.tzFix;
-    $("name").value=nm.name;
-    setDateInputs(dt.y,dt.m,dt.d);
-    $("sel-hour").value=(hour===null?"unknown":String(hour));
-    $("tz-fix").checked=!!directState.tzFix;
-    document.querySelectorAll("#form .seg-btn").forEach(function(b){
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-gender")===state.gender));
-    });
+  try{
+    openCodeReport(p, nameForCode(p));
     closeDirect();
-    lastCtx=ctx;
-    openReport();
     toast("전용 열람 코드 확인 · 리포트를 열었어요");
-  }, function(){ if(btn) btn.disabled=false; directCodeFail(); });
+  }catch(err){
+    console.error(err);
+    setMsg("direct-code-msg","리포트를 만드는 중 문제가 생겼습니다: "+err.message);
+  }
+  if(btn) btn.disabled=false;
 }
 
 /* ── ?admin=1 코드 발급기 ────────────────── */
@@ -3393,26 +3386,57 @@ function renderAdminHistory(){
   if(!admin.history.length){ wrap.hidden=true; box.innerHTML=""; return; }
   wrap.hidden=false;
   box.innerHTML=admin.history.map(function(h){
-    return '<li><span>'+esc(h.name)+" · "+h.birth+"</span><code>"+esc(h.code)+"</code></li>";
+    return '<li><span>'+esc(h.who)+"</span><code>"+esc(h.code)+"</code></li>";
   }).join("");
+}
+function adminHour(){
+  var el=$("admin-hour");
+  if(!el) return null;
+  var v=el.value;
+  if(v==="unknown"||v==="") return null;
+  var n=parseInt(v,10);
+  return (n>=0 && n<=11) ? n : null;
+}
+function adminSetGender(g){
+  admin.gender=(g==="남성"?"남성":"여성");
+  var btns=document.querySelectorAll("#admin-body .seg-btn");
+  for(var i=0;i<btns.length;i++){
+    btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-agender")===admin.gender));
+  }
+}
+function adminWhoText(c){
+  var parts=[];
+  if(c.name) parts.push(c.name+" 님");
+  parts.push(c.gender);
+  parts.push("양력 "+c.y+"."+pad2(c.m)+"."+pad2(c.d));
+  parts.push(c.hour===null?"시간 모름":HOURS[c.hour].label.split(" · ")[0]);
+  if(c.tzFix) parts.push("표준시 -30분");
+  return parts.join(" · ");
 }
 function adminIssue(){
   if(!admin.open) return;
-  var nm=parseNameValue($("admin-name").value);
-  if(!nm.ok){ adminMsg("admin-issue-msg",nm.message); try{ $("admin-name").focus(); }catch(e){} return; }
+  var nmRaw=String($("admin-name")?$("admin-name").value:"").trim();
+  var nm="";
+  if(nmRaw){
+    var pn=parseNameValue(nmRaw);
+    if(!pn.ok){ adminMsg("admin-issue-msg",pn.message); try{ $("admin-name").focus(); }catch(e){} return; }
+    nm=pn.name;
+  }
   var bd=adminParseBirth($("admin-birth").value);
   if(!bd.ok){ adminMsg("admin-issue-msg",bd.message); try{ $("admin-birth").focus(); }catch(e){} return; }
-  var code=accessCode(nm.name, bd.y, bd.m, bd.d);
-  admin.current={name:nm.name,y:bd.y,m:bd.m,d:bd.d,code:code};
-  $("admin-name").value=nm.name;
+  var hour=adminHour(), gender=admin.gender, tzFix=!!($("admin-tz") && $("admin-tz").checked);
+  var code=makeAccessCode({y:bd.y,m:bd.m,d:bd.d,gender:gender,hourBranch:hour,tzFix:tzFix});
+  admin.current={name:nm,y:bd.y,m:bd.m,d:bd.d,gender:gender,hour:hour,tzFix:tzFix,code:code};
+  $("admin-name").value=nm;
   $("admin-birth").value=String(bd.y)+pad2(bd.m)+pad2(bd.d);
-  $("admin-code").textContent=code;
-  $("admin-who").textContent=nm.name+" 님 · 양력 "+bd.y+"."+pad2(bd.m)+"."+pad2(bd.d);
+  $("admin-code").textContent=formatAccessCode(code);
+  var who=adminWhoText(admin.current);
+  $("admin-who").textContent=who;
   $("admin-result").hidden=false;
   adminMsg("admin-issue-msg","");
-  var key=normAccessName(nm.name)+"|"+bd.y+pad2(bd.m)+pad2(bd.d);
+  var key=bd.y+pad2(bd.m)+pad2(bd.d)+"|"+gender+"|"+(hour===null?"x":hour)+"|"+(tzFix?1:0);
   admin.history=admin.history.filter(function(h){ return h.key!==key; });
-  admin.history.unshift({key:key,name:nm.name,birth:bd.y+"."+pad2(bd.m)+"."+pad2(bd.d),code:code});
+  admin.history.unshift({key:key,who:who,code:formatAccessCode(code)});
   if(admin.history.length>10) admin.history.length=10;
   renderAdminHistory();
   toast("전용 열람 코드를 발급했어요");
@@ -3420,14 +3444,10 @@ function adminIssue(){
 function adminTest(){
   var cur=admin.current;
   if(!cur){ adminMsg("admin-issue-msg","먼저 코드를 발급해 주세요."); return; }
-  state.name=cur.name; state.y=cur.y; state.m=cur.m; state.d=cur.d;
-  $("name").value=cur.name;
-  setDateInputs(cur.y,cur.m,cur.d);
-  clearFail(); clearInvalid();
-  showScreen("input");
-  var nm=$("name");
-  if(nm && nm.scrollIntoView){ try{ nm.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} }
-  toast("이름·생년월일을 채웠어요 · '정밀 사주 리포트 보기'를 누르세요");
+  openDirect();
+  var el=$("direct-code");
+  if(el){ el.value=formatAccessCode(cur.code); try{ el.focus(); }catch(e){} }
+  toast("코드를 채웠어요 · ‘코드 확인하고 리포트 열기’를 누르면 리포트가 열립니다");
 }
 function adminBackToPay(){
   if(lastCtx){ fillPayScreen(); showScreen("pay"); window.scrollTo({top:0,behavior:"smooth"}); }
@@ -3523,7 +3543,6 @@ function fillSample(){
 
 function init(){
   bindDateInputs();
-  bindDirectDateInputs();
 
   $("name").addEventListener("input", function(){
     state.name=this.value;
@@ -3552,64 +3571,24 @@ function init(){
   $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); });
   $("btn-pay-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
 
-  /* 전용 열람 코드 입력 */
-  $("code-input").addEventListener("input", function(){
-    var v=normalizeCodeInput(this.value);
-    if(this.value!==v) this.value=v;
-    this.classList.remove("invalid");
-    codeMsg("");
-  });
+  /* 전용 열람 코드 입력 (결제 화면) */
+  $("code-input").addEventListener("input", function(){ codeInputSync(this, "code-msg"); });
   $("code-input").addEventListener("keydown", function(e){
     if(e.key==="Enter"){ e.preventDefault(); tryOpenWithCode(); }
   });
-  $("code-input").addEventListener("paste", function(e){
-    var d=e.clipboardData||window.clipboardData;
-    if(!d) return;
-    var v=normalizeCodeInput(d.getData("text"));
-    if(!v) return;
-    e.preventDefault();
-    this.value=v;
-    this.classList.remove("invalid");
-    codeMsg("");
-  });
+  $("code-input").addEventListener("paste", function(e){ codeInputPaste(e, this, "code-msg"); });
   $("btn-code-open").addEventListener("click", tryOpenWithCode);
 
-  /* 첫 화면 바로 코드 입력 (이미 코드를 받은 손님) */
+  /* 첫 화면 바로 코드 입력 (이미 코드를 받은 손님) — 12자리 한 칸 */
   $("btn-direct-open").addEventListener("click", openDirect);
   $("btn-direct-close").addEventListener("click", closeDirect);
   $("direct-back").addEventListener("click", closeDirect);
   $("btn-direct-submit").addEventListener("click", directOpenReport);
-  $("direct-name").addEventListener("input", function(){
-    this.classList.remove("invalid");
-    $("direct-field-name").classList.remove("invalid");
-    setMsg("direct-name-msg","");
-  });
-  $("direct-name").addEventListener("keydown", function(e){
-    if(e.key==="Enter"){ e.preventDefault(); $("direct-year").focus(); }
-  });
-  document.querySelectorAll("#direct-modal .seg-btn").forEach(function(b){
-    b.addEventListener("click", function(){ directSetGender(b.getAttribute("data-dgender")); });
-  });
-  $("direct-hour").addEventListener("change", function(){ setMsg("direct-code-msg",""); });
-  $("direct-code").addEventListener("input", function(){
-    var v=normalizeCodeInput(this.value);
-    if(this.value!==v) this.value=v;
-    this.classList.remove("invalid");
-    setMsg("direct-code-msg","");
-  });
+  $("direct-code").addEventListener("input", function(){ codeInputSync(this, "direct-code-msg"); });
   $("direct-code").addEventListener("keydown", function(e){
     if(e.key==="Enter"){ e.preventDefault(); directOpenReport(); }
   });
-  $("direct-code").addEventListener("paste", function(e){
-    var d=e.clipboardData||window.clipboardData;
-    if(!d) return;
-    var v=normalizeCodeInput(d.getData("text"));
-    if(!v) return;
-    e.preventDefault();
-    this.value=v;
-    this.classList.remove("invalid");
-    setMsg("direct-code-msg","");
-  });
+  $("direct-code").addEventListener("paste", function(e){ codeInputPaste(e, this, "direct-code-msg"); });
   document.addEventListener("keydown", function(e){
     var box=$("direct-modal");
     if(e.key==="Escape" && box && !box.hidden) closeDirect();
@@ -3635,10 +3614,17 @@ function init(){
   $("admin-birth").addEventListener("keydown", function(e){
     if(e.key==="Enter"){ e.preventDefault(); adminIssue(); }
   });
+  document.querySelectorAll("#admin-body .seg-btn").forEach(function(b){
+    b.addEventListener("click", function(){ adminSetGender(b.getAttribute("data-agender")); adminMsg("admin-issue-msg",""); });
+  });
+  ["admin-hour","admin-tz"].forEach(function(id){
+    var el=$(id);
+    if(el) el.addEventListener("change", function(){ adminMsg("admin-issue-msg",""); });
+  });
   $("btn-admin-issue").addEventListener("click", adminIssue);
   $("btn-admin-copy-code").addEventListener("click", function(){
     if(!admin.current) return;
-    copyAccount(admin.current.code, this);
+    copyAccount(formatAccessCode(admin.current.code), this);
   });
   $("btn-admin-copy-msg").addEventListener("click", function(){
     if(!admin.current) return;
