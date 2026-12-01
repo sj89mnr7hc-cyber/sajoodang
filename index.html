@@ -605,7 +605,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
 
         <div class="field" id="field-name">
           <label for="name">이름 <span class="req">필수</span></label>
-          <input id="name" type="text" maxlength="16" placeholder="예: 하늘" autocomplete="off" enterkeyhint="next" required aria-required="true">
+          <input id="name" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next" required aria-required="true">
           <p class="field-msg" id="name-msg" hidden></p>
         </div>
 
@@ -711,7 +711,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
       </div>
 
       <div class="pay-guide" id="pay-guide">
-        <b>4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">하늘</span>로 맞춰 주세요.
+        <b>4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">홍길동</span>로 맞춰 주세요.
       </div>
 
       <div class="pay-notice" id="pay-notice">
@@ -769,7 +769,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
       <div id="admin-body" hidden>
         <div class="field">
           <label for="admin-name">손님 이름 <span class="req">필수</span></label>
-          <input id="admin-name" type="text" maxlength="16" placeholder="예: 하늘" autocomplete="off" enterkeyhint="next">
+          <input id="admin-name" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next">
         </div>
         <div class="field">
           <label for="admin-birth">생년월일 <span class="opt">양력 8자리</span></label>
@@ -3163,7 +3163,7 @@ function fallbackCopy(text,done){
 }
 
 function fillSample(){
-  state.name="하늘"; state.gender="여성"; state.y=1994; state.m=5; state.d=17; state.hour=6; state.tzFix=false;
+  state.name="홍길동"; state.gender="여성"; state.y=1994; state.m=5; state.d=17; state.hour=6; state.tzFix=false;
   $("name").value=state.name;
   document.querySelectorAll(".seg-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-gender")===state.gender)); });
   setDateInputs(1994,5,17);
