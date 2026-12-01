@@ -416,6 +416,78 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
 .pay-guide .name{color:var(--terra);font-weight:700}
 .pay-actions{margin-top:14px;display:grid;gap:8px}
 .pay-actions .btn-ghost{border-style:solid;background:#FFFCF6}
+
+/* ── 입금 확인 안내 · 카카오톡 ────────────── */
+.pay-notice{
+  display:flex;gap:9px;align-items:flex-start;margin-top:13px;padding:12px 13px;border-radius:13px;
+  background:#FBF1E2;border:1px solid var(--line-2);font-size:12.5px;line-height:1.72;color:var(--ink2)
+}
+.pay-notice b{color:var(--gold)}
+.btn-kakao{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;padding:15px 12px;
+  border-radius:13px;background:#FEE500;color:#32231B;font-size:15px;font-weight:800;letter-spacing:-0.01em;
+  text-align:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)
+}
+.btn-kakao:active{transform:translateY(1px)}
+.btn-kakao .ico{font-size:16px;line-height:1;margin-top:-1px}
+.pay-delay{
+  margin:9px 2px 0;padding:9px 11px;border-radius:11px;background:#FFF7E2;border:1px dashed var(--line-2);
+  font-size:11.5px;line-height:1.6;font-weight:600;color:#8A6034;text-align:center
+}
+
+/* ── 전용 열람 코드 ──────────────────────── */
+.pay-code{margin-top:13px;padding:14px 14px 15px;border:1px solid var(--line);border-radius:16px;background:#FFFCF6}
+.pay-code-head{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  font-family:var(--serif);font-size:15px;font-weight:600
+}
+.pay-code-head small{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--ink3)}
+.code-row{display:grid;gap:8px;margin-top:11px}
+input.code-in{
+  width:100%;min-width:0;padding:13px 12px;border:1px solid var(--line-2);border-radius:13px;background:#fff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:21px;font-weight:700;letter-spacing:.34em;text-align:center;text-transform:uppercase;color:var(--ink)
+}
+.code-in::placeholder{color:#CFC5B6;letter-spacing:.34em;font-weight:600}
+.code-in.invalid{border-color:var(--terra);background:#FDF3F0}
+.code-in:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,107,59,.13)}
+.code-row .btn-primary{padding:15px 12px;font-size:15px;border-radius:13px}
+.code-msg{margin:9px 2px 0;font-size:12px;line-height:1.65;color:var(--terra);font-weight:600}
+.code-help{margin:8px 2px 0;font-size:11px;color:#A79C8C;line-height:1.6;text-align:center}
+
+/* ── 코드 발급기 (관리자 · ?admin=1) ──────── */
+body.viewing-admin .hero,
+body.viewing-admin .toc,
+body.viewing-admin .price-pill{display:none}
+.admin-fab{
+  position:fixed;right:14px;bottom:16px;z-index:40;padding:11px 16px;border:0;border-radius:99px;
+  background:#2A2520;color:#FFF6E6;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  box-shadow:0 8px 22px rgba(31,29,26,.24)
+}
+.admin-fab:active{transform:translateY(1px)}
+.card.admin-card{border-color:var(--line-2)}
+.admin-top{margin:0 0 8px}
+#admin-pin{font-size:22px;letter-spacing:.42em;padding-left:.42em}
+.admin-result{
+  margin-top:14px;padding:16px 14px 15px;border:1px dashed var(--line-2);border-radius:16px;
+  background:linear-gradient(120deg,#FBF1E2,#FDF8F0);text-align:center
+}
+.admin-result-k{margin:0;font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.admin-code{
+  margin:6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:34px;font-weight:800;letter-spacing:.16em;color:var(--ink);word-break:break-all
+}
+.admin-who{margin:5px 0 0;font-size:12px;color:var(--ink3)}
+@media(max-width:420px){ .admin-code{font-size:29px;letter-spacing:.11em} }
+.admin-sep{margin:18px 0 0;padding-top:15px;border-top:1px dashed var(--line-2)}
+.admin-history{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}
+.admin-history li{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;
+  border:1px solid var(--line);border-radius:10px;background:#FFFCF6;font-size:12px;color:var(--ink3)
+}
+.admin-history code{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.13em;font-size:14px;color:var(--ink)
+}
 body.viewing-pay .hero,
 body.viewing-pay .toc{display:none}
 body.viewing-pay .topbar{padding-bottom:4px}
@@ -440,7 +512,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
     </p>
     <div class="hero-cta">
       <button type="button" class="btn-inline" id="cta-start">9,900원 리포트 시작하기</button>
-      <p class="cta-note">정보 입력 → 토스뱅크 9,900원 계좌이체 → 리포트 바로 열람</p>
+      <p class="cta-note">정보 입력 → 토스뱅크 9,900원 계좌이체 → 전용 열람 코드로 리포트 열람</p>
     </div>
     <ul class="hero-facts">
       <li>사주 8글자 · 지장간 · 12운성</li>
@@ -575,7 +647,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
         <span class="num">STEP 3</span>
         <div class="grow">
           <h2>결제 안내</h2>
-          <p>계좌이체로 9,900원을 보내면 리포트가 바로 열립니다.</p>
+          <p>계좌이체로 9,900원을 보낸 뒤, 입금 확인 후 받은 <b>전용 열람 코드</b>로 리포트를 엽니다.</p>
         </div>
       </div>
 
@@ -596,16 +668,96 @@ body.viewing-pay .topbar{padding-bottom:4px}
       </div>
 
       <div class="pay-guide" id="pay-guide">
-        <b>9,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">하늘</span> 로 맞춰 주세요.<br>
-        송금한 뒤 아래 <b>송금 완료</b> 버튼을 누르면 리포트 전체가 바로 열립니다.
+        <b>9,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">하늘</span>로 맞춰 주세요.
+      </div>
+
+      <div class="pay-notice" id="pay-notice">
+        <span>💬</span>
+        <div>9,900원 송금 후 아래 오픈채팅으로 입금자명과 생년월일을 보내주시면 전용 열람 코드를 바로 보내드립니다.</div>
+      </div>
+
+      <a class="btn-kakao" id="btn-kakao" href="https://open.kakao.com/o/s0vagvZi" target="_blank" rel="noopener">
+        <span class="ico">💬</span>카톡으로 입금 확인 · 코드 받기
+      </a>
+      <p class="pay-delay" id="pay-delay">입금 확인 및 전용 코드 발급에는 다소 시간이 걸릴 수 있습니다. (최대 24시간 이내 발송)</p>
+
+      <div class="pay-code">
+        <div class="pay-code-head">전용 열람 코드 <small>6자리 · 입금 확인 후 받은 코드</small></div>
+        <div class="code-row">
+          <input id="code-input" class="code-in" type="text" maxlength="6" inputmode="text" autocomplete="off"
+                 autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="A7K9M2"
+                 aria-label="전용 열람 코드 6자리">
+          <button type="button" class="btn-primary" id="btn-code-open">코드 확인하고 리포트 열기</button>
+        </div>
+        <p class="code-msg" id="code-msg" role="alert" hidden></p>
+        <p class="code-help">코드는 이름·생년월일마다 다르게 발급됩니다.</p>
       </div>
 
       <div class="pay-actions">
-        <button type="button" class="btn-primary" id="btn-pay-open">9,900원 송금 완료 · 리포트 바로 열기</button>
         <button type="button" class="btn-ghost" id="btn-pay-back">정보 다시 수정하기</button>
       </div>
     </div>
-    <p class="disclaimer">계좌번호는 위 버튼으로 복사할 수 있습니다. 입금 확인은 판매자가 따로 하며,<br>송금 후 버튼을 누르면 바로 열람됩니다.</p>
+    <p class="disclaimer">입금 확인과 전용 열람 코드 발송은 판매자가 직접 합니다.<br>코드는 입력하신 이름·생년월일에 맞춰 하나만 발급됩니다.</p>
+  </section>
+
+  <!-- ───────── 코드 발급기 (관리자 · ?admin=1) ───────── -->
+  <section id="screen-admin" hidden>
+    <button type="button" class="back-link admin-top" id="btn-admin-exit">← 일반 화면으로</button>
+    <div class="card admin-card">
+      <div class="card-head">
+        <span class="num">ADMIN</span>
+        <div class="grow">
+          <h2>사주당 코드 발급기</h2>
+          <p>손님 이름과 생년월일로 전용 열람 코드를 발급합니다.</p>
+        </div>
+      </div>
+
+      <div id="admin-lock">
+        <div class="field">
+          <label for="admin-pin">관리자 비밀번호</label>
+          <input id="admin-pin" class="code-in" type="password" inputmode="numeric" maxlength="8"
+                 autocomplete="off" autocapitalize="none" placeholder="••••" aria-label="관리자 비밀번호">
+          <p class="code-msg" id="admin-msg" role="alert" hidden></p>
+          <p class="hint">관리자용 숫자 PIN 4자리를 입력하세요.</p>
+        </div>
+        <button type="button" class="btn-primary" id="btn-admin-unlock">발급기 열기</button>
+      </div>
+
+      <div id="admin-body" hidden>
+        <div class="field">
+          <label for="admin-name">손님 이름 <span class="req">필수</span></label>
+          <input id="admin-name" type="text" maxlength="16" placeholder="예: 하늘" autocomplete="off" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label for="admin-birth">생년월일 <span class="opt">양력 8자리</span></label>
+          <input id="admin-birth" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+                 placeholder="19940517" autocomplete="off" enterkeyhint="done" aria-describedby="admin-birth-hint">
+          <p class="hint" id="admin-birth-hint">예: 1994년 5월 17일 → 19940517</p>
+          <p class="code-msg" id="admin-issue-msg" role="alert" hidden></p>
+        </div>
+        <button type="button" class="btn-primary" id="btn-admin-issue">전용 열람 코드 발급</button>
+
+        <div class="admin-result" id="admin-result" hidden>
+          <p class="admin-result-k">전용 열람 코드</p>
+          <p class="admin-code" id="admin-code">······</p>
+          <p class="admin-who" id="admin-who"></p>
+          <div class="pay-copy">
+            <button type="button" class="btn-primary" id="btn-admin-copy-code">코드 복사</button>
+            <button type="button" class="btn-ghost" id="btn-admin-copy-msg">손님 안내 문구 복사</button>
+          </div>
+        </div>
+
+        <div class="pay-actions admin-sep">
+          <button type="button" class="btn-ghost" id="btn-admin-test">입력한 정보로 코드 확인</button>
+          <button type="button" class="btn-ghost" id="btn-admin-back">결제 화면으로 돌아가기</button>
+        </div>
+
+        <div id="admin-history-wrap" hidden>
+          <p class="admin-result-k" style="text-align:left;margin-top:18px">이번에 발급한 코드</p>
+          <ul class="admin-history" id="admin-history"></ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ───────── 리포트 ───────── -->
@@ -619,13 +771,14 @@ body.viewing-pay .topbar{padding-bottom:4px}
     <div class="pay-note">
       <span>💳</span>
       <div><b>9,900원 리포트</b> — 토스뱅크 1000-5592-7046 (예금주 유시은)으로 입금하는 계좌이체 상품입니다.
-      입금 확인은 판매자가 따로 하며, 송금 후 이 화면이 바로 열립니다.</div>
+      입금 확인 후 보내드린 전용 열람 코드로 열립니다.</div>
     </div>
     <footer>전통 만세력 방식(절기·60갑자·지장간·12운성)으로 계산 · 시간을 모르면 삼주로 봅니다</footer>
   </section>
 
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="admin-fab" id="admin-fab" hidden>발급기</button>
 
 <script>
 "use strict";
@@ -2283,8 +2436,11 @@ function showScreen(which){
   $("screen-input").hidden=(which!=="input");
   $("screen-pay").hidden=(which!=="pay");
   $("screen-result").hidden=(which!=="result");
+  var ad=$("screen-admin"); if(ad) ad.hidden=(which!=="admin");
+  var fab=$("admin-fab"); if(fab) fab.hidden=!(admin.open && which!=="admin");
   document.body.classList.toggle("viewing-result", which==="result");
   document.body.classList.toggle("viewing-pay", which==="pay");
+  document.body.classList.toggle("viewing-admin", which==="admin");
 }
 
 /* ── 결제 안내 (계좌이체) ─────────────────────────────── */
@@ -2299,6 +2455,161 @@ var PAY={
 
 var COPY_LABELS={"btn-copy-acct":"계좌번호 복사","btn-copy-acct-raw":"숫자만 복사"};
 
+/* ════════════════════════════════════════════════════════════════
+   전용 열람 코드 — 손님마다 하나, 이름+생년월일이 같으면 늘 같은 코드
+   (SHA-256(이름·생년월일·내부 키) → 32진 문자 6자리)
+   ════════════════════════════════════════════════════════════════ */
+var CODE_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   /* 헷갈리는 I O 0 1 제외 */
+var CODE_KEY=[0x3b,0x69,0x3c,0x63,0x60,0x60,0x34,0x35,0x3f,0x32,0x39,0x34,0x2f,0x29,0x60,0x60,0x68,0x6b,0x77,0x6c,0x68,0x6a,0x68,0x60,0x60,0x6b,0x2c,0x77,0x3f,0x3e,0x35,0x39,0x60,0x60,0x3d,0x34,0x3b,0x3e,0x35,0x35,0x30,0x3b,0x29];
+var _codeSalt=null;
+function codeSalt(){
+  if(_codeSalt) return _codeSalt;
+  var s="";
+  for(var i=0;i<CODE_KEY.length;i++) s+=String.fromCharCode(CODE_KEY[i]^0x5A);
+  _codeSalt=s.split("").reverse().join("");
+  return _codeSalt;
+}
+
+var SHA256_K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+
+function _rotr(x,n){ return (x>>>n)|(x<<(32-n)); }
+function utf8Bytes(str){
+  var out=[], s=String(str);
+  for(var i=0;i<s.length;i++){
+    var c=s.charCodeAt(i);
+    if(c<0x80) out.push(c);
+    else if(c<0x800){ out.push(0xC0|(c>>6),0x80|(c&63)); }
+    else if(c<0xD800||c>=0xE000){ out.push(0xE0|(c>>12),0x80|((c>>6)&63),0x80|(c&63)); }
+    else {
+      var c2=s.charCodeAt(++i);
+      var cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);
+      out.push(0xF0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));
+    }
+  }
+  return out;
+}
+function sha256Bytes(bytes){
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var l=bytes.length, bitLen=l*8;
+  var data=bytes.slice();
+  data.push(0x80);
+  while(data.length%64!==56) data.push(0);
+  var hi=Math.floor(bitLen/4294967296), lo=bitLen>>>0;
+  data.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255);
+  data.push((lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  var w=new Array(64), i, t;
+  for(i=0;i<data.length;i+=64){
+    for(t=0;t<16;t++) w[t]=(data[i+t*4]<<24)|(data[i+t*4+1]<<16)|(data[i+t*4+2]<<8)|data[i+t*4+3];
+    for(t=16;t<64;t++){
+      var x=w[t-15], y=w[t-2];
+      var s0=_rotr(x,7)^_rotr(x,18)^(x>>>3);
+      var s1=_rotr(y,17)^_rotr(y,19)^(y>>>10);
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(t=0;t<64;t++){
+      var S1=_rotr(e,6)^_rotr(e,11)^_rotr(e,25);
+      var ch=(e&f)^((~e)&g);
+      var t1=(h+S1+ch+SHA256_K[t]+w[t])|0;
+      var S0=_rotr(a,2)^_rotr(a,13)^_rotr(a,22);
+      var maj=(a&b)^(a&c)^(b&c);
+      var t2=(S0+maj)|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  var out=[];
+  for(i=0;i<8;i++) out.push((H[i]>>>24)&255,(H[i]>>>16)&255,(H[i]>>>8)&255,H[i]&255);
+  return out;
+}
+function sha256Hex(str){
+  var b=sha256Bytes(utf8Bytes(str)), s="";
+  for(var i=0;i<b.length;i++) s+=(b[i]<16?"0":"")+b[i].toString(16);
+  return s;
+}
+
+function normAccessName(v){
+  var s=(v==null?"":String(v));
+  if(s.normalize){ try{ s=s.normalize("NFC"); }catch(e){} }
+  return s.replace(/[\s·.\-_'"]/g,"").toLowerCase();
+}
+function accessKey(name,y,m,d){
+  return "SD1|"+normAccessName(name)+"|"+String(y).replace(/\D/g,"")+pad2(+m)+pad2(+d)+"|"+codeSalt();
+}
+function accessCodeFromBytes(bytes){
+  var out="";
+  for(var i=0;i<6;i++){
+    var v=(bytes[i]^bytes[(i+9)%32]^bytes[(i+21)%32])&31;
+    out+=CODE_ABC.charAt(v);
+  }
+  return out;
+}
+function accessCode(name,y,m,d){
+  return accessCodeFromBytes(sha256Bytes(utf8Bytes(accessKey(name,y,m,d))));
+}
+/* SubtleCrypto 우선, 없으면(비보안 상황·구형 브라우저) 같은 값을 내는 정적 해시 */
+function accessCodeAsync(name,y,m,d){
+  var key=accessKey(name,y,m,d);
+  if(typeof window!=="undefined" && window.crypto && window.crypto.subtle && typeof TextEncoder!=="undefined"){
+    try{
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)).then(function(buf){
+        return accessCodeFromBytes(new Uint8Array(buf));
+      })["catch"](function(){ return accessCode(name,y,m,d); });
+    }catch(e){}
+  }
+  return Promise.resolve(accessCode(name,y,m,d));
+}
+function normalizeCodeInput(v){
+  return (v==null?"":String(v)).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+}
+function codeMatches(name,y,m,d,input){
+  var c=normalizeCodeInput(input);
+  return c.length===6 && c===accessCode(name,y,m,d);
+}
+function siteURL(){
+  var live="https://sj89mnr7hc-cyber.github.io/sajoodang/";
+  try{
+    if(/^https?:$/.test(location.protocol)){
+      return location.origin+location.pathname.replace(/index\.html$/,"").replace(/\/?$/,"/");
+    }
+  }catch(e){}
+  return live;
+}
+function customerMessage(name,code){
+  return name+" 님, 안녕하세요. 사주당입니다.\n\n"+
+    "9,900원 입금 확인했습니다. 감사합니다!\n\n"+
+    "· 전용 열람 코드: "+code+"\n"+
+    "· 사이트: "+siteURL()+"\n\n"+
+    "사이트에서 이름과 생년월일(양력)을 입력하고, 결제 화면의 '전용 열람 코드' 칸에 위 6자리를 넣으시면 리포트가 열립니다.\n"+
+    "코드는 이름·생년월일마다 다르게 발급되니 다른 분께는 쓰지 마세요.\n"+
+    "문의: 카카오톡 오픈채팅 https://open.kakao.com/o/s0vagvZi";
+}
+
+/* ── 관리자 잠금 · 발급기 ─────────────────── */
+var ADMIN_PIN_HASH="298242a3e2990639c1a3a424c97e7545db01b059dfcfecabde520bbea611951c";
+var ADMIN_TRIES=5, ADMIN_WAIT=30000;
+var admin={open:false,fails:0,until:0,current:null,history:[]};
+function adminPinOk(pin){
+  return sha256Hex("sajoodang::admin::v1|"+String(pin==null?"":pin).replace(/\D/g,""))===ADMIN_PIN_HASH;
+}
+function adminParseBirth(v){
+  var s=String(v==null?"":v).replace(/\D/g,"");
+  if(s.length!==8) return {ok:false,message:"생년월일 8자리(YYYYMMDD)를 입력해 주세요. 예: 19940517"};
+  var y=+s.slice(0,4), m=+s.slice(4,6), d=+s.slice(6,8);
+  if(!(y>=YEAR_FIRST && y<=YEAR_LAST)) return {ok:false,message:"연도는 "+YEAR_FIRST+"~"+YEAR_LAST+"년 안에서 입력해 주세요."};
+  if(!(m>=1 && m<=12)) return {ok:false,message:"월은 1~12 사이로 입력해 주세요."};
+  if(!(d>=1 && d<=daysInMonth(y,m))) return {ok:false,message:m+"월은 "+daysInMonth(y,m)+"일까지 있습니다. 날짜를 다시 확인해 주세요."};
+  return {ok:true,y:y,m:m,d:d};
+}
+
 function fillPayScreen(){
   var nm=(lastCtx && lastCtx.name) ? lastCtx.name : (state.name||"");
   var el=$("pay-name"); if(el) el.textContent=nm;
@@ -2308,6 +2619,9 @@ function fillPayScreen(){
     b.textContent=COPY_LABELS[id];
     b.classList.remove("copied");
   });
+  var ci=$("code-input");
+  if(ci){ ci.value=""; ci.classList.remove("invalid"); }
+  codeMsg("");
 }
 
 function copyText(text, done){
@@ -2350,6 +2664,114 @@ function openReport(){
   showScreen("result");
   window.scrollTo({top:0,behavior:"smooth"});
   setTimeout(animateBars,60);
+}
+
+/* ── 결제 화면: 전용 열람 코드 확인 ─────────────── */
+var CODE_ERR="유효하지 않은 열람 코드입니다. 이름과 생년월일에 맞는 6자리 코드를 입력해 주세요.";
+
+function codeMsg(text){
+  var e=$("code-msg"); if(!e) return;
+  if(text){ e.textContent=text; e.hidden=false; }
+  else { e.hidden=true; e.textContent=""; }
+}
+function codeFail(){
+  var el=$("code-input");
+  if(el){ el.classList.add("invalid"); try{ el.focus(); el.select(); }catch(e){} }
+  codeMsg(CODE_ERR);
+}
+function tryOpenWithCode(){
+  if(!lastCtx){ showScreen("input"); return; }
+  var c=normalizeCodeInput($("code-input") ? $("code-input").value : "");
+  if(c.length!==6){ codeFail(); return; }
+  var nm=lastCtx.name, y=lastCtx.raw.y, m=lastCtx.raw.m, d=lastCtx.raw.d, btn=$("btn-code-open");
+  if(btn) btn.disabled=true;
+  accessCodeAsync(nm,y,m,d).then(function(code){
+    if(btn) btn.disabled=false;
+    if(c===code){ codeMsg(""); openReport(); }
+    else { codeFail(); }
+  }, function(){ if(btn) btn.disabled=false; codeFail(); });
+}
+
+/* ── ?admin=1 코드 발급기 ────────────────── */
+function adminMsg(id, text){
+  var e=$(id); if(!e) return;
+  if(text){ e.textContent=text; e.hidden=false; }
+  else { e.hidden=true; e.textContent=""; }
+}
+function adminUnlock(){
+  var now=Date.now();
+  if(admin.until>now){
+    adminMsg("admin-msg","잠시 후 다시 시도해 주세요. ("+Math.ceil((admin.until-now)/1000)+"초)");
+    return;
+  }
+  var pin=($("admin-pin").value||"").trim();
+  if(!pin){ adminMsg("admin-msg","관리자 비밀번호를 입력해 주세요."); try{ $("admin-pin").focus(); }catch(e){} return; }
+  if(adminPinOk(pin)){
+    admin.open=true; admin.fails=0;
+    $("admin-lock").hidden=true;
+    $("admin-body").hidden=false;
+    var fab=$("admin-fab"); if(fab) fab.hidden=true;
+    $("admin-pin").value="";
+    $("admin-pin").classList.remove("invalid");
+    adminMsg("admin-msg","");
+    toast("발급기를 열었어요");
+    setTimeout(function(){ try{ $("admin-name").focus(); }catch(e){} },120);
+  } else {
+    admin.fails++;
+    $("admin-pin").classList.add("invalid");
+    if(admin.fails>=ADMIN_TRIES){
+      admin.until=Date.now()+ADMIN_WAIT; admin.fails=0;
+      adminMsg("admin-msg","비밀번호를 "+ADMIN_TRIES+"번 틀렸습니다. 30초 뒤에 다시 시도해 주세요.");
+    } else {
+      adminMsg("admin-msg","비밀번호가 맞지 않습니다. ("+admin.fails+"/"+ADMIN_TRIES+")");
+    }
+    try{ $("admin-pin").select(); }catch(e){}
+  }
+}
+function renderAdminHistory(){
+  var box=$("admin-history"), wrap=$("admin-history-wrap");
+  if(!box||!wrap) return;
+  if(!admin.history.length){ wrap.hidden=true; box.innerHTML=""; return; }
+  wrap.hidden=false;
+  box.innerHTML=admin.history.map(function(h){
+    return '<li><span>'+esc(h.name)+" · "+h.birth+"</span><code>"+esc(h.code)+"</code></li>";
+  }).join("");
+}
+function adminIssue(){
+  if(!admin.open) return;
+  var nm=parseNameValue($("admin-name").value);
+  if(!nm.ok){ adminMsg("admin-issue-msg",nm.message); try{ $("admin-name").focus(); }catch(e){} return; }
+  var bd=adminParseBirth($("admin-birth").value);
+  if(!bd.ok){ adminMsg("admin-issue-msg",bd.message); try{ $("admin-birth").focus(); }catch(e){} return; }
+  var code=accessCode(nm.name, bd.y, bd.m, bd.d);
+  admin.current={name:nm.name,y:bd.y,m:bd.m,d:bd.d,code:code};
+  $("admin-name").value=nm.name;
+  $("admin-birth").value=String(bd.y)+pad2(bd.m)+pad2(bd.d);
+  $("admin-code").textContent=code;
+  $("admin-who").textContent=nm.name+" 님 · 양력 "+bd.y+"."+pad2(bd.m)+"."+pad2(bd.d);
+  $("admin-result").hidden=false;
+  adminMsg("admin-issue-msg","");
+  var key=normAccessName(nm.name)+"|"+bd.y+pad2(bd.m)+pad2(bd.d);
+  admin.history=admin.history.filter(function(h){ return h.key!==key; });
+  admin.history.unshift({key:key,name:nm.name,birth:bd.y+"."+pad2(bd.m)+"."+pad2(bd.d),code:code});
+  if(admin.history.length>10) admin.history.length=10;
+  renderAdminHistory();
+  toast("전용 열람 코드를 발급했어요");
+}
+function adminTest(){
+  var cur=admin.current;
+  if(!cur){ adminMsg("admin-issue-msg","먼저 코드를 발급해 주세요."); return; }
+  state.name=cur.name; state.y=cur.y; state.m=cur.m; state.d=cur.d;
+  $("name").value=cur.name;
+  setDateInputs(cur.y,cur.m,cur.d);
+  clearFail(); clearInvalid();
+  showScreen("input");  var box=$("topics");
+  if(box && box.scrollIntoView){ try{ box.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} }
+  toast("이름·생년월일을 채웠어요 · 질문을 고르고 '보기'를 누르세요");
+}
+function adminBackToPay(){
+  if(lastCtx){ fillPayScreen(); showScreen("pay"); window.scrollTo({top:0,behavior:"smooth"}); }
+  else { showScreen("input"); toast("결제 화면이 없어요 · 입력부터 진행해 주세요"); }
 }
 
 function fail(msg){
@@ -2470,8 +2892,63 @@ function init(){
   $("btn-calc").addEventListener("click", run);
   $("btn-copy-acct").addEventListener("click", function(){ copyAccount(PAY.account, this); });
   $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); });
-  $("btn-pay-open").addEventListener("click", openReport);
   $("btn-pay-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
+
+  /* 전용 열람 코드 입력 */
+  $("code-input").addEventListener("input", function(){
+    var v=normalizeCodeInput(this.value);
+    if(this.value!==v) this.value=v;
+    this.classList.remove("invalid");
+    codeMsg("");
+  });
+  $("code-input").addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ e.preventDefault(); tryOpenWithCode(); }
+  });
+  $("code-input").addEventListener("paste", function(e){
+    var d=e.clipboardData||window.clipboardData;
+    if(!d) return;
+    var v=normalizeCodeInput(d.getData("text"));
+    if(!v) return;
+    e.preventDefault();
+    this.value=v;
+    this.classList.remove("invalid");
+    codeMsg("");
+  });
+  $("btn-code-open").addEventListener("click", tryOpenWithCode);
+
+  /* 관리자 발급기 (?admin=1) */
+  $("btn-admin-unlock").addEventListener("click", adminUnlock);
+  $("admin-pin").addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ e.preventDefault(); adminUnlock(); }
+  });
+  $("admin-pin").addEventListener("input", function(){
+    this.classList.remove("invalid"); adminMsg("admin-msg","");
+  });
+  $("admin-name").addEventListener("input", function(){ adminMsg("admin-issue-msg",""); });
+  $("admin-name").addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ e.preventDefault(); $("admin-birth").focus(); }
+  });
+  $("admin-birth").addEventListener("input", function(){
+    var v=String(this.value).replace(/\D/g,"").slice(0,8);
+    if(this.value!==v) this.value=v;
+    adminMsg("admin-issue-msg","");
+  });
+  $("admin-birth").addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ e.preventDefault(); adminIssue(); }
+  });
+  $("btn-admin-issue").addEventListener("click", adminIssue);
+  $("btn-admin-copy-code").addEventListener("click", function(){
+    if(!admin.current) return;
+    copyAccount(admin.current.code, this);
+  });
+  $("btn-admin-copy-msg").addEventListener("click", function(){
+    if(!admin.current) return;
+    copyAccount(customerMessage(admin.current.name, admin.current.code), this);
+  });
+  $("btn-admin-test").addEventListener("click", adminTest);
+  $("btn-admin-back").addEventListener("click", adminBackToPay);
+  $("admin-fab").addEventListener("click", function(){ showScreen("admin"); window.scrollTo({top:0,behavior:"smooth"}); });
+  $("btn-admin-exit").addEventListener("click", function(){ location.href=siteURL(); });
   $("btn-copy").addEventListener("click", copySummary);
   $("btn-again").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
   $("btn-back").addEventListener("click", function(){ showScreen("input"); });
@@ -2482,6 +2959,11 @@ function init(){
   });
 
   bindTopics();
+
+  if(/[?&]admin=1(?:[&#]|$)/.test(location.search)){
+    showScreen("admin");
+    setTimeout(function(){ try{ $("admin-pin").focus(); }catch(e){} },80);
+  }
 }
 
 if(typeof document!=="undefined" && document.getElementById("form")){
