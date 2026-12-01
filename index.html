@@ -726,8 +726,6 @@ body.viewing-pay .topbar{padding-bottom:4px}
             </span>
           </label>
         </div>
-
-        <button type="button" class="btn-ghost" id="btn-sample">샘플로 채우기</button>
       </div>
 
       <div class="action">
@@ -3531,16 +3529,6 @@ function fallbackCopy(text,done){
   document.body.removeChild(ta);
 }
 
-function fillSample(){
-  state.name="홍길동"; state.gender="여성"; state.y=1994; state.m=5; state.d=17; state.hour=6; state.tzFix=false;
-  $("name").value=state.name;
-  document.querySelectorAll(".seg-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-gender")===state.gender)); });
-  setDateInputs(1994,5,17);
-  $("sel-hour").value="6"; $("tz-fix").checked=false;
-  clearFail(); clearInvalid();
-  toast("샘플을 채웠어요 · 바로 '보기'를 눌러 확인하세요");
-}
-
 function init(){
   bindDateInputs();
 
@@ -3565,7 +3553,6 @@ function init(){
   $("tz-fix").addEventListener("change", function(){ state.tzFix=this.checked; });
   $("form").addEventListener("submit", function(e){ e.preventDefault(); run(); });
 
-  $("btn-sample").addEventListener("click", fillSample);
   $("btn-calc").addEventListener("click", run);
   $("btn-copy-acct").addEventListener("click", function(){ copyAccount(PAY.account, this); });
   $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); });
