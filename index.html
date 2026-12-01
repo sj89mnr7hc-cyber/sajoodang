@@ -383,6 +383,42 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
   background:#F8F3EA;border:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.7
 }
 .pay-note b{color:var(--gold)}
+
+/* ── 결제 안내 (계좌이체) ───────────────── */
+.pay-card .card-head{margin-bottom:14px}
+.pay-product{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-radius:14px;
+  background:linear-gradient(120deg,#FBF1E2,#FDF8F0);border:1px solid var(--line)
+}
+.pay-product .nm{font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.35;min-width:0}
+.pay-product .nm small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink3);font-weight:500;margin-top:2px}
+.pay-product .amt{font-family:var(--serif);font-size:23px;font-weight:600;white-space:nowrap}
+.pay-product .amt span{font-family:var(--sans);font-size:12px;color:var(--ink3);margin-left:1px}
+.pay-account{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:#FFFCF6;padding:2px 14px 12px}
+.pay-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(154,107,59,.18)}
+.pay-row:last-of-type{border-bottom:0}
+.pay-k{flex:0 0 auto;font-size:11.5px;color:var(--ink3);letter-spacing:.06em}
+.pay-v{font-size:14.5px;font-weight:600;text-align:right;letter-spacing:.01em;min-width:0}
+.pay-v.acct{font-variant-numeric:tabular-nums;letter-spacing:.05em;font-size:16px}
+.pay-copy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pay-copy .btn-primary{padding:14px 10px;font-size:14px;border-radius:13px}
+.pay-copy .btn-ghost{
+  margin-top:0;padding:13px 10px;font-size:13px;border-radius:13px;
+  border:1px solid var(--line-2);border-style:solid;background:#FBF5EA
+}
+.btn-primary.copied{background:linear-gradient(180deg,#3C6C4C,#2A5138)}
+.pay-help{margin:9px 2px 0;font-size:11.5px;color:#9C9285;line-height:1.65;text-align:center}
+.pay-guide{
+  margin-top:12px;padding:13px 14px;border-radius:13px;background:#F8F3EA;
+  border:1px dashed var(--line-2);font-size:13px;line-height:1.78;color:var(--ink2)
+}
+.pay-guide b{color:var(--gold)}
+.pay-guide .name{color:var(--terra);font-weight:700}
+.pay-actions{margin-top:14px;display:grid;gap:8px}
+.pay-actions .btn-ghost{border-style:solid;background:#FFFCF6}
+body.viewing-pay .hero,
+body.viewing-pay .toc{display:none}
+body.viewing-pay .topbar{padding-bottom:4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -404,7 +440,7 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
     </p>
     <div class="hero-cta">
       <button type="button" class="btn-inline" id="cta-start">9,900원 리포트 시작하기</button>
-      <p class="cta-note">지금은 체험판이라 결제 없이 전체 리포트를 볼 수 있어요</p>
+      <p class="cta-note">정보 입력 → 토스뱅크 9,900원 계좌이체 → 리포트 바로 열람</p>
     </div>
     <ul class="hero-facts">
       <li>사주 8글자 · 지장간 · 12운성</li>
@@ -532,6 +568,46 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
     </p>
   </section>
 
+  <!-- ───────── 결제 안내 ───────── -->
+  <section id="screen-pay" hidden>
+    <div class="card pay-card" id="pay-card">
+      <div class="card-head">
+        <span class="num">STEP 3</span>
+        <div class="grow">
+          <h2>결제 안내</h2>
+          <p>계좌이체로 9,900원을 보내면 리포트가 바로 열립니다.</p>
+        </div>
+      </div>
+
+      <div class="pay-product">
+        <div class="nm">사주당 정밀 사주 리포트<small>질문 3가지 포함 · 총 6장</small></div>
+        <div class="amt" id="pay-price">9,900<span>원</span></div>
+      </div>
+
+      <div class="pay-account">
+        <div class="pay-row"><span class="pay-k">은행</span><span class="pay-v" id="pay-bank">토스뱅크</span></div>
+        <div class="pay-row"><span class="pay-k">계좌번호</span><span class="pay-v acct" id="pay-acct">1000-5592-7046</span></div>
+        <div class="pay-row"><span class="pay-k">예금주</span><span class="pay-v" id="pay-holder">유시은</span></div>
+        <div class="pay-copy">
+          <button type="button" class="btn-primary" id="btn-copy-acct" data-copy="1000-5592-7046">계좌번호 복사</button>
+          <button type="button" class="btn-ghost" id="btn-copy-acct-raw" data-copy="100055927046">숫자만 복사</button>
+        </div>
+        <p class="pay-help">토스 앱 → 송금 → 계좌번호 붙여넣기로 보내시면 됩니다.</p>
+      </div>
+
+      <div class="pay-guide" id="pay-guide">
+        <b>9,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">하늘</span> 로 맞춰 주세요.<br>
+        송금한 뒤 아래 <b>송금 완료</b> 버튼을 누르면 리포트 전체가 바로 열립니다.
+      </div>
+
+      <div class="pay-actions">
+        <button type="button" class="btn-primary" id="btn-pay-open">9,900원 송금 완료 · 리포트 바로 열기</button>
+        <button type="button" class="btn-ghost" id="btn-pay-back">정보 다시 수정하기</button>
+      </div>
+    </div>
+    <p class="disclaimer">계좌번호는 위 버튼으로 복사할 수 있습니다. 입금 확인은 판매자가 따로 하며,<br>송금 후 버튼을 누르면 바로 열람됩니다.</p>
+  </section>
+
   <!-- ───────── 리포트 ───────── -->
   <section id="screen-result" hidden>
     <button type="button" class="back-link" id="btn-back">← 입력으로 돌아가기</button>
@@ -542,8 +618,8 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
     </div>
     <div class="pay-note">
       <span>💳</span>
-      <div><b>9,900원 리포트</b> — 지금은 체험판으로 결제 없이 전체 내용을 열람합니다.
-      실제 결제·회원가입은 이 페이지에 연결되어 있지 않습니다.</div>
+      <div><b>9,900원 리포트</b> — 토스뱅크 1000-5592-7046 (예금주 유시은)으로 입금하는 계좌이체 상품입니다.
+      입금 확인은 판매자가 따로 하며, 송금 후 이 화면이 바로 열립니다.</div>
     </div>
     <footer>전통 만세력 방식(절기·60갑자·지장간·12운성)으로 계산 · 시간을 모르면 삼주로 봅니다</footer>
   </section>
@@ -2205,8 +2281,75 @@ function toast(msg){
 
 function showScreen(which){
   $("screen-input").hidden=(which!=="input");
+  $("screen-pay").hidden=(which!=="pay");
   $("screen-result").hidden=(which!=="result");
   document.body.classList.toggle("viewing-result", which==="result");
+  document.body.classList.toggle("viewing-pay", which==="pay");
+}
+
+/* ── 결제 안내 (계좌이체) ─────────────────────────────── */
+var PAY={
+  product:"사주당 정밀 사주 리포트",
+  price:9900,
+  bank:"토스뱅크",
+  account:"1000-5592-7046",
+  accountRaw:"100055927046",
+  holder:"유시은"
+};
+
+var COPY_LABELS={"btn-copy-acct":"계좌번호 복사","btn-copy-acct-raw":"숫자만 복사"};
+
+function fillPayScreen(){
+  var nm=(lastCtx && lastCtx.name) ? lastCtx.name : (state.name||"");
+  var el=$("pay-name"); if(el) el.textContent=nm;
+  Object.keys(COPY_LABELS).forEach(function(id){
+    var b=$(id); if(!b) return;
+    clearTimeout(b._t);
+    b.textContent=COPY_LABELS[id];
+    b.classList.remove("copied");
+  });
+}
+
+function copyText(text, done){
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.top="0"; ta.style.left="0";
+    ta.style.width="1px"; ta.style.height="1px"; ta.style.opacity="0";
+    document.body.appendChild(ta);
+    var ok=false;
+    try{ ta.select(); ta.setSelectionRange(0,text.length); ok=document.execCommand("copy"); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    if(ok) done(); else toast("복사가 안 되면 계좌번호를 길게 눌러 선택해 주세요");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+
+function copyAccount(text, btn){
+  copyText(text, function(){
+    toast("복사 완료");
+    if(btn){
+      if(!btn._label) btn._label=btn.textContent;
+      btn.textContent="복사 완료 ✓";
+      btn.classList.add("copied");
+      clearTimeout(btn._t);
+      btn._t=setTimeout(function(){
+        btn.textContent=btn._label;
+        btn._label="";
+        btn.classList.remove("copied");
+      },1800);
+    }
+  });
+}
+
+function openReport(){
+  if(!lastCtx){ showScreen("input"); return; }
+  $("result-body").innerHTML=renderReport(lastCtx);
+  showScreen("result");
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(animateBars,60);
 }
 
 function fail(msg){
@@ -2256,10 +2399,9 @@ function run(){
   };
   try{
     lastCtx=analyze(inp);
-    $("result-body").innerHTML=renderReport(lastCtx);
-    showScreen("result");
+    fillPayScreen();
+    showScreen("pay");
     window.scrollTo({top:0,behavior:"smooth"});
-    setTimeout(animateBars,60);
   }catch(err){
     console.error(err);
     fail("계산 중 문제가 생겼습니다: "+err.message);
@@ -2326,6 +2468,10 @@ function init(){
 
   $("btn-sample").addEventListener("click", fillSample);
   $("btn-calc").addEventListener("click", run);
+  $("btn-copy-acct").addEventListener("click", function(){ copyAccount(PAY.account, this); });
+  $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); });
+  $("btn-pay-open").addEventListener("click", openReport);
+  $("btn-pay-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
   $("btn-copy").addEventListener("click", copySummary);
   $("btn-again").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
   $("btn-back").addEventListener("click", function(){ showScreen("input"); });
