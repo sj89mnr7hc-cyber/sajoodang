@@ -43,10 +43,13 @@ a{color:inherit;text-decoration:none}
 .brand .sub{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:var(--ink3);font-weight:500;margin-left:2px}
 @media(max-width:420px){ .brand .sub{display:none} }
 .price-pill{
+  display:inline-flex;align-items:center;gap:6px;
   font-size:11.5px;font-weight:700;color:#FFF6E6;background:linear-gradient(180deg,#2A2520,#1B1815);
   padding:6px 12px;border-radius:99px;letter-spacing:.02em;white-space:nowrap;
   box-shadow:inset 0 0 0 1px rgba(195,154,99,.3);
 }
+.price-pill s{font-weight:500;font-size:10.5px;color:rgba(255,246,230,.52);text-decoration:line-through}
+.price-pill b{color:#FFD9A3;font-weight:800}
 
 /* ── hero banner ────────────────────────── */
 .hero{
@@ -68,6 +71,16 @@ a{color:inherit;text-decoration:none}
 @media(min-width:640px){ .hero{padding:40px 30px 34px} .hero h1{font-size:35px} .hero .lede{font-size:14.5px} }
 .hero-cta{margin-top:20px}
 .cta-note{margin:9px 0 0;font-size:11px;color:#A79C8C}
+.hero-price{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;
+  margin:0 0 13px;font-size:12.5px;color:#8A7B66
+}
+.hero-price s{color:#B3A897;font-size:12px}
+.hero-price b{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--terra);letter-spacing:-0.01em}
+.hero-price em{
+  font-style:normal;font-size:10.5px;font-weight:800;color:#FFF6E6;background:var(--terra);
+  padding:3px 7px;border-radius:99px;letter-spacing:.02em
+}
 .hero-facts{
   display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 0;padding:0;list-style:none;
 }
@@ -178,24 +191,66 @@ input.invalid{border-color:var(--terra) !important;background:#FFF8F4 !important
 .check span{font-size:13px;color:var(--ink2);line-height:1.55}
 .check em{font-style:normal;display:block;font-size:11px;color:#A79C8C;margin-top:2px}
 
-/* ── topics ─────────────────────────────── */
-.counter{float:right;margin:-4px 0 0 10px;line-height:1;text-align:right}
-.counter b{font-family:var(--serif);font-size:26px;color:var(--gold);font-weight:600}
-.counter span{font-size:13px;color:#B3A897}
-.topics{display:grid;grid-template-columns:1fr 1fr;gap:8px;clear:both}
-@media(min-width:560px){ .topics{grid-template-columns:1fr 1fr 1fr} }
-.topic{
-  position:relative;display:flex;align-items:center;gap:7px;text-align:left;
-  padding:13px 11px;border:1px solid var(--line);border-radius:14px;background:#FFFCF6;
-  font-size:13.5px;color:var(--ink2);font-weight:600;cursor:pointer;transition:.16s;
-}
-.topic .em{font-size:16px;line-height:1}
-.topic[aria-pressed="true"]{border-color:var(--gold);background:#F9F0E1;color:var(--ink);box-shadow:0 0 0 1px var(--gold) inset}
-.topic[aria-pressed="true"]::after{content:"✓";position:absolute;top:5px;right:7px;font-size:10px;color:var(--gold)}
-.topic:disabled:not([aria-pressed="true"]){opacity:.4;cursor:not-allowed}
-.note-field{margin-top:12px;animation:fade .25s ease both}
-.note-field label{display:block;font-size:12px;color:var(--gold);font-weight:600;margin-bottom:6px;letter-spacing:.02em}
-textarea{min-height:62px;resize:vertical;font-size:14px}
+/* ── 리포트 심화 · 월별 차트 · 시기 박스 ── */
+.deep{margin-top:16px;padding:14px 15px 15px;border-radius:14px;background:#FCF8F0;border:1px dashed var(--line-2)}
+.deep h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:-0.01em;color:var(--ink)}
+.deep h3 span{font-weight:500;color:var(--ink3);font-size:11.5px;margin-left:5px}
+.deep p{margin:0 0 8px;font-size:13.5px;line-height:1.82;color:var(--ink2)}
+.deep p:last-child{margin-bottom:0}
+.deep strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%, rgba(195,154,99,.28) 62%);padding:0 1px}
+.deep .tips li{font-size:13px}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0 10px}
+@media(min-width:560px){ .md-grid{grid-template-columns:1fr 1fr 1fr} }
+.md-cell{padding:9px 10px;border-radius:11px;background:#FFFCF6;border:1px solid var(--line)}
+.md-cell .t{font-size:10px;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.md-cell .v{display:block;font-size:12px;color:var(--ink2);line-height:1.6;margin-top:2px}
+
+.month-chart{margin-top:12px;padding:13px 12px 11px;border-radius:15px;background:linear-gradient(180deg,#FFFDF8,#FBF4E9);border:1px solid var(--line)}
+.mc-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px}
+.mc-head .t{font-size:12.5px;font-weight:800;color:var(--ink)}
+.mc-head .t b{color:var(--terra);font-weight:800}
+.mc-head .lg{font-size:10px;color:#A79C8C}
+.mc-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:11px}
+.mc-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.mc-v{font-size:8.5px;line-height:1.3;color:#A79C8C;font-variant-numeric:tabular-nums;margin-bottom:3px}
+.mc-bar{width:100%;height:92px;display:flex;align-items:flex-end;background:#F3EADB;border-radius:5px;overflow:hidden}
+.mc-bar i{display:block;width:100%;border-radius:5px;background:linear-gradient(180deg,#CFAA74,#9A6B3B)}
+.mc-col.peak .mc-bar i{background:linear-gradient(180deg,#E7C377,#C08A2E)}
+.mc-col.low .mc-bar i{background:linear-gradient(180deg,#DCA08B,#C45D3E)}
+.mc-col.peak .mc-v{color:#A9793F;font-weight:800}
+.mc-col.low .mc-v{color:#B4543A;font-weight:800}
+.mc-m{font-size:10px;line-height:1.4;color:#837B70;margin-top:4px;font-variant-numeric:tabular-nums}
+.mc-col.peak .mc-m,.mc-col.low .mc-m{color:var(--ink);font-weight:800}
+.mc-gz{font-size:8px;color:#B3A897;line-height:1.2;margin-top:1px;white-space:nowrap}
+.mc-foot{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(154,107,59,.18);font-size:11.5px;line-height:1.65;color:var(--ink3)}
+.mc-foot b{color:var(--ink)}
+.timing{display:grid;gap:8px;margin-top:11px}
+.t-box{padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:#FFFCF6}
+.t-box.gold{background:linear-gradient(120deg,#FBF1E2,#FDF8F0);border-color:rgba(154,107,59,.3)}
+.t-box.warn{background:#FBEDE8;border-color:rgba(196,93,62,.22)}
+.t-box.era{background:linear-gradient(120deg,#F4EFE4,#FBF6EC);border-color:rgba(154,107,59,.24)}
+.t-k{margin:0 0 5px;font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--gold)}
+.t-box.warn .t-k{color:#A24B32}
+.t-row{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.t-row + .t-row{margin-top:5px}
+.t-row .m{display:inline-block;min-width:52px;margin-right:6px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.t-row em{font-style:normal;color:var(--gold);font-weight:700;font-size:11px;margin-left:3px}
+.t-box.warn .t-row em{color:#A24B32}
+
+.sin-card{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#FFFCF6;margin-top:8px}
+.sin-card .hd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sin-card .nm{font-size:13.5px;font-weight:800;color:var(--ink)}
+.sin-card .pos{font-size:9.5px;color:var(--gold);background:#FBF2E1;border:1px solid rgba(154,107,59,.22);border-radius:99px;padding:1px 7px}
+.sin-card p{margin:5px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.sin-card p b{color:var(--ink)}
+.sin-card.good{border-color:rgba(78,122,91,.22);background:#F8FBF8}
+.sin-card.warn{border-color:rgba(196,93,62,.22);background:#FEFAF8}
+.doc-s12{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(154,107,59,.18)}
+.d12r{display:flex;gap:6px;align-items:baseline;padding:3px 0;font-size:11.5px;line-height:1.65}
+.d12t{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:10.5px;letter-spacing:.02em}
+.d12v{color:var(--ink2);min-width:0}
+.d12v small{color:#A79C8C;margin-left:1px}
+
 @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .action{margin-top:16px}
 .form-error{margin:10px 0 0;font-size:13px;color:var(--terra);font-weight:600;text-align:center}
@@ -357,18 +412,6 @@ body.viewing-result .topbar{padding-bottom:4px}
 .seun p{margin:4px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.7}
 .seun.now{background:linear-gradient(90deg,rgba(251,241,224,.85),rgba(251,241,224,0));margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:10px}
 
-/* 질문 카드 */
-.q-title{display:flex;align-items:center;gap:9px;margin-bottom:4px}
-.q-title .qn{
-  flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
-  background:#F4E9D6;color:var(--gold);font-size:12px;font-weight:700;font-family:var(--serif)
-}
-.q-title h2{margin:0;font-family:var(--serif);font-size:17.5px;font-weight:600}
-.q-note{
-  margin:12px 0 14px;padding:10px 12px;border-radius:10px;background:#F8F3EA;
-  border:1px dashed var(--line-2);font-size:12.5px;color:var(--ink2);line-height:1.7
-}
-.q-note b{color:var(--gold);font-size:10px;letter-spacing:.12em;display:block;margin-bottom:2px}
 .result-actions{margin-top:18px;display:grid;gap:9px}
 .result-actions .btn-ghost{border-style:solid;background:#FFFCF6}
 .toast{
@@ -383,17 +426,25 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
   background:#F8F3EA;border:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.7
 }
 .pay-note b{color:var(--gold)}
+.pay-note s{color:#B3A897;font-weight:500;text-decoration:line-through}
 
 /* ── 결제 안내 (계좌이체) ───────────────── */
 .pay-card .card-head{margin-bottom:14px}
 .pay-product{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-radius:14px;
+  display:flex;flex-direction:column;gap:10px;padding:14px 15px;border-radius:14px;
   background:linear-gradient(120deg,#FBF1E2,#FDF8F0);border:1px solid var(--line)
 }
 .pay-product .nm{font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.35;min-width:0}
 .pay-product .nm small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--ink3);font-weight:500;margin-top:2px}
 .pay-product .amt{font-family:var(--serif);font-size:23px;font-weight:600;white-space:nowrap}
 .pay-product .amt span{font-family:var(--sans);font-size:12px;color:var(--ink3);margin-left:1px}
+.pay-product .price-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:8px}
+.pay-product .open-badge{
+  align-self:center;margin-right:auto;
+  font-size:10px;font-weight:800;color:#FFF6E6;background:var(--terra);
+  padding:3px 8px;border-radius:99px;letter-spacing:.02em;white-space:nowrap
+}
+.pay-product .was{font-size:11px;color:#A79C8C;text-decoration:line-through;font-weight:500}
 .pay-account{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:#FFFCF6;padding:2px 14px 12px}
 .pay-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(154,107,59,.18)}
 .pay-row:last-of-type{border-bottom:0}
@@ -499,7 +550,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
 
   <div class="topbar">
     <div class="brand"><span class="mark">四</span>사주당<span class="sub">MANSEYEOK REPORT</span></div>
-    <span class="price-pill">9,900원</span>
+    <span class="price-pill"><s>9,900원</s><b>오픈 특가 4,900원</b></span>
   </div>
 
   <!-- ───────── 서비스 소개 배너 ───────── -->
@@ -511,14 +562,15 @@ body.viewing-pay .topbar{padding-bottom:4px}
       좋은 기운은 키우는 법, 나쁜 기운은 <b>돌려 쓰는 법</b>까지 적어 드립니다.
     </p>
     <div class="hero-cta">
-      <button type="button" class="btn-inline" id="cta-start">9,900원 리포트 시작하기</button>
-      <p class="cta-note">정보 입력 → 토스뱅크 9,900원 계좌이체 → 전용 열람 코드로 리포트 열람</p>
+      <p class="hero-price"><s>정가 9,900원</s> <b>오픈 특가 4,900원</b> <em>약 50% 할인</em></p>
+      <button type="button" class="btn-inline" id="cta-start">4,900원 리포트 시작하기</button>
+      <p class="cta-note">정보 입력 → 토스뱅크 4,900원 계좌이체 → 전용 열람 코드로 리포트 열람</p>
     </div>
     <ul class="hero-facts">
       <li>사주 8글자 · 지장간 · 12운성</li>
-      <li>신살 10종 판별</li>
-      <li>대운 8개 · 세운</li>
-      <li>질문 3가지 맞춤</li>
+      <li>신살·합충형파해 심층</li>
+      <li>대운 8개 · 2026~2028 세운</li>
+      <li>월별 12달 흐름 그래프</li>
     </ul>
   </header>
 
@@ -526,15 +578,15 @@ body.viewing-pay .topbar{padding-bottom:4px}
   <section class="toc">
     <div class="toc-head">
       <h2>리포트는 이렇게 구성됩니다</h2>
-      <p>총 6장 · 읽는 데 약 12분</p>
+      <p>총 6장 · 읽는 데 약 18분</p>
     </div>
     <div class="toc-grid">
-      <div class="item"><span class="n">01</span><div><b>원국 핵심 &amp; 직설 진단</b><span>타고난 기질, 충·신살의 함정, 기운 돌리는 법</span></div></div>
-      <div class="item"><span class="n">02</span><div><b>직업 · 일하는 방식</b><span>맞는 업종, 피할 일, 혼자형 vs 관리자형</span></div></div>
-      <div class="item"><span class="n">03</span><div><b>재물운 3단계</b><span>모으는 법 · 지키는 법 · 불리는 법</span></div></div>
-      <div class="item"><span class="n">04</span><div><b>연애 &amp; 배우자운</b><span>끌리는 스타일, 갈등 포인트, 맞는 배우자 기운</span></div></div>
-      <div class="item"><span class="n">05</span><div><b>대운 · 세운 흐름</b><span>지금 대운 해석과 2027 정미년 포인트</span></div></div>
-      <div class="item"><span class="n">06</span><div><b>질문 3가지 맞춤 답변</b><span>고른 주제에 원국 근거로 답</span></div></div>
+      <div class="item"><span class="n">01</span><div><b>원국 핵심 &amp; 직설 진단</b><span>타고난 기질, 오행 과부족, 기운 돌리는 법</span></div></div>
+      <div class="item"><span class="n">02</span><div><b>직업 · 적성 · 일하는 방식</b><span>맞는 업종, 피할 일, 조직 포지션, 3년 로드맵</span></div></div>
+      <div class="item"><span class="n">03</span><div><b>재물운 3단계</b><span>모으는 법 · 지키는 법 · 불리는 법 + 지출 규칙</span></div></div>
+      <div class="item"><span class="n">04</span><div><b>연애 &amp; 배우자운</b><span>배우자상, 연애 패턴, 결혼 시기</span></div></div>
+      <div class="item"><span class="n">05</span><div><b>대운 · 세운 · 월별 흐름</b><span>지금 대운, 2026~2028, 12달 그래프와 최고의 달</span></div></div>
+      <div class="item"><span class="n">06</span><div><b>신살 · 합충형파해 심층 &amp; 개운 처방</b><span>하나하나의 작용, 실생활 활용법, 피할 선택·밀 시기</span></div></div>
     </div>
   </section>
 
@@ -614,22 +666,8 @@ body.viewing-pay .topbar{padding-bottom:4px}
         <button type="button" class="btn-ghost" id="btn-sample">샘플로 채우기</button>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <span class="num">STEP 2</span>
-          <div class="grow">
-            <h2>질문 3가지</h2>
-            <p>궁금한 주제를 최대 3개까지. 구체적인 고민은 비워 두어도 됩니다.</p>
-          </div>
-          <div class="counter" aria-live="polite"><b id="counter-num">0</b><span>/3</span></div>
-        </div>
-
-        <div class="topics" id="topics"></div>
-        <div id="notes"></div>
-      </div>
-
       <div class="action">
-        <button type="button" class="btn-primary" id="btn-calc">사주와 질문 3가지 보기</button>
+        <button type="button" class="btn-primary" id="btn-calc">정밀 사주 리포트 보기</button>
         <p class="form-error" id="form-error" role="alert" hidden></p>
       </div>
     </form>
@@ -644,16 +682,20 @@ body.viewing-pay .topbar{padding-bottom:4px}
   <section id="screen-pay" hidden>
     <div class="card pay-card" id="pay-card">
       <div class="card-head">
-        <span class="num">STEP 3</span>
+        <span class="num">STEP 2</span>
         <div class="grow">
           <h2>결제 안내</h2>
-          <p>계좌이체로 9,900원을 보낸 뒤, 입금 확인 후 받은 <b>전용 열람 코드</b>로 리포트를 엽니다.</p>
+          <p>계좌이체로 4,900원을 보낸 뒤, 입금 확인 후 받은 <b>전용 열람 코드</b>로 리포트를 엽니다.</p>
         </div>
       </div>
 
       <div class="pay-product">
-        <div class="nm">사주당 정밀 사주 리포트<small>질문 3가지 포함 · 총 6장</small></div>
-        <div class="amt" id="pay-price">9,900<span>원</span></div>
+        <div class="nm">사주당 정밀 사주 리포트<small>총 6장 · 명식 · 신살 · 대운 · 월별 흐름</small></div>
+        <div class="price-row">
+          <span class="open-badge">오픈 특가 · 약 50% 할인</span>
+          <s class="was">정가 9,900원</s>
+          <div class="amt" id="pay-price">4,900<span>원</span></div>
+        </div>
       </div>
 
       <div class="pay-account">
@@ -668,12 +710,12 @@ body.viewing-pay .topbar{padding-bottom:4px}
       </div>
 
       <div class="pay-guide" id="pay-guide">
-        <b>9,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">하늘</span>로 맞춰 주세요.
+        <b>4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">하늘</span>로 맞춰 주세요.
       </div>
 
       <div class="pay-notice" id="pay-notice">
         <span>💬</span>
-        <div>9,900원 송금 후 아래 오픈채팅으로 입금자명과 생년월일을 보내주시면 전용 열람 코드를 바로 보내드립니다.</div>
+        <div>4,900원 송금 후 아래 오픈채팅으로 입금자명과 생년월일을 보내주시면 전용 열람 코드를 바로 보내드립니다.</div>
       </div>
 
       <a class="btn-kakao" id="btn-kakao" href="https://open.kakao.com/o/s0vagvZi" target="_blank" rel="noopener">
@@ -770,7 +812,7 @@ body.viewing-pay .topbar{padding-bottom:4px}
     </div>
     <div class="pay-note">
       <span>💳</span>
-      <div><b>9,900원 리포트</b> — 토스뱅크 1000-5592-7046 (예금주 유시은)으로 입금하는 계좌이체 상품입니다.
+      <div><b>오픈 특가 4,900원 리포트</b> <s>정가 9,900원</s> — 토스뱅크 1000-5592-7046 (예금주 유시은)으로 입금하는 계좌이체 상품입니다.
       입금 확인 후 보내드린 전용 열람 코드로 열립니다.</div>
     </div>
     <footer>전통 만세력 방식(절기·60갑자·지장간·12운성)으로 계산 · 시간을 모르면 삼주로 봅니다</footer>
@@ -878,15 +920,6 @@ var HOURS = [
   {i:9, label:"유시 酉時 · 오후 5~7시"},
   {i:10,label:"술시 戌時 · 저녁 7~9시"},
   {i:11,label:"해시 亥時 · 밤 9~11시"}
-];
-
-var TOPICS = [
-  {key:"job",   em:"💼", label:"직업·일"},
-  {key:"money", em:"💰", label:"재물·사업"},
-  {key:"love",  em:"💕", label:"연애·배우자"},
-  {key:"family",em:"👶", label:"자식·가정"},
-  {key:"y2027", em:"🗓️", label:"2027년 운세"},
-  {key:"luck",  em:"🎨", label:"개운 색·행운"}
 ];
 
 var CHEONEUL = {0:[1,7],4:[1,7],6:[1,7], 1:[0,8],5:[0,8], 2:[11,9],7:[11,9], 8:[5,3],9:[5,3], 3:[2,6]};
@@ -1340,7 +1373,7 @@ function analyze(inp){
   return {
     raw:raw, chars:chars, counts:counts,
     dayStem:raw.dayStem, dayBranch:raw.dayBranch, timeKnown:raw.timeKnown, tzFix:raw.tzFix,
-    gender:inp.gender, name:(inp.name||"").trim(), topics:inp.topics||[], notes:inp.notes||{},
+    gender:inp.gender, name:(inp.name||"").trim(),
     tgCount:tgCount, groupCount:groupCount, topGroup:topGroup, hiddenTG:hiddenTG,
     maxCount:maxCount, topEls:topEls, bottomEls:bottomEls, minCount:minCount,
     missing:missing, thin:thin, lackEl:lackEl,
@@ -1568,11 +1601,34 @@ function baseContent(ctx){
       "이 사주에서 가장 빨리 효과 보는 것: "+ELEM[ctx.topEls[0]].boost+"."
     ]);
 
+  var G_LINE={비겁:"내 이름으로 밀어붙이는 힘",식상:"만들고 표현하는 힘",재성:"현실·돈·관리하는 힘",
+              관성:"책임·규율을 견디는 힘",인성:"배우고 쌓는 힘"};
+  var deep='<h3>더 깊이 — 이 사주의 생활 패턴 <span>십성 분포 · 강약 · 오행</span></h3>'+
+    '<p>같은 강약이라도 <strong>'+ctx.topGroup+'('+GROUP_DESC[ctx.topGroup]+')</strong>이 두꺼우면 삶의 문법이 달라집니다. 당신은 에너지가 '+ctx.topGroup+' 쪽으로 먼저 나가는 사람이라, 그쪽 일을 할 때 시간이 빨리 가고 다른 일은 유난히 무겁게 느껴집니다. 그래서 <b>‘무엇을 잘하나’보다 ‘무엇을 오래 할 수 있나’</b>로 직업을 고르는 게 이 사주에 맞습니다.</p>'+
+    '<div class="md-grid">'+
+      Object.keys(ctx.groupCount).map(function(k){
+        return '<div class="md-cell"><span class="t">'+k+' '+ctx.groupCount[k]+'</span><span class="v">'+G_LINE[k]+'</span></div>';
+      }).join('')+
+      '<div class="md-cell"><span class="t">강약</span><span class="v">'+ctx.strength+' — '+(ctx.strength==="신강"?"힘이 남습니다":ctx.strength==="신약"?"힘이 모자랍니다":"균형형")+'</span></div>'+
+      '<div class="md-cell"><span class="t">가장 얇은 기운</span><span class="v">'+lackText(ctx)+' — '+ELEM[ctx.lackEl].under.split(".")[0]+'</span></div>'+
+    '</div>'+
+    '<p><strong>강약이 실제로 나타나는 방식.</strong> '+
+      (ctx.strength==="신강" ? "힘이 남아서 문제입니다. 벌인 일을 감당할 체력은 있는데 사람을 쓰는 데 인색해 혼자 다 하다 지칩니다. 일을 줄이는 게 아니라 나누는 연습이 필요합니다."
+       : ctx.strength==="신약" ? "하고 싶은 일이 힘보다 앞섭니다. 벌리는 속도보다 회복 속도가 느려 중간에 멈추는 패턴이 반복됩니다. 의지가 아니라 도구·사람·루틴으로 힘을 빌리세요."
+       : "버티는 힘과 쓰는 힘이 비슷합니다. 좋게 말하면 균형이고, 나쁘게 말하면 결정을 미루는 이유가 됩니다. 판을 키우려면 하나는 포기해야 합니다.")+'</p>'+
+    '<p><strong>오행 과부족은 몸에서 먼저 신호를 보냅니다.</strong> 과한 '+ELEM[ctx.topEls[0]].k+j(ELEM[ctx.topEls[0]].k,"은","는")+' '+ELEM[ctx.topEls[0]].over+
+      ' 반대로 부족한 '+ELEM[ctx.lackEl].k+j(ELEM[ctx.lackEl].k,"은","는")+' '+ELEM[ctx.lackEl].under+
+      ' 이 둘을 생활 습관으로 다스리면 판단이 흔들리지 않습니다.</p>'+
+    tips([
+      "이 사주가 반복하는 실수 하나: "+dm.trap+" — 이걸 알아차리는 순간 절반은 고쳐집니다.",
+      "에너지를 쓰는 순서를 정하세요. 하루 중 가장 집중되는 2시간을 "+ELEM[ctx.topEls[0]].act+"에 쓰고, 나머지는 회복에 두세요.",
+      "가장 빠른 개운: "+ELEM[ctx.topEls[0]].use
+    ]);
   return {
     verdict: "8자 중 "+topElText(ctx)+" "+ctx.maxCount+"개, "+bottomElText(ctx)+" "+ctx.minCount+"개. <strong>"+dm.title+"</strong>의 함정은 "+dm.trap,
     s1t:"냉정한 진단 <span>좋은 말은 빼고</span>", s1:s1,
     s2t:"안 좋은 기운, 돌려 쓰는 법 <span>억누르면 병이 됩니다</span>", s2:s2,
-    s3t:"좋은 기운 극대화법 <span>이기는 판을 크게</span>", s3:s3
+    s3t:"좋은 기운 극대화법 <span>이기는 판을 크게</span>", s3:s3, deep:deep
   };
 }
 
@@ -1659,13 +1715,35 @@ function jobContent(ctx){
       "3년 뒤를 보려면 지금 직무에서 '대표가 될 수 있는 일'인지 확인하세요. 아니면 그 자리는 소모입니다."
     ]);
 
+  var y26j=ctx.seuns.filter(function(x){ return x.year===2026; })[0];
+  var y27j=ctx.seuns.filter(function(x){ return x.year===2027; })[0];
+  var y28j=ctx.seuns.filter(function(x){ return x.year===2028; })[0];
+  var deep='<h3>더 깊이 — 3년 커리어 로드맵 <span>포지션 · 업종 · 이직 타이밍</span></h3>'+
+    '<p><strong>지금 붙어야 할 포지션.</strong> '+GROUP_ROLE[ctx.topGroup]+'. 여기서 \'권한\'이 있는지가 규모보다 중요합니다. 같은 일이라도 결재선이 길면 이 사주는 6개월 만에 흥미를 잃습니다.</p>'+
+    '<div class="md-grid">'+
+      '<div class="md-cell"><span class="t">무기</span><span class="v">'+GROUP_SHORT[ctx.topGroup]+' — '+ctx.topGroup+' '+ctx.groupCount[ctx.topGroup]+'개</span></div>'+
+      '<div class="md-cell"><span class="t">무대</span><span class="v">'+ELEM[ctx.topEls[0]].industry.split("·").slice(0,3).join("·")+'</span></div>'+
+      '<div class="md-cell"><span class="t">속도</span><span class="v">'+(ctx.strength==="신강"?"빠르게 밀되 사람을 남겨라":ctx.strength==="신약"?"작게 자주, 회복을 끼워라":"한 번에 하나씩")+'</span></div>'+
+      '<div class="md-cell"><span class="t">리스크</span><span class="v">'+(function(){ var w=worstRel(ctx); var m={충:"잦은 변화·이직으로 흔들림",원진:"서운함이 쌓이는 인간관계",형:"자존심 싸움·뒷말",파:"마무리 직전에 깨짐",해:"오해·잔소리",육합:"끊기 어려운 인연"}; return w? m[w.kind]||"관계선의 소모" : "큰 흠 없음 — 안정이 자산"; })()+'</span></div>'+
+    '</div>'+
+    '<p><strong>2026~2028 흐름.</strong> '+
+      (y26j? '2026년은 '+y26j.stemTG+'의 해로, 벌이기보다 정리하기에 맞습니다. 지금 회사에서 \'내 자리\'를 정리하고 포트폴리오를 만드세요. ':'')+
+      (y27j? '2027년은 '+y27j.stemTG+'이 들어와 직책·소속이 움직이는 해입니다. 이직·승진·전환은 2027년 상반기에 걸어야 붙습니다. ':'')+
+      (y28j? '2028년은 '+y28j.stemTG+'의 해로 성과가 돈으로 바뀝니다. 2027년에 잡은 자리를 2028년에 값으로 바꾸세요.':'')+'</p>'+
+    '<p><strong>이직 타이밍.</strong> '+((y27j&&(y27j.stemTG==="정관"||y27j.stemTG==="편관"))? '2027년은 관성이 들어오는 해라 이직·승진에 가장 유리합니다. 지금부터 3월까지 지원서와 경력을 정리해 두세요.'
+      : '관성이 강하게 들어오는 해(2027)에 움직이는 게 안전합니다. 그 전까지는 지금 자리에서 성과를 숫자로 남기세요.')+'</p>'+
+    tips([
+      "면접에서 ‘이 자리가 3년 뒤 어디로 이어지나’를 물으세요. 이 사주는 성장이 안 보이면 못 버팁니다.",
+      "이직은 상사 한 명을 보고 결정하세요. 연봉 차이보다 그 사람이 3년을 좌우합니다.",
+      "사람을 쓸 때는 한 명을 제대로. 여럿을 동시에 거느리면 통제가 안 됩니다."
+    ]);
   return {
     verdict:"직업은 <strong>"+mode+"</strong>입니다. "+modeTxt+" 가장 피해야 할 것은 "+(
       관===0 ? "규칙이 많은 관리직" : 식===0 ? "영업·발표 직무" : 재===0 ? "정산 중심 자영업" : "감정 노동 과다 직무")+"입니다.",
     s1t:"냉정한 진단 <span>조직에서 어디서 부딪히는가</span>", s1:s1,
     s2t:"안 맞는 일, 돌려 쓰는 법 <span>약점을 없애지 말고 우회</span>", s2:s2,
     s3t:"맞는 업종과 역할 <span>이기는 판</span>", s3:s3,
-    mode:mode
+    mode:mode, deep:deep
   };
 }
 function ELEMAct(i){ return ELEM[i].act; }
@@ -1714,11 +1792,26 @@ function moneyContent(ctx){
       "재물운을 끌어올리는 가장 현실적인 행동: "+ELEM[(ctx.missing.length?ctx.missing[0]:ctx.lackEl)].boost+" — 부족한 기운을 생활 습관으로 채우면 판단이 흔들리지 않습니다."
     ]);
 
+  var deep='<h3>더 깊이 — 돈의 구조를 바꾸는 세 가지 장치 <span>수입 · 지출 · 투자</span></h3>'+
+    '<p><strong>수입 구조.</strong> '+(재>=2 ? "들어오는 돈의 폭이 큰 대신 변동도 큽니다. 한 곳에서만 나오는 수입은 위험하니, 결이 다른 수입원을 하나 더 두세요."
+      : 재===0 ? "수입이 한 곳에만 묶여 있고, 성과가 값으로 바뀌는 데 약합니다. ‘내가 만든 것’을 팔 수 있는 형태로 하나 만들어 두세요."
+      : "꾸준한 수입이 강점입니다. 다만 그 수입이 사람에게 매여 있으면 협상력이 없습니다.")+'</p>'+
+    '<p><strong>지출 규칙.</strong> '+(비>=2 ? "사람 때문에 새는 돈이 1순위입니다. 경조사·모임·빌려주는 돈에 월 상한을 정하고, 넘으면 다음 달로 넘기세요."
+      : 재>=3 && ctx.strength==="신약" ? "들어오는 만큼 나가는 구조입니다. 월급날 자동이체로 먼저 떼고, 카드 한도를 수입의 70%로 낮춰 두세요."
+      : "지출 자체는 크지 않습니다. 문제는 마무리 — 구독·자동결제를 분기마다 한 번씩 정리하세요.")+'</p>'+
+    '<p><strong>투자 성향.</strong> '+(ctx.strength==="신강" ? "직접 판단하는 쪽을 좋아합니다. 다만 ‘확신’으로 크게 걸면 한 번에 잃습니다. 한 종목·한 자산에 20%를 넘기지 마세요."
+      : ctx.strength==="신약" ? "남의 말에 흔들리기 쉬워, 규칙이 없는 투자는 손해로 이어집니다. 자동 적립·분산처럼 결정을 줄이는 방식이 맞습니다."
+      : "판단은 무난합니다. 대신 결정을 미루다 기회를 놓치니, 분기별로 한 번은 점검일을 정하세요.")+'</p>'+
+    tips([
+      "비상금은 최소 3개월치. 이 사주는 비상금이 있으면 판단이 달라지고, 없으면 급한 결정을 합니다.",
+      "큰 지출은 24시간 뒤에. 장바구니에 넣고 자고 나서 사도 대부분은 안 사게 됩니다.",
+      "돈을 불리는 가장 빠른 길: "+ELEM[ctx.topEls[0]].act+"를 상품으로 만드는 것."
+    ]);
   return {
     verdict:"돈은 <strong>"+(재===0?"버는 재주와 모으는 재주가 따로 노는 구조":재>=3?"크게 들어오고 크게 나가는 구조":"꾸준히 모이는 구조")+"</strong>입니다. 다만 "+(비>=2?"사람 쪽에서":재>=3?"지출 쪽에서":관>=3?"고정비 쪽에서":"마무리에서")+" 새고 있습니다.",
     s1t:"모으는 법 <span>버는 구조 진단</span>", s1:s1,
     s2t:"지키는 법 <span>돈 새는 구멍</span>", s2:s2,
-    s3t:"불리는 법 <span>판 키우기</span>", s3:s3
+    s3t:"불리는 법 <span>판 키우기</span>", s3:s3, deep:deep
   };
 }
 
@@ -1790,12 +1883,31 @@ function loveContent(ctx){
       "관계를 오래 가게 하는 한 가지: 상대의 장점을 소리 내어 말하기. 이 사주는 인정받을 때 가장 빛납니다."
     ]);
 
+  var deep='<h3>더 깊이 — 배우자상 · 연애 패턴 · 결혼 시기 <span>1인 사주 기준</span></h3>'+
+    '<p><strong>배우자상.</strong> 일지 '+BRANCHES[dj.branch]+'의 결 — '+SPOUSE_FACE[dj.branch]+' 여기에 부족한 '+ELEM[spouseEl].k+' 기운을 가진 사람이 오래 편합니다: '+
+      (ELEM[spouseEl].k==="목" ? "새로 시작하고 앞장서는 사람" : ELEM[spouseEl].k==="화" ? "표현이 분명하고 사람을 웃게 하는 사람"
+       : ELEM[spouseEl].k==="토" ? "생활을 단단히 잡고 약속을 지키는 사람" : ELEM[spouseEl].k==="금" ? "원칙이 있고 말이 깔끔한 사람"
+       : "유연하고 지적인 사람")+'. 직업으로는 '+ELEM[spouseEl].industry.split("·").slice(0,2).join("·")+' 쪽에서 만날 확률이 높습니다.</p>'+
+    '<p><strong>연애 패턴.</strong> '+
+      (hasSin(ctx,"도화살") ? "사람이 먼저 다가오는 자리라 선택지가 많습니다. 문제는 고르는 기준이 ‘설렘’에만 걸려 있다는 것."
+       : "먼저 다가가는 타입은 아닙니다. 알수록 좋아지는 쪽이라, 세 번 만나기 전에 판단하지 마세요.")+' '+
+      (sc>=3 ? "끌리는 사람이 나를 흔드는 사람일 확률이 높습니다. 안정된 사람이 심심하게 느껴지면 그건 사주가 아니라 습관입니다."
+       : sc===0 ? "기준이 없으면 사람에게 끌려다니고, 기준이 있으면 아주 단단해집니다. 기준을 종이에 적어 두세요."
+       : "설렘 다음에 ‘10년 뒤 대화가 되는가’를 반드시 물으세요.")+'</p>'+
+    '<p><strong>결혼 시기.</strong> '+((isF)
+      ? "2027 정미년에 정관이 들어옵니다 — 여성 사주에서 배우자 별이 움직이는 해입니다. 결혼·약속·소개는 2027년 상반기가 창입니다."
+      : "2027 정미년에 정인이 들어옵니다. 관계를 문서로 굳히기 좋은 해입니다. 상반기에 결정하세요.")+' 대운이 바뀌는 해에는 생활이 함께 바뀌니, 그 전에 생활 리듬을 맞춰 두는 게 좋습니다.</p>'+
+    tips([
+      "서운한 일은 그날 말하세요. 이 사주는 쌓아 두면 관계가 아니라 병이 됩니다.",
+      "상대의 장점을 소리 내어 말하세요. 이 사주는 인정받을 때 가장 빛납니다.",
+      "결혼 전에는 ‘생활 리듬’을 보세요. 사랑보다 생활이 오래 갑니다."
+    ]);
   return {
     verdict:"끌리는 사람은 <strong>"+SPOUSE_FACE[dj.branch].split(".")[0]+"</strong>입니다. "+
       (cDj.length? "갈등은 "+cDj[0].name+"에서 옵니다." : bDj.length? "인연은 "+bDj[0].name+"으로 붙습니다." : "갈등은 참고 넘기는 습관에서 옵니다."),
     s1t:"냉정한 진단 <span>끌리는 사람과 갈등 포인트</span>", s1:s1,
     s2t:"관계를 돌려 쓰는 법 <span>거리 조절</span>", s2:s2,
-    s3t:"잘 맞는 배우자 기운 <span>누구와 오래 가는가</span>", s3:s3
+    s3t:"잘 맞는 배우자 기운 <span>누구와 오래 가는가</span>", s3:s3, deep:deep
   };
 }
 
@@ -1862,7 +1974,19 @@ function daewoonContent(ctx){
       "운을 기다리지 마세요. 이 사주는 움직일 때 운이 붙고, 멈추면 생각만 늘어납니다."
     ]);
 
-  return {s1:s1,s2:s2,s3:s3};
+  var y26d=ctx.seuns.filter(function(x){ return x.year===2026; })[0];
+  var y28d=ctx.seuns.filter(function(x){ return x.year===2028; })[0];
+  var deep='<h3>더 깊이 — 이 그래프를 쓰는 법 <span>점수보다 순서</span></h3>'+
+    '<p>월별 점수는 <strong>천간·지지의 십성, 오행 과부족, 원국과의 충·합, 12운성</strong>을 합산한 값입니다. 점수가 높은 달은 문이 열린 달이고, 낮은 달은 같은 노력이 덜 남는 달입니다. 낮은 달에 쉬라는 뜻이 아니라 <b>큰 결정을 미루라는 뜻</b>입니다.</p>'+
+    '<p><strong>2026 병오년.</strong> '+(y26d? y26d.stemTG+'·'+y26d.branchTG+' — '+TG26(y26d.stemTG):'')+' 확장보다 정리. 지금 가진 것을 점검하고 2027년에 쓸 씨앗을 고르는 해입니다.</p>'+
+    '<p><strong>2028 무신년.</strong> '+(y28d? y28d.stemTG+'·'+y28d.branchTG+' — '+TG26(y28d.stemTG):'')+' 2027년에 잡은 자리를 값으로 바꾸는 해입니다. 벌이기보다 수확하기에 맞습니다.</p>'+
+    '<p><strong>대운이 바뀌는 해.</strong> 판이 바뀌는 해에는 이사·이직·결혼 같은 큰 변화가 겹칩니다. 미리 준비하면 충격이 아니라 기회가 됩니다. 새 대운이 시작되기 1년 전부터 돈·집·관계를 정리해 두세요.</p>'+
+    tips([
+      "황금 달에는 ‘미루던 결정’을, 조심할 달에는 ‘정리와 점검’을 배치하세요.",
+      "점수가 낮은 달에 계약했다면 중간 점검일을 꼭 정하세요. 이 사주는 마무리에서 새기 쉽습니다.",
+      "그래프는 2027년 기준입니다. 해가 바뀌면 같은 계산으로 갱신해 다시 보세요."
+    ]);
+  return {s1:s1,s2:s2,s3:s3, deep:deep};
 }
 function TG26(tg){
   var m={비견:"내 힘이 세지고 경쟁이 붙습니다.",겁재:"돈과 사람이 함께 흔들립니다.",식신:"표현과 생산이 트입니다.",상관:"재능이 터지지만 말로 사람을 잃기 쉽습니다.",편재:"큰 돈의 흐름이 들어옵니다.",정재:"꾸준한 소득과 계약이 붙습니다.",편관:"압박과 돌파가 함께 옵니다.",정관:"책임과 명예, 문서가 붙습니다.",편인:"배움과 재편이 시작됩니다.",정인:"보호와 지원이 붙습니다."};
@@ -1870,130 +1994,345 @@ function TG26(tg){
 }
 
 /* ════════════════════════════════════════════════════════════════
-   13. 섹션 ⑥ 질문 3가지
+   13. 섹션 ⑥ 신살·합충형파해 심층 해설 & 개운 처방
    ════════════════════════════════════════════════════════════════ */
-function topicContent(ctx, key){
-  var note=((ctx.notes&&ctx.notes[key])||"").trim();
-  var hook = note? '<div class="q-note"><b>적어 주신 고민</b>'+esc(note)+'</div>' : '';
-  var y27=null; ctx.seuns.forEach(function(s){ if(s.year===2027) y27=s; });
-  var g=ctx.groupCount, dw=ctx.daewoon;
-  var cur=(dw.current>=0)?dw.items[dw.current]:dw.items[0];
-  var dj=charAt(ctx,"일");
-  var isF=(ctx.gender==="여성");
+/* 신살별 실생활 활용법 · 주의점 */
+var SINSAL_DEEP = {
+  도화살:{use:"사람을 끄는 힘을 '직업'에 쓰세요. 영업·상담·방송·서비스·교육처럼 사람을 마주하는 자리에서 매력이 곧 실적이 됩니다. 소개·모임에서 인연이 붙는 자리이기도 합니다.",
+    care:"경계가 없으면 호감이 오해로 바뀝니다. 이성 문제·소문·구설이 붙기 쉬우니, 사적인 자리와 일하는 자리를 분리하세요."},
+  장성살:{use:"무리의 중심을 잡는 힘입니다. 모임의 총무·팀장·프로젝트 리드처럼 '대표성'이 필요한 자리를 맡으면 사람이 따라옵니다.",
+    care:"리더 자리를 피하면 답답해지고, 리더인데 책임을 나누지 않으면 몸이 먼저 상합니다. 혼자 다 하지 마세요."},
+  역마살:{use:"이동이 곧 기회입니다. 출장·현장·이사·온라인처럼 공간을 넘는 일에서 운이 붙습니다. 해외·지방 거래, 유통·무역도 잘 맞습니다.",
+    care:"한자리에 묶어 두면 마음이 먼저 떠납니다. 다만 도피성 이직·이사는 같은 문제를 들고 갈 뿐입니다."},
+  화개살:{use:"혼자 깊어지는 힘입니다. 공부·예술·전문 기술·종교·철학처럼 '한 우물'을 파는 일에서 빛납니다. 글쓰기·연구·브랜딩에 유리합니다.",
+    care:"몰입이 사람을 멀어지게 합니다. 고립이 길어지면 생각이 꼬이니, 결과물을 밖으로 꺼내는 습관을 드세요."},
+  천을귀인:{use:"막힐 때 사람이 나타나는 복입니다. 도움을 요청하는 데 인색하지 마세요. 귀인은 '부탁을 잘하는 사람'에게 옵니다.",
+    care:"귀인을 기다리기만 하면 제 일이 남에게 넘어갑니다. 받은 도움은 기록해 두고 갚으세요."},
+  태극귀인:{use:"벌인 일이 중간에 흔들려도 결말이 뒤집히는 복입니다. 오래 걸리는 공부·사업·저축처럼 '끝까지 가는 일'에 붙습니다.",
+    care:"결말이 좋다는 말에 중간 점검을 건너뛰면, 마지막에 체력이 먼저 떨어집니다."},
+  문창귀인:{use:"글·시험·문서로 인정받는 자리입니다. 자격증·기획서·계약서·콘텐츠처럼 '써서 남는 일'에 힘을 실어 주세요.",
+    care:"머리로만 하면 실무가 약해집니다. 문서를 실제 결과물로 연결하는 습관이 필요합니다."},
+  학당귀인:{use:"배움을 오래 이어 가는 힘입니다. 학원·스터디·독학 모두 잘 붙고, 가르치는 자리에서도 인정받습니다.",
+    care:"배우기만 하고 자격·결과물로 굳히지 않으면 경력에 남지 않습니다."},
+  금여:{use:"제대로 갖춘 것을 오래 쓰는 복입니다. 좋은 물건·좋은 자리·좋은 사람을 고르는 눈이 있고, 재물이 새지 않게 지켜 줍니다.",
+    care:"'제대로'에 집착하면 시작이 늦습니다. 80%에서 쓰고 고치세요."},
+  홍염:{use:"가까워질수록 매력이 올라가는 자리입니다. 소개팅·상담·접객·방송처럼 '두 번째 만남'이 중요한 일에 유리합니다.",
+    care:"첫인상 승부에서는 약합니다. 첫 자리에서 과하게 꾸미기보다 말투와 리듬을 다듬으세요."},
+  천덕귀인:{use:"큰 흉을 비켜 가는 덕입니다. 사고·관재·큰 손실을 미리 피하는 감각이 있고, 주변에 '덕 보는 사람'으로 남습니다.",
+    care:"'잘 피했다'는 데 안심하면 준비가 느슨해집니다. 운은 대비하는 사람에게만 붙습니다."},
+  월덕귀인:{use:"주변의 음덕이 붙는 자리입니다. 다툼·구설을 눌러 주니 중재·조율·상담 역할에서 강합니다.",
+    care:"중재만 하다 정작 내 몫을 못 챙기기 쉽습니다. 내 요구도 한 번은 말하세요."},
+  반안살:{use:"자리를 얻고 지키는 안정과 명예입니다. 승진·승급·자격·관직처럼 '자리'가 붙는 일에 유리합니다.",
+    care:"안정에 눌러앉아 판이 작아지기 쉽습니다. 3년마다 자리를 키우는 계획을 세우세요."},
+  지살:{use:"새 출발과 이동에 길이 열리는 자리입니다. 이사·창업·전근·새 프로젝트의 첫발에 쓰면 좋습니다.",
+    care:"시작만 반복하면 아무것도 남지 않습니다. 하나를 정해 1년은 마무리하세요."},
+  양인살:{use:"날카로운 결단과 승부욕입니다. 마감이 있는 일·현장·의료·법·운동처럼 '몸으로 버티는' 자리에서 강합니다.",
+    care:"몸으로 부딪히는 일이 잦으면 부상·수술수(手術數)가 붙습니다. 속도 조절과 안전이 처방입니다."},
+  백호대살:{use:"강한 기세를 다루면 추진력, 놓으면 사고입니다. 위기 대응·현장 지휘·단기 승부에 강합니다.",
+    care:"흥분 상태의 결정·과속·과음이 화를 부릅니다. 큰일 전날은 일찍 자는 것만으로 절반이 막힙니다."},
+  괴강살:{use:"극단으로 치우치는 힘은 리더와 독선 사이입니다. 조직을 새로 세우거나 판을 바꾸는 자리에서 빛납니다.",
+    care:"한번 정한 것을 뒤집기 어렵습니다. 결정 전에 반대 의견을 한 명에게 반드시 들으세요."},
+  현침살:{use:"바늘처럼 꽂히는 말과 집중력입니다. 정밀한 일·글·디자인·의료·수술처럼 '정확함'이 값이 되는 자리에 맞습니다.",
+    care:"말이 날카로워 가까운 사람에게 상처를 줍니다. 지적하기 전에 한 박자 쉬고 '요청'으로 바꾸세요."},
+  귀문관살:{use:"예민한 감각과 직관입니다. 사람 마음을 읽고 몰입하는 힘이 있어 상담·기획·예술·연구에 유리합니다.",
+    care:"생각이 꼬여 잠을 잃기 쉽습니다. 밤의 판단은 아침에 다시 보세요."},
+  공망:{use:"채워도 허한 자리입니다. 이 영역은 '소유'보다 '경험'으로 쓰면 오히려 편해집니다. 애착을 내려놓는 훈련이 됩니다.",
+    care:"공망 자리에 큰돈·큰 기대를 걸면 남는 게 적습니다. 그 영역은 작게, 다른 영역은 크게 가져가세요."},
+  월살:{use:"모아 둔 기운이 흔들리는 자리입니다. 꾸준함으로 넘기면 오히려 인내가 무기가 됩니다.",
+    care:"급하게 밀면 일이 더뎌집니다. 이 달(또는 이 영역)은 속도보다 횟수를 늘리세요."},
+  망신살:{use:"속이 드러나는 자리입니다. 솔직함이 무기가 되는 일 — 방송·콘텐츠·영업·강의에 유리합니다.",
+    care:"경솔한 말·SNS가 탈이 됩니다. 올리기 전에 한 번 지우는 습관이 보험입니다."},
+  육해살:{use:"마무리 직전에 지체되는 자리입니다. 그래서 '중간 점검'을 습관으로 만들면 남보다 안전합니다.",
+    care:"남의 사정에 힘을 나누다 정작 내 일이 밀립니다. 도움은 시간을 정해 주세요."},
+  천살:{use:"내 힘으로 정할 수 없는 변수를 크게 받는 자리입니다. 그래서 환경·윗사람을 고르는 눈이 중요합니다.",
+    care:"환경을 탓하며 기다리면 1년이 갑니다. 바꿀 수 있는 것 하나를 먼저 바꾸세요."},
+  재살:{use:"묶이고 갇히는 자리(수옥살)지만, 뒤집으면 한곳에 깊이 파고드는 집중력입니다. 연구·개발·전문직에 붙입니다.",
+    care:"답답할 때 충동적으로 판을 깨면 손해가 큽니다. 갇힘은 '몰입'으로 바꾸세요."},
+  겁살:{use:"밖에서 오는 빼앗김을 미리 끊는 결단력입니다. 손절·정리·구조조정이 빠릅니다.",
+    care:"먼저 끊는 습관이 관계까지 끊습니다. 사람은 끊기 전에 한 번 말하세요."}
+};
 
-  if(key==="job"){
-    var mismatch = g.관성===0 ? "규칙·보고·결재가 많은 자리"
-                 : g.식상>=3 ? "시키는 일만 반복하는 자리"
-                 : g.재성===0 ? "성과가 돈으로 안 바뀌는 자리"
-                 : "결과가 눈에 안 보이는 자리";
-    var s1='<p>지금 대운은 <strong>'+cur.stemTG+'</strong>, 사주는 <strong>'+ctx.strength+'</strong>입니다. '+DW_TEXT[cur.stemTG]+'</p>'+
-      '<p>회사에서 지치는 이유가 일이 힘들어서가 아니라 <strong>'+mismatch+'</strong>에 오래 앉아 있어서일 수 있습니다. 같은 능력이라도 자리를 바꾸면 3개월 만에 달라집니다.</p>';
-    var s2='<p>2027 정미년에 <strong>'+y27.stemTG+'</strong>이 들어옵니다. '+
-      ((y27.stemTG==="정관"||y27.stemTG==="편관")? "직책·소속이 움직이는 해라 이직·승진·전환이 잘 붙습니다. 2027년 상반기가 창입니다." : "수입 구조가 움직이는 해라, 소속을 바꾸기보다 버는 방식을 바꾸는 쪽이 맞습니다.")+'</p>'+
-      '<p>옮길 때는 연봉보다 <strong>상사</strong>를 보세요. 이 사주는 상사 한 명에 3년이 갈립니다.</p>';
-    var s3='<p>당신이 이기는 자리는 <strong>'+GROUP_ROLE[ctx.topGroup]+'</strong> 쪽입니다. '+(g.비겁+g.식상>=3? "혼자 판단할 수 있는 권한이 있어야 성과가 납니다.": "사람을 통해 결과를 내는 자리에서 더 큽니다.")+'</p>'+
-      tips(['면접에서 “이 자리가 3년 뒤 어디로 이어지나”를 물으세요. 이 사주는 성장이 안 보이면 못 버팁니다.',
-            '지금 회사에서 '+GROUP_SHORT[ctx.topGroup]+' 업무를 하나라도 맡아 두세요. 그게 그대로 이직 포트폴리오가 됩니다.']);
-    return {title:"💼 직업·일", hook:hook, ref:"02장에서 업종과 역할을 더 자세히 다룹니다. 여기서는 ‘바꿀까’의 기준만.",
-      verdict:"지금 자리에서 지치는 이유는 능력이 아니라 <strong>"+mismatch+"</strong>입니다.", s1:s1,s2:s2,s3:s3};
-  }
+var REL_USE = {
+  충:{use:"충은 '자주 바뀌는 일'에서 무기가 됩니다. 프로젝트 단위 일·출장·신규 오픈처럼 판이 자주 바뀌는 자리에서 기운이 밖으로 나갑니다.",
+    care:"같은 자리에 오래 앉아 있으면 그 충이 사람에게 갑니다. 3년마다 환경을 한 번 바꾸는 편이 안전합니다."},
+  원진:{use:"서운함이 쌓이는 관계선은 '말하는 규칙'으로 상당 부분 풀립니다. 그날 말로 꺼내는 규칙 하나가 처방입니다.",
+    care:"쌓아 두면 관계가 아니라 병이 됩니다. 이 사주는 참는 데 강하고 말하는 데 약합니다."},
+  형:{use:"형은 자존심 싸움에서 에너지가 샙니다. 감정이 올라오면 24시간 뒤에 말하는 규칙으로 쓰세요.",
+    care:"말이 아니라 타이밍에서 터집니다. 행정·법적 마찰로 번지기 쉬우니 문서를 남기세요."},
+  파:{use:"파는 마무리 직전에 어긋납니다. 그래서 '중간 점검일'을 정해 두면 그 자체가 보험이 됩니다.",
+    care:"'거의 다 됐는데' 깨지는 경험을 반복합니다. 마지막 10%에 시간을 두 배로 두세요."},
+  해:{use:"해는 대놓고가 아니라 은근히 발목을 잡습니다. 말은 짧게, 확인은 두 번 하는 습관으로 쓰세요.",
+    care:"오해와 잔소리에서 옵니다. 추측을 사실처럼 말하지 마세요."},
+  육합:{use:"정이 깊게 붙는 힘입니다. 사람을 붙잡아 두는 자리(고객·단골·가족)에서 강점이 됩니다.",
+    care:"끊기도 어렵습니다. 나쁜 인연이면 오래 질척이니 경계선을 미리 그으세요."}
+};
 
-  if(key==="money"){
-    var hole = g.비겁>=2 ? "사람 때문에 새는 돈"
-             : g.재성>=3 ? "번 만큼 나가는 지출 구조"
-             : g.관성>=3 ? "대출·고정비"
-             : g.재성===0 ? "남기는 그릇의 부재"
-             : "정해진 규칙의 부재";
-    var s1='<p>돈이 안 모이는 이유는 버는 힘이 아니라 <strong>'+hole+'</strong>입니다. '+
-      (g.비겁>=2 ? "비겁이 "+g.비겁+"개면 돈이 들어와도 사람 사이에서 먼저 나갑니다. 마음이 아니라 구조의 문제입니다."
-       : g.재성===0 ? "재성이 없으면 ‘버는 재주’와 ‘남기는 재주’가 따로 놉니다. 실력에 비해 통장이 얇은 이유입니다."
-       : "들어오는 돈은 있는데 나가는 곳이 늘 한 발 앞입니다.")+'</p>'+
-      '<p>대운은 <strong>'+cur.stemTG+'</strong> — '+DW_TEXT[cur.stemTG]+'</p>';
-    var s2='<p><strong>이번 달에 할 수 있는 처방은 하나</strong>입니다. 월급이 들어오면 자동이체로 20%를 먼저 빼고, 남은 돈으로만 사세요. 의지가 아니라 순서의 문제입니다.</p>'+
-      '<p>'+(g.비겁>=2 ? "빌려주는 돈은 잃어도 되는 돈으로만. 이 사주는 받을 생각으로 빌려주면 관계까지 잃습니다."
-        : "보증·공동명의·공동투자는 문서 없이 하지 마세요. 이 사주는 정 때문에 서명하고 혼자 갚습니다.")+'</p>';
-    var s3='<p>2027 정미년은 <strong>'+y27.branchTG+'</strong>이 붙는 해입니다. 문서·계약·자격으로 돈이 붙으니, 그해에 정리할 서류를 미리 모아 두세요.</p>'+
-      tips(['수입의 20%를 만지지 않는 통장에 두세요. 이 사주는 ‘남기는 장치’가 있어야 돈이 남습니다.',
-            '큰 지출은 24시간 뒤에 결정하세요. 흥분한 순간에 사고 다음 날 후회하는 패턴을 끊는 게 핵심입니다.']);
-    return {title:"💰 재물·사업", hook:hook, ref:"03장에서 모으기·지키기·불리기를 3단계로 다룹니다. 여기서는 지금 새는 곳만.",
-      verdict:"돈이 새는 곳은 <strong>"+hole+"</strong>입니다. 버는 힘보다 남기는 장치가 문제입니다.", s1:s1,s2:s2,s3:s3};
-  }
+/* 12신살 목록을 우선순위대로(위치 통합) 전부 */
+function allSinsal(ctx){ return topSinsal(ctx, 99); }
 
-  if(key==="love"){
-    var star=isF?"관성":"재성", sc=g[star];
-    var charm = hasSin(ctx,"홍염") ? "홍염이 원국에 있어 가까워질수록 매력이 올라갑니다. 첫인상보다 세 번째 만남이 승부입니다."
-              : hasSin(ctx,"도화살") ? "도화(년살)가 있어 사람이 먼저 다가옵니다. 문제는 고르는 쪽입니다."
-              : "도화가 약해 첫눈에 꽂히는 타입은 아닙니다. 알수록 좋아지는 쪽입니다.";
-    var relsDj=conflictOf(ctx.rel.filter(function(r){ return r.posA==="일"||r.posB==="일"; }));
-    var s1='<p>배우자 자리(일지)는 <strong>'+BRANCHES[dj.branch]+'</strong>. '+SPOUSE_FACE[dj.branch]+' '+charm+'</p>'+
-      '<p>'+(isF?"남편 별(관성)":"배우자 별(재성)")+'은 <strong>'+sc+'개</strong>. '+
-      (sc===0 ? (isF? "기준이 없어 아무나 만나거나, 반대로 결혼을 계속 미룹니다. 둘 다 같은 뿌리입니다." : "‘내 사람’이라는 감각이 약해 좋아하면서도 확신을 못 합니다.")
-       : sc>=3 ? (isF? "통제하는 사람에게 끌립니다. 편한 사람이 심심하게 느껴지는 게 함정입니다." : "사람이 많아집니다. 선택을 미루다 전부를 잃기 쉽습니다.")
-       : "무난합니다. 문제는 상대를 고르는 기준이 ‘설렘’에만 걸려 있다는 것.")+'</p>';
-    var s2='<p>'+(relsDj.length ? relsDj[0].name+"이 배우자 자리에 걸려 있습니다. "+REL_DESC[relsDj[0].kind]+" 없애는 게 아니라 ‘각자의 방’을 허락하는 것으로 씁니다."
-      : "일지가 깨끗한 대신, 서운함을 말하지 않고 넘기는 습관이 진짜 문제입니다. 이 사주는 참다가 조용히 나갑니다.")+'</p>'+
-      '<p>그래서 규칙 하나만 정하세요. <strong>서운한 일은 그날 말로</strong>. 이 사주는 쌓아 두면 관계가 아니라 병이 됩니다.</p>';
-    var s3='<p>'+(isF ? "2027 정미년에 정관이 들어옵니다 — 여성 사주에서 배우자 별이 움직이는 해입니다. 결혼·약속·소개에 유리한 창이 2027년 상반기입니다."
-      : "2027 정미년에 정인이 들어옵니다. 관계를 ‘문서’로 굳히기 좋은 해입니다.")+'</p>'+
-      '<p>잘 맞는 사람은 당신에게 부족한 <strong>'+ELEM[ctx.lackEl].k+'</strong> 기운입니다. '+
-      (ctx.lackEl===3? "원칙이 있고 말이 깔끔한 사람" : ctx.lackEl===0? "밝고 앞장서는 사람" : ctx.lackEl===1? "표현이 분명한 사람" : ctx.lackEl===2? "생활을 단단히 잡는 사람" : "유연하고 지적인 사람")+'과 있을 때 편해집니다.</p>';
-    return {title:"💕 연애·배우자", hook:hook, ref:"04장에서 끌리는 스타일과 갈등 포인트를 더 자세히 다룹니다.",
-      verdict:"끌리는 사람은 <strong>"+SPOUSE_FACE[dj.branch].split(".")[0]+"</strong>. 갈등은 "+(relsDj.length? relsDj[0].name+"에서 옵니다.":"참고 넘기는 습관에서 옵니다."), s1:s1,s2:s2,s3:s3};
-  }
+/* ── 월운·세운 점수 ───────────────────────────────────────────── */
+/* 리포트 기준 연도 — 다가오는 해(2027). 그 해 이후에 열면 그해 기준 */
+function reportYear(){ var y=new Date().getFullYear(); return y>=2027 ? y : 2027; }
 
-  if(key==="family"){
-    var sj=charAt(ctx,"시");
-    var starG=isF?"식상":"관성", cnt=g[starG];
-    var s1='<p>자녀 자리(시주)는 '+(sj? '<strong>'+BRANCHES[sj.branch]+'</strong>':"시간을 몰라 비어 있습니다")+'. '+
-      (isF? "여성은 식상이 자녀 별":"남성은 관성이 자녀 별")+'이라 <strong>'+cnt+'개</strong>. '+
-      (cnt===0? "자녀 별이 없어 아이를 갖는 일에 마음이 늦게 열리거나, 반대로 지나치게 조심스러워집니다."
-       : cnt>=3? "자녀 별이 많아 아이·가족에 에너지가 크게 쏠립니다. 대신 내 시간이 사라지기 쉽습니다."
-       : "무난합니다. 문제는 가족을 챙기느라 나를 잃는 것입니다.")+'</p>'+
-      (sj? (function(){ var rs=ctx.rel.filter(function(r){ return r.posA==="시"||r.posB==="시"; });
-        return rs.length? '<p>시주에 '+rs.map(function(r){return r.name;}).join(", ")+'이 걸려 있습니다. 아이와의 거리, 또는 키우며 드는 체력 소모로 나타납니다.</p>'
-                        : '<p>시주는 깨끗합니다. 가정의 마무리가 편안한 사주입니다.</p>'; })()
-        : '<p>생시를 알면 자녀운을 더 정확히 볼 수 있습니다.</p>');
-    var s2='<p>가정에서 새는 곳은 <strong>'+(g.비겁>=3? "친척과의 비교와 참견" : g.관성>=3? "역할 분담의 모호함" : "말하지 않은 서운함")+'</strong>입니다. 사랑의 문제가 아니라 역할의 문제입니다.</p>'+
-      tips(["가사·육아 역할을 말이 아니라 표로 나누세요. 이 사주는 애매한 것이 제일 힘듭니다.",
-            "부모·형제와의 경계를 긋는 게 불효가 아닙니다. 경계가 있어야 오래 갑니다."]);
-    var s3='<p>이 사주가 가정에서 빛나는 순간은 <strong>내가 만든 것을 나눌 때</strong>입니다. 요리·정리·공간·기록 — 손으로 만드는 것이 집안 분위기를 바꿉니다.</p>'+
-      tips(["집에 "+ELEM[ctx.lackEl].k+" 기운을 들이세요: "+ELEM[ctx.lackEl].boost+".",
-            "가족과의 약속은 짧게 자주. 한 번에 몰아서 하면 이 사주는 지칩니다."]);
-    return {title:"👶 자식·가정", hook:hook, ref:"",
-      verdict:"가정은 <strong>"+(cnt===0? "늦게 열리는" : cnt>=3? "에너지가 크게 쏠리는" : "무난한")+"</strong> 구조입니다. 새는 곳은 "+(g.비겁>=3? "친척의 참견":g.관성>=3? "역할 분담":"말하지 않은 서운함")+"입니다.", s1:s1,s2:s2,s3:s3};
-  }
+var REL_WEIGHT = {충:-11, 원진:-6, 형:-5, 파:-5, 해:-4, 육합:6};
+var GOOD_STAGE = ["장생","관대","임관","제왕"];
+var BAD_STAGE  = ["사","묘","절"];
+var DO_BY_GROUP = {재성:"계약·정산·금전 협상", 관성:"이직·시험·문서·보고", 인성:"공부·자격·상담·정리",
+                   식상:"발표·판매·창작·영업", 비겁:"모임·영업·체력 훈련"};
 
-  if(key==="y2027"){
-    var relTxt=y27.rels.length? y27.rels.map(function(r){return r.name+"("+r.pos+"지)";}).join(", ") : "원국과 직접 부딪히는 관계는 없음";
-    var s1='<p>2027 정미년은 천간 <strong>'+y27.stemTG+'</strong>, 지지 <strong>'+y27.branchTG+'</strong>으로 들어옵니다. '+TG26(y27.stemTG)+'</p>'+
-      '<p>원국 관계: '+relTxt+'.</p>'+
-      '<p>'+(y27.rels.length? "이 해의 함정은 <strong>겉은 풀리는데 속이 상하는 것</strong>입니다. 일은 되는데 가까운 사람과 서운함이 쌓입니다."
-        : "관계선이 깨끗해 밀어붙이기 좋은 해입니다. 다만 잘 풀릴 때일수록 사람을 잃기 쉬운 게 이 사주입니다.")+'</p>';
-    var s2='<p>이 해에 <strong>돌려 쓸 기운</strong>은 '+(y27.stemTG==="정관"||y27.stemTG==="편관"?"관성":"재성")+'입니다. 압박으로 느끼면 1년이 힘들고, 역할로 받으면 커집니다.</p>'+
-      tips(["1~3월에 미루던 문서·신고·계약을 끝내세요. 이 해의 이득은 문서에서 나옵니다.",
-            "서운함은 그 자리에서 말하세요. 2027년의 원진은 쌓이면 관계가 끊깁니다."]);
-    var s3='<p>기회는 <strong>'+(y27.stemTG==="정관"||y27.stemTG==="편관"? "제도 안의 진급 — 직장·자격·결혼" : "돈의 흐름을 키우는 것")+'</strong>입니다. 이 해에 잡은 자리는 10년 갑니다.</p>'+
-      tips(["결정은 상반기, 정리는 하반기로 나누세요.",
-            "2028년 무신년까지 이어지는 흐름을 보고, 2027년은 씨 뿌리기로 쓰세요."]);
-    return {title:"🗓️ 2027년 운세", hook:hook, ref:"05장에서 대운과 세운 흐름을 함께 볼 수 있습니다.",
-      verdict:"2027 정미년은 <strong>"+y27.stemTG+"+"+y27.branchTG+"</strong>의 해. "+TG26(y27.stemTG), s1:s1,s2:s2,s3:s3};
-  }
+/* 한 달(또는 한 해)의 천간·지지가 원국에 어떻게 작용하는지 점수화한다 (20~96) */
+function luckScore(ctx, st, br){
+  var score=55, good=[], warn=[];
+  var stTG=tenGod(ctx.dayStem, STEM_EL[st], st%2===0);
+  var brTG=tenGod(ctx.dayStem, BRANCH_EL[br], br%2===0);
+  var gs=TG_GROUP[stTG], gb=TG_GROUP[brTG];
+  var favG = ctx.strength==="신약" ? ["인성","비겁"] : (ctx.strength==="신강" ? ["식상","재성","관성"] : ["식상","재성"]);
+  var badG = ctx.strength==="신약" ? ["식상","재성","관성"] : ["인성","비겁"];
 
-  if(key==="luck"){
-    var lack=ctx.lackEl, over=ctx.topEls[0];
-    var s1='<p>이 사주에서 <strong>가장 새는 곳은 '+ELEM[over].k+'</strong>입니다. '+ELEM[over].over+' 이 기운을 색으로 더 두르면 독이 됩니다.</p>'+
-      '<p>부족한 <strong>'+ELEM[lack].k+'</strong>은 몸에 두르기보다 환경에 두세요. 옷보다 소품·벽·조명이 안전합니다.</p>'+
-      '<p>행운 색은 <strong>'+ELEM[lack].k+' 계열('+colorList(lack)+')</strong>, 피할 색은 '+colorList(over)+'의 쨍한 톤입니다.</p>';
-    var s2='<p>부족한 기운은 억지로 채우면 어색합니다. 행동으로 돌려 쓰세요 — '+ELEM[lack].boost+'.</p>'+
-      tips(["색은 한 번에 하나만. 여러 색을 섞으면 기운이 흩어집니다.",
-            "방향은 "+ELEM[lack].dir+", 숫자는 "+ELEM[lack].num+" — 자주 보는 곳에 쓰면 좋습니다."]);
-    var s3='<p>이 사주가 실제로 운을 끌어올리는 방식은 <strong>'+ELEM[ctx.topEls[0]].act+'</strong>입니다. 강한 기운을 계속 쓰는 삶이 곧 개운법입니다.</p>'+
-      tips([ELEM[lack].boost.split(",").slice(0,2).join(", ")+"를 3주만 해 보세요. 이 사주는 습관이 기운을 바꿉니다.",
-            "큰 결정 전에는 "+ELEM[lack].dir+" 쪽으로 10분 걷기."]);
-    return {title:"🎨 개운 색·행운", hook:hook, ref:"",
-      verdict:"행운 색은 <strong>"+ELEM[lack].k+" 계열("+colorList(lack)+")</strong>, 피할 색은 "+colorList(over)+"의 쨍한 톤입니다.", s1:s1,s2:s2,s3:s3};
+  if(favG.indexOf(gs)>=0){ score+=7; good.push("천간 "+stTG+"이 힘을 보탭니다"); }
+  else if(badG.indexOf(gs)>=0){ score-=6; warn.push("천간 "+stTG+"이 소모를 만듭니다"); }
+  if(favG.indexOf(gb)>=0){ score+=6; good.push("지지 "+brTG+"이 판을 받쳐 줍니다"); }
+  else if(badG.indexOf(gb)>=0){ score-=5; warn.push("지지 "+brTG+"이 힘을 뺍니다"); }
+
+  [[STEM_EL[st],8],[BRANCH_EL[br],6]].forEach(function(p){
+    var el=p[0], w=p[1];
+    if(el===ctx.lackEl){ score+=w; good.push(ELEM[el].k+" 기운이 부족한 곳을 채웁니다"); }
+    else if(ctx.topEls.indexOf(el)>=0){ score-=w; warn.push(ELEM[el].k+" 기운이 과한 곳을 더 밀어붙입니다"); }
+  });
+
+  var seen={};
+  ctx.chars.forEach(function(c){
+    branchKinds(br, c.branch).forEach(function(kind){
+      var key=kind+"|"+c.pos;
+      if(seen[key]) return; seen[key]=1;
+      var w=REL_WEIGHT[kind];
+      if(w===undefined) return;
+      score+=w;
+      var nm=BRANCHES[br]+BRANCHES[c.branch]+kind;
+      if(w>0) good.push(nm+"("+c.pos+"지)이 붙어 줍니다");
+      else warn.push(nm+"("+c.pos+"지)이 걸립니다");
+    });
+  });
+  /* 귀인 · 12운성 */
+  if((CHEONEUL[ctx.dayStem]||[]).indexOf(br)>=0){ score+=5; good.push("천을귀인이 들어옵니다"); }
+  var stage=twelveStage(ctx.dayStem, br);
+  if(GOOD_STAGE.indexOf(stage)>=0){ score+=3; good.push("12운성 "+stage+" — 기세가 살아 있습니다"); }
+  else if(BAD_STAGE.indexOf(stage)>=0){ score-=2; warn.push("12운성 "+stage+" — 힘이 빠지는 자리입니다"); }
+
+  score=Math.max(20, Math.min(96, Math.round(score)));
+  return {score:score, good:good, warn:warn, stage:stage, stTG:stTG, brTG:brTG};
+}
+
+/* 양력 1~12월 월운 — 절기월 기준(입춘 이후 연도 보정) */
+function monthLuckOf(ctx, year){
+  var out=[];
+  for(var m=1;m<=12;m++){
+    var lon=sunLon(julianDay(year,m,15,0));
+    var mIdx=monthIdxFromLon(lon);
+    var sYear=(lon<315 && m<=2)? year-1 : year;
+    var yStem=mod(mod(sYear-1984,60),10);
+    var st=mod((yStem%5)*2+2+mIdx,10);
+    var br=mod(2+mIdx,12);
+    var sc=luckScore(ctx, st, br);
+    sc.month=m; sc.m=m; sc.stem=st; sc.branch=br; sc.gz=STEMS[st]+BRANCHES[br];
+    out.push(sc);
   }
-  return {title:key, hook:hook, ref:"", verdict:"", s1:"",s2:"",s3:""};
+  return out;
+}
+function yearLuckOf(ctx, year){
+  var idx=mod(year-1984,60), st=idx%10, br=idx%12;
+  var sc=luckScore(ctx, st, br);
+  sc.year=year; sc.stem=st; sc.branch=br; sc.gz=STEMS[st]+BRANCHES[br];
+  return sc;
+}
+/* 연도 종합 = 그해 간지 점수(55%) + 12달 평균(45%) */
+function yearOverall(ctx, year){
+  var y=yearLuckOf(ctx, year);
+  var ms=monthLuckOf(ctx, year);
+  var avg=ms.reduce(function(a,x){ return a+x.score; },0)/ms.length;
+  y.avg=Math.round(avg);
+  y.overall=Math.round(y.score*0.55 + avg*0.45);
+  return y;
+}
+function luckLabel(score){
+  if(score>=80) return "최상";
+  if(score>=68) return "좋음";
+  if(score>=55) return "무난";
+  if(score>=45) return "주의";
+  return "조심";
+}
+function monthWhy(x){
+  var g=x.good.length ? x.good.slice(0,2).join(" · ") : "특별히 걸리는 것이 없습니다";
+  return g + (x.warn.length ? ". 다만 "+x.warn[0]+"." : ".");
+}
+function monthDo(x){
+  return DO_BY_GROUP[TG_GROUP[x.stTG]] || "정리·점검";
+}
+
+/* ── 05장 월별 그래프 ─────────────────────────────────────────── */
+function monthChartHTML(ctx){
+  var year=reportYear();
+  var ms=monthLuckOf(ctx, year);
+  var maxM=ms[0], minM=ms[0];
+  ms.forEach(function(x){ if(x.score>maxM.score) maxM=x; if(x.score<minM.score) minM=x; });
+  var cols=ms.map(function(x){
+    var h=Math.max(8, Math.round((x.score-18)/82*100));
+    var cls=(x.m===maxM.m?" peak":"")+(x.m===minM.m?" low":"");
+    return '<div class="mc-col'+cls+'" data-m="'+x.m+'" data-score="'+x.score+'">'+
+      '<span class="mc-v">'+x.score+'</span>'+
+      '<div class="mc-bar"><i style="height:'+h+'%"></i></div>'+
+      '<span class="mc-m">'+x.m+'월</span>'+
+      '<span class="mc-gz">'+x.gz+'</span></div>';
+  }).join('');
+  return '<div class="month-chart" id="month-chart" data-year="'+year+'">'+
+    '<div class="mc-head"><span class="t">'+year+' <b>월별 흐름</b> (양력 1~12월)</span><span class="lg">높을수록 좋은 달 · 20~96점</span></div>'+
+    '<div class="mc-grid">'+cols+'</div>'+
+    '<div class="mc-foot"><b>★ '+maxM.m+'월('+maxM.gz+') '+maxM.score+'점</b> — '+monthWhy(maxM)+
+      '<br><b>! '+minM.m+'월('+minM.gz+') '+minM.score+'점</b> — '+(minM.warn.length? minM.warn[0]+"." : "기세가 약한 달입니다.")+'</div>'+
+    '</div>';
+}
+
+/* ── 05장 시기 요약(황금 달·주의 달·전성기) ────────────────────── */
+function timingSummaryHTML(ctx){
+  var year=reportYear();
+  var ms=monthLuckOf(ctx, year);
+  var sorted=ms.slice().sort(function(a,b){ return b.score-a.score; });
+  var top2=sorted.slice(0,2).sort(function(a,b){ return a.m-b.m; });
+  var low1=sorted[sorted.length-1];
+  var years=[year-1,year,year+1,year+2,year+3].map(function(y){ return yearOverall(ctx, y); });
+  var bestY=years.slice().sort(function(a,b){ return b.overall-a.overall; })[0];
+  var curDw=ctx.daewoon.current>=0 ? ctx.daewoon.items[ctx.daewoon.current] : ctx.daewoon.items[0];
+
+  var h='<div class="timing" id="timing-box">';
+  h+='<div class="t-box gold"><p class="t-k">가장 좋은 시기 · '+year+'년 황금 달 TOP 2</p>';
+  top2.forEach(function(x){
+    h+='<p class="t-row"><span class="m">'+x.m+'월 '+x.gz+'</span>'+monthWhy(x)+
+       ' <b>'+monthDo(x)+'</b>을 이 달에 미세요.<em>'+x.score+'점</em></p>';
+  });
+  h+='</div>';
+
+  h+='<div class="t-box warn"><p class="t-k">조심할 달 · '+year+'년</p>';
+  h+='<p class="t-row"><span class="m">'+low1.m+'월 '+low1.gz+'</span>'+
+     (low1.warn.length? low1.warn[0] : "기세가 가장 약한 달입니다")+
+     '. 이 달에는 <b>계약·이직·큰 지출·고백</b>을 미루고, 정리와 점검에 쓰세요.<em>'+low1.score+'점</em></p>';
+  h+='</div>';
+
+  h+='<div class="t-box era"><p class="t-k">향후 최고 전성기 · '+(year-1)+'~'+(year+3)+'</p>';
+  h+='<p class="t-row"><span class="m">'+bestY.year+'년 '+bestY.gz+'</span>'+
+     monthWhy({good:bestY.good, warn:bestY.warn})+' 이 해에 <b>'+monthDo({stTG:bestY.stTG})+'</b>과 '+
+     '<b>판을 키우는 결정</b>을 몰아 두세요.<em>5년 중 1위</em></p>'+
+     '<p class="t-row" style="font-size:11.5px;color:var(--ink3)">그해 간지와 12달 평균('+bestY.avg+'점)을 합쳐 '+(year-1)+'~'+(year+3)+' 중 가장 높습니다.</p>';
+  h+='<p class="t-row">지금 대운은 <b>'+STEMS[curDw.stem]+BRANCHES[curDw.branch]+'('+curDw.stemTG+')</b> — '+
+     DW_TEXT[curDw.stemTG]+(bestY.year===2027? ' 그 위에 2027년이 가장 크게 열립니다.' : '')+'</p>';
+  h+='</div>';
+  h+='</div>';
+  return h;
+}
+
+/* ── 06장 본문 ───────────────────────────────────────────────── */
+function sinsalDeepContent(ctx){
+  var h='';
+  /* 1) 신살 하나씩 */
+  var list=allSinsal(ctx).filter(function(x){ return x.cat!=="rel"; }).slice(0,7);
+  h+='<div class="deep"><h3>원국에 걸린 신살, 하나씩 <span>좋고 나쁨보다 ‘어디에 쓰는가’</span></h3>';
+  if(list.length){
+    list.forEach(function(s){
+      var d=SINSAL_DEEP[s.name]||{use:"이 신살은 원국에서 "+j(s.name,"은","는")+" 특정 자리에만 힘을 싣습니다. 그 자리의 일을 반복할수록 강해집니다.",
+                                  care:"한 곳에만 기대지 말고, 반대 성질의 일로 균형을 잡으세요."};
+      h+='<div class="sin-card '+(s.tone==="warn"?"warn":"good")+'">'+
+        '<div class="hd"><span class="nm">'+s.name+'</span>'+
+        (s.pos.length? '<span class="pos">'+s.pos.join("·")+'</span>' : '')+
+        (s.label? '<span class="pos">'+s.label+'</span>' : '')+'</div>'+
+        '<p><b>작용</b> '+(s.note||"")+'</p>'+
+        '<p><b>쓰는 법</b> '+d.use+'</p>'+
+        '<p><b>주의</b> '+d.care+'</p></div>';
+    });
+  } else {
+    h+='<p>강하게 걸린 신살이 거의 없습니다. 판이 깔끔한 사주라, <b>내가 만든 습관이 곧 신살</b>이 됩니다. 남의 신살을 부러워할 필요가 없습니다.</p>';
+  }
+  h+='</div>';
+
+  /* 2) 합·충·형·파·해 */
+  var byKind={}, order=["충","원진","형","파","해","육합"];
+  ctx.rel.forEach(function(r){ (byKind[r.kind]=byKind[r.kind]||[]).push(r); });
+  h+='<div class="deep"><h3>합·충·형·파·해 <span>관계선이 실제로 나타나는 방식</span></h3>';
+  if(!ctx.rel.length && !ctx.hap.length){
+    h+='<p>지지 사이에 흉한 관계선(충·원진·형·파·해)이 없습니다. 기본 뼈대가 단단한 대신, 스스로 흔들지 않으면 판이 그대로 갑니다.</p>';
+  } else {
+    order.forEach(function(kind){
+      var rs=byKind[kind];
+      if(!rs || !rs.length) return;
+      var uses=REL_USE[kind]||{use:"",care:""};
+      var names=uniqList(rs.map(function(r){ return BRANCHES[r.a]+BRANCHES[r.b]+kind; }));
+      var poss=uniqList(rs.reduce(function(a,r){ return a.concat([r.posA+"지", r.posB+"지"]); }, []));
+      h+='<p><strong>'+names.join(", ")+'</strong> — '+poss.join("·")+'에 걸렸습니다. '+REL_DESC[kind]+'</p>'+
+         '<p><b>쓰는 법</b> '+(uses.use||"이 관계선을 없애려 하지 말고, 일과 사람의 거리로 조절하세요.")+
+         ' <b>주의</b> '+(uses.care||"")+'</p>';
+    });
+  }
+  if(ctx.hap.length){
+    h+='<p><b>합</b> '+ctx.hap.map(function(x){ return x.type+" "+x.branches.map(function(b){ return BRANCHES[b]; }).join("")+"("+x.elem+"국)"; }).join(", ")+
+       ' — 사람이 붙고 돈이 돌아오는 자리입니다. 다만 합은 끊기도 어려우니, 정리할 일은 미루지 마세요.</p>';
+  }
+  h+='<p class="hint" style="margin-top:8px">12신살은 년지·일지 두 기준을 따로 읽습니다. 아래 표의 두 줄을 섞어 개수를 세지 마세요.</p>'+
+    '<div class="doc-s12">'+docS12Rows(ctx)+'</div>';
+  h+='</div>';
+
+  /* 3) 대운·세운 심층 */
+  var dw=ctx.daewoon, cur=(dw.current>=0)?dw.items[dw.current]:dw.items[0];
+  var nxt=dw.items[cur.idx+1]||null;
+  var y26=ctx.seuns.filter(function(s){ return s.year===2026; })[0];
+  var y27=ctx.seuns.filter(function(s){ return s.year===2027; })[0];
+  var y28=ctx.seuns.filter(function(s){ return s.year===2028; })[0];
+  var ms=monthLuckOf(ctx,reportYear());
+  var top2=ms.slice().sort(function(a,b){ return b.score-a.score; }).slice(0,2);
+  var low1=ms.slice().sort(function(a,b){ return b.score-a.score; })[ms.length-1];
+  var bestY=[reportYear()-1,reportYear(),reportYear()+1,reportYear()+2,reportYear()+3].map(function(y){ return yearOverall(ctx,y); })
+    .sort(function(a,b){ return b.overall-a.overall; })[0];
+
+  h+='<div class="deep"><h3>대운·세운 심층 <span>언제 밀고, 무엇을 피할까</span></h3>';
+  h+='<p><strong>지금 대운 '+STEMS[cur.stem]+BRANCHES[cur.branch]+'('+cur.stemTG+')</strong> — '+DW_TEXT[cur.stemTG]+
+     (nxt? ' 다음 대운은 '+STEMS[nxt.stem]+BRANCHES[nxt.branch]+'('+nxt.stemTG+')로, 그 판이 바뀌는 해에 일·집·관계가 함께 움직입니다.' : '')+'</p>';
+  if(y26) h+='<p><strong>2026 병오년('+y26.stemTG+'·'+y26.branchTG+')</strong> — 추진력은 좋지만 감정과 지출이 같이 커진 해입니다. 확장보다 <b>정리와 점검</b>에 쓰세요.</p>';
+  if(y27) h+='<p><strong>2027 정미년('+y27.stemTG+'·'+y27.branchTG+')</strong> — '+TG26(y27.stemTG)+' '+
+     (y27.rels.length? '원국과 '+y27.rels.map(function(r){ return r.name; }).join("·")+'이 걸려, 사람과의 서운함이 함께 옵니다.' : '원국과 직접 부딪히는 관계가 없어 밀어붙이기 좋습니다.')+'</p>';
+  if(y28) h+='<p><strong>2028 무신년('+y28.stemTG+'·'+y28.branchTG+')</strong> — 현실 감각이 살아나고 돈이 도는 해입니다. '+
+     (y28.rels.length? y28.rels[0].name+'이 있어 크게 벌이면 흔들립니다.' : '관계선이 깨끗해 결실을 거두기 좋습니다.')+'</p>';
+  h+='<p><b>밀어야 할 시기</b> '+top2.map(function(x){ return x.m+'월('+x.gz+')'; }).join(" · ")+' — 이 두 달에 '+monthDo(top2[0])+'과 큰 결정을 몰아 두세요.</p>';
+  h+='<p><b>피해야 할 시기</b> '+low1.m+'월('+low1.gz+') — '+(low1.warn.length? low1.warn[0] : "기세가 약합니다")+'. 계약·이직·고백·큰 지출은 다음 달로 미루세요.</p>';
+  h+='<p><b>향후 5년 중 최고점</b> '+bestY.year+'년 '+bestY.gz+' — 월평균 '+bestY.avg+'점으로 5년 중 가장 높습니다. 이 해에 잡은 자리가 그다음 10년을 결정합니다.</p>';
+  h+='<p><b>피해야 할 선택</b> 감정이 올라온 날의 서명, 충이 걸린 달의 이사·계약, 사람에게 빌려주는 돈, 확신만으로 거는 큰돈.</p>';
+  h+='</div>';
+
+  /* 4) 개운 처방 */
+  var lack=ctx.lackEl, over=ctx.topEls[0];
+  h+='<div class="deep"><h3>개운 처방 <span>색·방향·숫자보다 습관이 먼저</span></h3>'+
+    '<div class="md-grid">'+
+      '<div class="md-cell"><span class="t">행운의 색</span><span class="v">'+ELEM[lack].k+' 계열 — '+colorList(lack)+'</span></div>'+
+      '<div class="md-cell"><span class="t">피할 색</span><span class="v">'+colorList(over)+'의 쨍한 톤</span></div>'+
+      '<div class="md-cell"><span class="t">방향·숫자</span><span class="v">'+ELEM[lack].dir+' · '+ELEM[lack].num+'</span></div>'+
+      '<div class="md-cell"><span class="t">채우는 행동</span><span class="v">'+ELEM[lack].boost.split(",").slice(0,2).join(" · ")+'</span></div>'+
+      '<div class="md-cell"><span class="t">쓰는 행동</span><span class="v">'+ELEM[over].act+'</span></div>'+
+      '<div class="md-cell"><span class="t">한 줄 처방</span><span class="v">'+remapTip((worstRel(ctx)||{kind:""}).kind)+'</span></div>'+
+    '</div>'+
+    tips([
+      "부족한 "+ELEM[lack].k+" 기운은 소품보다 <b>행동</b>으로 채우세요. "+ELEM[lack].boost+"를 3주만 반복하면 판단이 달라집니다.",
+      "과한 "+ELEM[over].k+" 기운은 참지 말고 태우세요. "+ELEM[over].act+"를 일과 운동으로 소모하면 병이 아니라 성과가 됩니다.",
+      "신살·관계선은 없애는 대상이 아닙니다. 이번 달에 하나만 골라 '쓰는 법'대로 해 보세요."
+    ])+
+  '</div>';
+  return h;
+}
+
+/* 12신살 두 기준 요약 표(작은 목록) */
+function docS12Rows(ctx){
+  function row(g, title){
+    if(!g || !g.list.length) return '';
+    return '<div class="d12r"><span class="d12t">'+title+'</span><span class="d12v">'+
+      g.list.map(function(s){ return s.name+'<small>('+s.pos.map(function(p){ return p.replace("지",""); }).join("·")+')</small>'; }).join(" · ")+
+      '</span></div>';
+  }
+  return row(ctx.s12y, "년지 "+ctx.s12y.baseName+" 기준") + row(ctx.s12d, "일지 "+ctx.s12d.baseName+" 기준");
 }
 function colorList(i){
   var m={0:"초록·올리브·청록",1:"코랄·테라코타·버건디",2:"베이지·황토·브라운",3:"화이트·실버·샴페인 골드",4:"네이비·블루·차콜"};
@@ -2153,44 +2492,40 @@ function renderReport(ctx){
   /* ① */
   var b=baseContent(ctx);
   h+='<section class="sec card"><div class="sec-head"><span class="sec-no">01</span><div><h2>원국 핵심 & 직설 진단</h2><p>'+dmOf(ctx).title+" · "+ctx.strength+"</p></div></div>"+
-     '<p class="verdict"><b>한 줄 진단</b>'+b.verdict+'</p>'+stepsHTML(b)+'</section>';
+     '<p class="verdict"><b>한 줄 진단</b>'+b.verdict+'</p>'+stepsHTML(b)+deepHTML(b)+'</section>';
 
   /* ② */
   var j=jobContent(ctx);
-  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">02</span><div><h2>직업 · 일하는 방식</h2><p>'+j.mode+'</p></div></div>'+
-     '<p class="verdict"><b>한 줄 진단</b>'+j.verdict+'</p>'+stepsHTML(j)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">02</span><div><h2>직업 · 적성 · 일하는 방식</h2><p>'+j.mode+" · 맞는 업종과 3년 로드맵</p></div></div>"+
+     '<p class="verdict"><b>한 줄 진단</b>'+j.verdict+'</p>'+stepsHTML(j)+deepHTML(j)+'</section>';
 
   /* ③ */
   var m=moneyContent(ctx);
   h+='<section class="sec card"><div class="sec-head"><span class="sec-no">03</span><div><h2>재물운 3단계</h2><p>모으는 법 · 지키는 법 · 불리는 법</p></div></div>'+
-     '<p class="verdict"><b>한 줄 진단</b>'+m.verdict+'</p>'+stepsHTML(m)+'</section>';
+     '<p class="verdict"><b>한 줄 진단</b>'+m.verdict+'</p>'+stepsHTML(m)+deepHTML(m)+'</section>';
 
   /* ④ */
   var l=loveContent(ctx);
-  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">04</span><div><h2>연애 & 배우자운</h2><p>끌리는 스타일 · 갈등 포인트 · 맞는 배우자</p></div></div>'+
-     '<p class="verdict"><b>한 줄 진단</b>'+l.verdict+'</p>'+stepsHTML(l)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">04</span><div><h2>연애 & 배우자운</h2><p>배우자상 · 연애 패턴 · 결혼 시기</p></div></div>'+
+     '<p class="verdict"><b>한 줄 진단</b>'+l.verdict+'</p>'+stepsHTML(l)+deepHTML(l)+'</section>';
 
-  /* ⑤ */
+  /* ⑤ 대운·세운 + 월별 그래프 + 시기 요약 */
   var dwc=daewoonContent(ctx);
-  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">05</span><div><h2>대운 · 세운 흐름</h2><p>'+(ctx.daewoon.forward?"순행":"역행")+' 대운 8개 · 2026~2029</p></div></div>'+
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">05</span><div><h2>대운 · 세운 · 월별 흐름</h2><p>'+(ctx.daewoon.forward?"순행":"역행")+' 대운 8개 · 2026~2028 · 12달 그래프</p></div></div>'+
      daewoonHTML(ctx)+stepsHTML({s1t:"지금 대운 <span>10년의 판</span>",s1:dwc.s1,s2t:"2027 정미년 <span>핵심 포인트</span>",s2:dwc.s2,s3t:"세운 쓰는 법 <span>날씨와 기후</span>",s3:dwc.s3})+
-     seunTable(ctx)+'</section>';
+     '<div class="sub-h" style="margin-top:18px">'+reportYear()+'년 월별 흐름</div>'+monthChartHTML(ctx)+timingSummaryHTML(ctx)+
+     seunTable(ctx)+deepHTML(dwc)+'</section>';
 
-  /* ⑥ */
-  var topics=ctx.topics&&ctx.topics.length?ctx.topics:["job","money","love"];
-  h+='<section class="sec">'+
-     '<div class="card" style="background:linear-gradient(180deg,#FFFDF8,#FBF4E9)"><div class="sec-head" style="margin-bottom:8px"><span class="sec-no">06</span><div><h2>질문 3가지 맞춤 답변</h2><p>고른 주제에 원국 근거로 답했습니다</p></div></div>'+
-     '<p style="margin:0;font-size:12px;color:var(--ink3)">같은 원국이라도 질문이 다르면 답이 달라집니다. 아래는 당신이 고른 주제 기준입니다.</p></div>';
-  topics.forEach(function(key,i){
-    var t=topicContent(ctx,key);
-    h+='<div class="card"><div class="q-title"><span class="qn">'+(i+1)+'</span><h2>'+t.title+'</h2></div>'+
-       (t.ref? '<p class="hint" style="margin:2px 0 10px">'+t.ref+'</p>':'')+t.hook+
-       (t.verdict? '<p class="verdict"><b>한 줄 진단</b>'+t.verdict+'</p>':'')+
-       stepsHTML({s1t:"핵심 진단",s1:t.s1,s2t:"안 좋은 기운 활용법",s2:t.s2,s3t:"좋은 기운 극대화법",s3:t.s3})+'</div>';
-  });
-  h+='</section>';
+  /* ⑥ 신살·합충형파해 심층 & 개운 처방 */
+  h+='<section class="sec"><div class="card" style="background:linear-gradient(180deg,#FFFDF8,#FBF4E9)">'+
+     '<div class="sec-head" style="margin-bottom:8px"><span class="sec-no">06</span><div><h2>신살 · 합충형파해 심층 &amp; 개운 처방</h2><p>원국에 걸린 것 하나하나의 작용 · 활용법 · 주의점</p></div></div>'+
+     '<p style="margin:0;font-size:12px;color:var(--ink3)">좋고 나쁨으로 나누지 않고, 어디에 쓰면 이득이고 어디서 조심할지만 적었습니다.</p></div>'+
+     sinsalDeepContent(ctx)+'</section>';
 
   return h;
+}
+function deepHTML(o){
+  return o&&o.deep? '<div class="deep">'+o.deep+'</div>' : '';
 }
 function pad2(n){ return (n<10?"0":"")+n; }
 
@@ -2260,12 +2595,16 @@ function summaryText(ctx){
   lines.push("■ 05 대운·세운");
   if(cur) lines.push("현재 대운: "+STEMS[cur.stem]+BRANCHES[cur.branch]+"("+cur.stemTG+") · "+cur.startAge+"세부터");
   lines.push("2027 정미년: "+ctx.seuns.filter(function(s){return s.year===2027;})[0].stemTG+"+"+ctx.seuns.filter(function(s){return s.year===2027;})[0].branchTG);
+  var ms=monthLuckOf(ctx,reportYear());
+  var msSort=ms.slice().sort(function(a,b){ return b.score-a.score; });
+  lines.push(reportYear()+" 월별(20~96): "+ms.map(function(x){ return x.m+"월 "+x.score; }).join(" · "));
+  lines.push("황금 달: "+msSort.slice(0,2).sort(function(a,b){ return a.m-b.m; }).map(function(x){ return x.m+"월 "+x.gz+"("+x.score+")"; }).join(", "));
+  lines.push("조심할 달: "+msSort[ms.length-1].m+"월 "+msSort[ms.length-1].gz+"("+msSort[ms.length-1].score+")");
   lines.push("");
-  lines.push("■ 06 질문 답변");
-  (ctx.topics||[]).forEach(function(key,i){
-    var t=topicContent(ctx,key);
-    lines.push((i+1)+". "+t.title+" — "+stripTags(t.verdict));
-  });
+  lines.push("■ 06 신살·합충형파해 & 개운 처방");
+  lines.push("신살: "+allSinsal(ctx).slice(0,6).map(function(s){ return s.name+(s.pos.length?"("+s.pos.join("·")+")":""); }).join(", "));
+  lines.push("관계: "+(ctx.rel.length? uniqList(ctx.rel.map(function(r){ return BRANCHES[r.a]+BRANCHES[r.b]+r.kind; })).join(", ") : "흉한 관계선 없음"));
+  lines.push("개운: 행운 색 "+ELEM[ctx.lackEl].k+" 계열("+colorList(ctx.lackEl)+") · 방향 "+ELEM[ctx.lackEl].dir+" · 처방 "+ELEM[ctx.lackEl].boost);
   lines.push("");
   lines.push("※ 전통 만세력 해석 · 재미와 참고용");
   return lines.join("\n");
@@ -2275,7 +2614,7 @@ function stripTags(s){ return String(s).replace(/<[^>]*>/g,""); }
 /* ════════════════════════════════════════════════════════════════
    16. UI
    ════════════════════════════════════════════════════════════════ */
-var state={ name:"", gender:"여성", y:null, m:null, d:null, hour:null, tzFix:false, topics:[], notes:{} };
+var state={ name:"", gender:"여성", y:null, m:null, d:null, hour:null, tzFix:false };
 var lastCtx=null;
 
 function $(id){ return document.getElementById(id); }
@@ -2388,45 +2727,6 @@ function focusField(id){
   if(el.scrollIntoView){ try{ el.scrollIntoView({block:"center"}); }catch(e){} }
 }
 
-function renderTopics(){
-  var box=$("topics");
-  box.innerHTML=TOPICS.map(function(t){
-    var on=state.topics.indexOf(t.key)>=0;
-    var dis=!on && state.topics.length>=3;
-    return '<button type="button" class="topic" data-key="'+t.key+'" aria-pressed="'+on+'"'+(dis?' disabled':'')+'>'+
-           '<span class="em">'+t.em+'</span>'+t.label+'</button>';
-  }).join('');
-  $("counter-num").textContent=state.topics.length;
-}
-
-function renderNotes(){
-  var box=$("notes");
-  box.innerHTML=state.topics.map(function(key){
-    var t=TOPICS.filter(function(x){return x.key===key;})[0];
-    return '<div class="note-field"><label for="note-'+key+'">'+t.em+' '+t.label+' — 더 알고 싶은 점 <span style="color:#B3A897;font-weight:400">(선택)</span></label>'+
-           '<textarea id="note-'+key+'" data-note="'+key+'" placeholder="예: 지금 이직을 고민 중이에요">'+esc(state.notes[key]||"")+'</textarea></div>';
-  }).join('');
-}
-
-function bindTopics(){
-  $("topics").addEventListener("click", function(e){
-    var btn=e.target.closest?e.target.closest(".topic"):null;
-    if(!btn||btn.disabled) return;
-    var key=btn.getAttribute("data-key");
-    var i=state.topics.indexOf(key);
-    if(i>=0) state.topics.splice(i,1);
-    else if(state.topics.length<3){ state.topics.push(key); }
-    else { toast("3개까지만 고를 수 있어요"); return; }
-    renderTopics(); renderNotes();
-  });
-  $("notes").addEventListener("input", function(e){
-    var t=e.target;
-    if(t && t.getAttribute && t.getAttribute("data-note")){
-      state.notes[t.getAttribute("data-note")]=t.value;
-    }
-  });
-}
-
 function toast(msg){
   var el=$("toast"); el.textContent=msg; el.classList.add("on");
   clearTimeout(toast._t); toast._t=setTimeout(function(){ el.classList.remove("on"); },1900);
@@ -2446,7 +2746,8 @@ function showScreen(which){
 /* ── 결제 안내 (계좌이체) ─────────────────────────────── */
 var PAY={
   product:"사주당 정밀 사주 리포트",
-  price:9900,
+  price:4900,
+  listPrice:9900,
   bank:"토스뱅크",
   account:"1000-5592-7046",
   accountRaw:"100055927046",
@@ -2585,7 +2886,7 @@ function siteURL(){
 }
 function customerMessage(name,code){
   return name+" 님, 안녕하세요. 사주당입니다.\n\n"+
-    "9,900원 입금 확인했습니다. 감사합니다!\n\n"+
+    "4,900원 입금 확인했습니다. 감사합니다!\n\n"+
     "· 전용 열람 코드: "+code+"\n"+
     "· 사이트: "+siteURL()+"\n\n"+
     "사이트에서 이름과 생년월일(양력)을 입력하고, 결제 화면의 '전용 열람 코드' 칸에 위 6자리를 넣으시면 리포트가 열립니다.\n"+
@@ -2765,9 +3066,10 @@ function adminTest(){
   $("name").value=cur.name;
   setDateInputs(cur.y,cur.m,cur.d);
   clearFail(); clearInvalid();
-  showScreen("input");  var box=$("topics");
-  if(box && box.scrollIntoView){ try{ box.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} }
-  toast("이름·생년월일을 채웠어요 · 질문을 고르고 '보기'를 누르세요");
+  showScreen("input");
+  var nm=$("name");
+  if(nm && nm.scrollIntoView){ try{ nm.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){} }
+  toast("이름·생년월일을 채웠어요 · '정밀 사주 리포트 보기'를 누르세요");
 }
 function adminBackToPay(){
   if(lastCtx){ fillPayScreen(); showScreen("pay"); window.scrollTo({top:0,behavior:"smooth"}); }
@@ -2807,17 +3109,13 @@ function run(){
   }
   state.y=dt.y; state.m=dt.m; state.d=dt.d;
 
-  /* 3) 질문 */
-  if(state.topics.length===0){ fail("질문을 하나 이상 골라 주세요. (최대 3개)"); return; }
-
   var hv=$("sel-hour").value;
   state.hour=(hv==="unknown"||hv==="")?null:parseInt(hv,10);
   state.tzFix=$("tz-fix").checked;
 
   var inp={
     name:state.name, gender:state.gender, y:state.y, m:state.m, d:state.d,
-    hourBranch:(state.hour===null?null:state.hour), tzFix:state.tzFix,
-    topics:state.topics.slice(), notes:Object.assign({},state.notes)
+    hourBranch:(state.hour===null?null:state.hour), tzFix:state.tzFix
   };
   try{
     lastCtx=analyze(inp);
@@ -2855,17 +3153,16 @@ function fallbackCopy(text,done){
 
 function fillSample(){
   state.name="하늘"; state.gender="여성"; state.y=1994; state.m=5; state.d=17; state.hour=6; state.tzFix=false;
-  state.topics=["job","love","luck"]; state.notes={};
   $("name").value=state.name;
   document.querySelectorAll(".seg-btn").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-gender")===state.gender)); });
   setDateInputs(1994,5,17);
   $("sel-hour").value="6"; $("tz-fix").checked=false;
-  renderTopics(); renderNotes(); clearFail(); clearInvalid();
+  clearFail(); clearInvalid();
   toast("샘플을 채웠어요 · 바로 '보기'를 눌러 확인하세요");
 }
 
 function init(){
-  renderTopics(); renderNotes(); bindDateInputs();
+  bindDateInputs();
 
   $("name").addEventListener("input", function(){
     state.name=this.value;
@@ -2957,8 +3254,6 @@ function init(){
     if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
     setTimeout(function(){ $("name").focus(); },400);
   });
-
-  bindTopics();
 
   if(/[?&]admin=1(?:[&#]|$)/.test(location.search)){
     showScreen("admin");
