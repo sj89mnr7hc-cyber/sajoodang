@@ -220,6 +220,7 @@ input.invalid{border-color:var(--terra) !important;background:#FFF8F4 !important
 .mc-col.peak .mc-v{color:#A9793F;font-weight:800}
 .mc-col.low .mc-v{color:#B4543A;font-weight:800}
 .mc-m{font-size:10px;line-height:1.4;color:#837B70;margin-top:4px;font-variant-numeric:tabular-nums}
+@media(min-width:640px){ .mc-bar{height:132px} .mc-v{font-size:9.5px} .mc-m{font-size:11px} }
 .mc-col.peak .mc-m,.mc-col.low .mc-m{color:var(--ink);font-weight:800}
 .mc-gz{font-size:8px;color:#B3A897;line-height:1.2;margin-top:1px;white-space:nowrap}
 .mc-foot{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(154,107,59,.18);font-size:11.5px;line-height:1.65;color:var(--ink3)}
@@ -2605,12 +2606,16 @@ function summaryText(ctx){
   var msSort=ms.slice().sort(function(a,b){ return b.score-a.score; });
   lines.push(reportYear()+" 월별(20~96): "+ms.map(function(x){ return x.m+"월 "+x.score; }).join(" · "));
   lines.push("황금 달: "+msSort.slice(0,2).sort(function(a,b){ return a.m-b.m; }).map(function(x){ return x.m+"월 "+x.gz+"("+x.score+")"; }).join(", "));
-  lines.push("조심할 달: "+msSort[ms.length-1].m+"월 "+msSort[ms.length-1].gz+"("+msSort[ms.length-1].score+")");
+  var lowSum=worstMonth(ms);
+  lines.push("조심할 달: "+lowSum.m+"월 "+lowSum.gz+"("+lowSum.score+")");
+  var yBest=[reportYear()-1,reportYear(),reportYear()+1,reportYear()+2,reportYear()+3].map(function(y){ return yearOverall(ctx,y); })
+    .sort(function(a,b){ return b.overall-a.overall; })[0];
+  lines.push("최고 전성기: "+yBest.year+"년 "+yBest.gz+"(5년 중 1위 · 월평균 "+yBest.avg+"점)");
   lines.push("");
   lines.push("■ 06 신살·합충형파해 & 개운 처방");
   lines.push("신살: "+allSinsal(ctx).slice(0,6).map(function(s){ return s.name+(s.pos.length?"("+s.pos.join("·")+")":""); }).join(", "));
   lines.push("관계: "+(ctx.rel.length? uniqList(ctx.rel.map(function(r){ return BRANCHES[r.a]+BRANCHES[r.b]+r.kind; })).join(", ") : "흉한 관계선 없음"));
-  lines.push("개운: 행운 색 "+ELEM[ctx.lackEl].k+" 계열("+colorList(ctx.lackEl)+") · 방향 "+ELEM[ctx.lackEl].dir+" · 처방 "+ELEM[ctx.lackEl].boost);
+  lines.push("개운: 행운 색 "+ELEM[ctx.lackEl].k+" 계열("+colorList(ctx.lackEl)+") · 방향 "+ELEM[ctx.lackEl].dir+" · 처방 "+ELEM[ctx.lackEl].boost.split(",").slice(0,2).join(", "));
   lines.push("");
   lines.push("※ 전통 만세력 해석 · 재미와 참고용");
   return lines.join("\n");
