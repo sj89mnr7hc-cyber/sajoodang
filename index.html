@@ -1666,19 +1666,10 @@ function sinsalChips(ctx){
     if(!seen[s.name]){ seen[s.name]={name:s.name, pos:s.pos.slice(), tone:s.tone, note:s.note}; uniq.push(seen[s.name]); }
     else { s.pos.forEach(function(pp){ if(seen[s.name].pos.indexOf(pp)<0) seen[s.name].pos.push(pp); }); }
   });
-  if(!uniq.length) return '<span class="chip dim">강하게 걸린 신살 없음</span>';
   return uniq.map(function(s){
     var cls=s.tone==="warn"?"chip warn":(s.tone==="good"?"chip good":"chip gold");
     return '<span class="'+cls+'" title="'+esc(s.note)+'">'+s.name+'<small>'+s.pos.join("·")+'</small></span>';
   }).join('');
-}
-
-var SINSAL_ALL=["천을귀인","도화살","역마살","화개살","금여","홍염","공망","백호대살","괴강살","양인살","원진","충","육합"];
-function absentSinsal(ctx){
-  var have=ctx.sinsal.map(function(x){ return x.name; });
-  var absent=SINSAL_ALL.filter(function(n){ return have.indexOf(n)<0; });
-  if(!absent.length) return '';
-  return '<p class="hint" style="margin-top:7px">해당 없음 · '+absent.join(" · ")+'</p>';
 }
 
 function renderReport(ctx){
@@ -1707,11 +1698,11 @@ function renderReport(ctx){
      }).join('')+
      '<span class="chip">'+ctx.strength+'</span></div>'+
      '<div class="sub-h">신살 · 관계</div>'+
-     '<div class="chips">'+sinsalChips(ctx)+'</div>'+
-     absentSinsal(ctx)+
-     (ctx.hap.length? '<div class="chips" style="margin-top:6px">'+ctx.hap.map(function(x){
+     (ctx.sinsal.length? '<div class="chips">'+sinsalChips(ctx)+'</div>' : '')+
+     (ctx.hap.length? '<div class="chips"'+(ctx.sinsal.length?' style="margin-top:6px"':'')+'>'+ctx.hap.map(function(x){
         return '<span class="chip good">'+x.type+" "+x.branches.map(function(b){return BRANCHES[b];}).join("")+"("+x.elem+"국)</span>";
      }).join('')+'</div>' : '')+
+     (!ctx.sinsal.length && !ctx.hap.length? '<p class="hint">원국에 크게 걸린 신살·관계는 없습니다.</p>' : '')+
      '</div>';
 
   /* ① */
