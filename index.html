@@ -567,6 +567,36 @@ body.viewing-admin .price-pill{display:none}
 .admin-history code{
   font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.13em;font-size:14px;color:var(--ink)
 }
+
+/* ── 관리자 · 손님 사주 정보 붙여넣기 ─────────── */
+.admin-paste{
+  margin:0 0 18px;padding:13px 13px 12px;border:1px dashed var(--line-2);border-radius:14px;background:#FFFCF6
+}
+#admin-paste{
+  display:block;width:100%;min-height:94px;margin-top:2px;padding:11px 12px;
+  border:1px solid var(--line-2);border-radius:12px;background:#FFFDF8;
+  font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);letter-spacing:-0.01em;resize:vertical
+}
+#admin-paste::placeholder{font-size:13px;line-height:1.65;color:#B3A897}
+#admin-paste:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(154,107,59,.12)}
+.paste-acts{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.paste-acts .btn-primary{margin:0;padding:13px 10px;font-size:14px;border-radius:12px}
+.paste-acts .btn-ghost{
+  margin:0;padding:13px 14px;font-size:13px;border-radius:12px;white-space:nowrap;
+  border:1px solid var(--line-2);border-style:solid;background:#FBF5EA
+}
+@media(max-width:520px){ #admin-paste{resize:none} }
+.paste-out{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#F8F3EA}
+.paste-filled{margin:0;font-size:12px;line-height:1.8;color:var(--ink2);font-weight:600}
+.paste-filled b{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--gold);font-weight:800;margin-bottom:2px}
+.paste-filled span{font-weight:700;color:var(--ink)}
+.paste-need{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.paste-need:empty,.paste-filled:empty{display:none}
+.paste-filled + .paste-need{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(154,107,59,.28)}
+.paste-need li{position:relative;padding-left:13px;font-size:12px;line-height:1.7;color:#A0503A;font-weight:700;word-break:keep-all}
+.paste-need li::before{content:"!";position:absolute;left:0;top:0;font-weight:900;color:var(--terra)}
+.paste-out.ok{background:#F2F7F1;border-color:rgba(60,108,76,.28)}
+.paste-out.ok .paste-filled b{color:#3C6C4C}
 /* ── 이미 코드를 받은 손님 — 첫 화면 맨 위 바로 열기 ────── */
 .direct-bar{
   display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
@@ -967,6 +997,21 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       </div>
 
       <div id="admin-body" hidden>
+        <!-- 손님이 카톡으로 보낸 사주 정보를 통째로 붙여넣으면 아래 칸을 대신 채운다 -->
+        <div class="field admin-paste" id="admin-paste-wrap">
+          <label for="admin-paste">📋 손님 사주 정보 붙여넣기 <span class="opt">카톡에 온 그대로</span></label>
+          <textarea id="admin-paste" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"
+                    placeholder="카톡으로 받은 사주 정보를 그대로 붙여넣으세요.&#10;예) 홍길동 / 여 / 1995-03-12 / 오후 2시 30분"></textarea>
+          <div class="paste-acts">
+            <button type="button" class="btn-primary" id="btn-admin-paste">자동으로 채우기</button>
+            <button type="button" class="btn-ghost" id="btn-admin-paste-clear">지우기</button>
+          </div>
+          <div class="paste-out" id="admin-paste-out" hidden>
+            <p class="paste-filled" id="admin-paste-filled"></p>
+            <ul class="paste-need" id="admin-paste-need"></ul>
+          </div>
+          <p class="hint">붙여넣으면 바로 읽어 아래 칸을 채웁니다. 채운 값은 발급 전에 꼭 확인하세요.</p>
+        </div>
         <div class="field">
           <label for="admin-name">손님 이름 <span class="opt">선택</span></label>
           <input id="admin-name" type="text" maxlength="16" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next">
@@ -3268,6 +3313,322 @@ function adminParseBirth(v){
   return {ok:true,y:y,m:m,d:d};
 }
 
+/* ════════════════════════════════════════════════════════════════
+   손님 사주 정보 붙여넣기 — 받은 글에서 이름·성별·생년월일·시간을 읽는다
+   · 결제 화면 '📋 내 사주 정보 복사하기'가 만드는 5줄 그대로
+   · 손님이 직접 쳐 보낸 슬래시·줄바꿈·라벨 형식도 읽는다
+   읽기만 하는 순수 함수라 tests/check.js 에서 그대로 검증한다.
+   hour: 0~11 = 그 12지시 / null = 시간 모름(확인됨) / undefined = 못 찾음
+   ════════════════════════════════════════════════════════════════ */
+var PASTE_BRANCH=[["자",0],["축",1],["인",2],["묘",3],["진",4],["사",5],["오",6],["미",7],["신",8],["유",9],["술",10],["해",11]];
+var PASTE_BRANCH_HAN=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var PASTE_STOP=["여","남","여성","남성","여자","남자","여아","남아","女","男","모름","모른다","몰라","미입력","없음","무명","익명",
+  "양력","음력","양","음","사주","사주당","입금","입금자","입금자명","이름","성별","성명","성함","생년월일","생일","시간","시각",
+  "오전","오후","새벽","아침","점심","낮","저녁","밤","자정","정오","시","분","년","월","일","님","고객","손님","요청","확인","적용",
+  "자시","축시","인시","묘시","진시","사시","오시","미시","신시","유시","술시","해시","표준시","보정","년생","생",
+  "아님","아니","아니요","맞음","맞아","맞아요","부탁","감사","감사합니다","안녕","안녕하세요","확인했습니다","입금했습니다",
+  "unknown","name","time"];
+
+function pasteNorm(v){
+  var s=String(v==null?"":v);
+  s=s.replace(/[\u00a0\u200b\u200c\ufeff]/g," ");
+  s=s.replace(/\r\n?/g,"\n");
+  s=s.replace(/[０-９]/g,function(ch){ return String.fromCharCode(ch.charCodeAt(0)-0xfee0); });
+  s=s.replace(/[：]/g,":").replace(/[／]/g,"/").replace(/[．]/g,".").replace(/[－–—~～]/g,"-");
+  s=s.replace(/[ \t\f\v]+/g," ").replace(/ *\n */g,"\n");
+  return s;
+}
+
+/* 1995-03-12 · 1995.3.12 · 1995년 3월 12일 · 19950312 · 95.3.12 */
+function pasteDate(str){
+  var s=String(str==null?"":str), m=null, y, mo, d, loose=false;
+  m=s.match(/(1[89]\d{2}|20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  if(!m) m=s.match(/(1[89]\d{2}|20\d{2})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})/);
+  if(!m) m=s.match(/(1[89]\d{2}|20\d{2})\s+(\d{1,2})\s+(\d{1,2})(?![0-9])/);
+  if(!m) m=s.match(/(?:^|[^0-9])(1[89]\d{2}|20\d{2})(\d{2})(\d{2})(?![0-9])/);
+  if(!m){
+    m=s.match(/(?:^|[^0-9])(\d{2})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})(?![0-9])/);
+    if(m){ loose=true; var yy=+m[1]; y=(yy<=26)?2000+yy:1900+yy; mo=+m[2]; d=+m[3]; }
+  }
+  if(!m){
+    m=s.match(/(?:^|[^0-9])(\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+    if(m){ loose=true; var yy2=+m[1]; y=(yy2<=26)?2000+yy2:1900+yy2; mo=+m[2]; d=+m[3]; }
+  }
+  if(!m) return null;
+  if(!loose){ y=+m[1]; mo=+m[2]; d=+m[3]; }
+  var rawTxt=String(m[0]).replace(/^[^0-9]+/,"").trim();
+  if(!(y>=YEAR_FIRST && y<=YEAR_LAST)) return {ok:false, raw:rawTxt, reason:"year"};
+  if(!(mo>=1 && mo<=12)) return {ok:false, raw:rawTxt, reason:"month"};
+  if(!(d>=1 && d<=daysInMonth(y,mo))) return {ok:false, raw:rawTxt, reason:"day"};
+  return {ok:true, y:y, m:mo, d:d, raw:rawTxt, loose:loose};
+}
+
+var PASTE_AM="오전|오후|아침|점심|낮|저녁|밤|새벽|am|pm";
+
+function pasteClock(str){
+  var s=String(str==null?"":str), m, h=null, mi=0, pre="", raw="", colon=false;
+  /* 1) 오후 2시 30분 · 오후 2:30 · 밤 11시 */
+  m=s.match(new RegExp("("+PASTE_AM+")\\s*(\\d{1,2})\\s*(?::\\s*(\\d{2})|시(?!\\s*(?:간|작))(?:\\s*(\\d{1,2})\\s*분)?)","i"));
+  if(m){ pre=m[1].toLowerCase(); h=+m[2]; mi=m[3]?+m[3]:(m[4]?+m[4]:0); raw=m[0]; }
+  /* 2) 14:20 */
+  if(h===null){
+    m=s.match(/(?:^|[^0-9])(\d{1,2})\s*:\s*(\d{2})(?![0-9])/);
+    if(m){ h=+m[1]; mi=+m[2]; raw=m[1]+":"+m[2]; colon=true; }
+  }
+  /* 3) 14시 20분 · 2시 (뒤에 오전/오후가 붙은 경우도 여기서) */
+  if(h===null){
+    m=s.match(new RegExp("(?:^|[^0-9])(\\d{1,2})\\s*시(?!\\s*(?:간|작))(?:\\s*(\\d{1,2})\\s*분)?\\s*("+PASTE_AM+")?","i"));
+    if(m){ h=+m[1]; mi=m[2]?+m[2]:0; pre=(m[3]||"").toLowerCase(); raw=m[0].replace(/^[^0-9]+/,""); }
+  }
+  if(h===null) return null;
+  if(mi===0 && /시\s*반/.test(s)) mi=30;
+  if(!(h>=0 && h<=24)) return null;
+  if(mi<0 || mi>59) return null;
+  var pm=/^(오후|점심|낮|저녁|밤|pm)$/.test(pre);
+  var am=/^(오전|아침|새벽|am)$/.test(pre);
+  var ambiguous=false, guessAmPm=false;
+  if(h===24) h=0;
+  if(pre){
+    if(pm && h<12) h+=12;
+    if(am && h===12) h=0;
+    if(pm && h===12 && /^(밤|저녁)$/.test(pre)) h=0;   /* 밤 12시 = 자정 */
+  } else if(h>=1 && h<=12){
+    /* 12시간제인지 24시간제인지 알 수 없다 — '14:20'처럼 콜론이면 24시간제로 읽고,
+       '2시'처럼 말로 쓴 것만 오전/오후를 확인받는다 */
+    if(colon){ guessAmPm=true; }
+    else { ambiguous=true; }
+  }
+  var branch=Math.floor((((h+1)%24))/2);
+  var edgeMin=((h%2)===0)?(60-mi):mi;   /* 시 경계(홀수 정시)까지 남은 분 */
+  return {kind:"clock", hour:branch, h24:h, minute:mi, ambiguous:ambiguous, guessAmPm:guessAmPm,
+          raw:raw.trim()||String(h)+"시", edgeMin:edgeMin};
+}
+
+/* 시간: 0~11 = 그 12지시 / null = 모름 / undefined = 못 찾음 */
+function pasteHour(str){
+  var s=String(str==null?"":str), i;
+  if(/(?:시간|시각|태어난\s*때|출생지)\s*(?:은|는|이|을)?\s*(?:모름|모른|미상|없)|시간\s*모름|unknown/i.test(s))
+    return {kind:"unknown"};
+  for(i=0;i<PASTE_BRANCH.length;i++){
+    var nm=PASTE_BRANCH[i][0];
+    if(new RegExp("(?:^|[^가-힣])"+nm+"\\s*시(?:$|[^가-힣])").test(s))
+      return {kind:"branch", hour:PASTE_BRANCH[i][1], raw:nm+"시"};
+    if(s.indexOf(PASTE_BRANCH_HAN[i]+"時")>=0)
+      return {kind:"branch", hour:PASTE_BRANCH[i][1], raw:PASTE_BRANCH_HAN[i]+"時"};
+  }
+  if(/자정/.test(s)) return {kind:"clock", hour:0, h24:0, minute:0, ambiguous:false, raw:"자정", edgeMin:0};
+  if(/정오/.test(s)) return {kind:"clock", hour:6, h24:12, minute:0, ambiguous:false, raw:"정오", edgeMin:60};
+  var c=pasteClock(s);
+  if(c) return c;
+  if(/(모름|모른|몰라|모르)/.test(s)) return {kind:"unknown"};
+  return null;
+}
+
+function pasteGender(str){
+  var s=String(str==null?"":str);
+  var mfe=/(?:^|[^가-힣])(여성|여자|여아|女|female)(?![가-힣])/i.exec(s);
+  if(!mfe) mfe=/(?:^|[^가-힣])여(?:[^가-힣]|$)/.exec(s);
+  var mma=/(?:^|[^가-힣])(남성|남자|남아|男|male)(?![가-힣])/i.exec(s);
+  if(!mma) mma=/(?:^|[^가-힣])남(?:[^가-힣]|$)/.exec(s);
+  if(mfe && mma) return (mfe.index<=mma.index)?"여성":"남성";
+  return mfe?"여성":(mma?"남성":"");
+}
+
+function pasteCleanName(v){
+  var s=String(v==null?"":v).replace(/["'“”‘’《》〈〉\[\](){}]/g," ").replace(/\s+/g," ").trim();
+  s=s.replace(/\s*(?:님께서|님께|님|씨)\s*$/,"").replace(/[,.;:·]+$/,"").trim();
+  if(!s) return "";
+  if(!/^[가-힣A-Za-z][가-힣A-Za-z .'\-]{0,15}$/.test(s)) return "";
+  if(PASTE_STOP.indexOf(s)>=0) return "";
+  return s;
+}
+
+var PASTE_KEYS=[
+  ["name",   /^(이름|성명|성함|입금자명|입금자|예금주|보낸 사람|손님|닉네임|name)$/],
+  ["gender", /^(성별|gender|sex)$/],
+  ["birth",  /^(생년월일|생일|출생일|출생 년월일|태어난 날|태어난 날짜|생년월일시|양력|음력|생일 양력|생일 음력|생년월일 양력|생년월일 음력)$/],
+  ["hour",   /^(태어난 시간|출생 시간|출생 시각|태어난 시|시간|시각|사주 시간|몇 시|hour|time)$/],
+  ["tz",     /^(표준시|표준시 보정|서머타임|tz)$/]
+];
+
+function parseSajuPaste(text){
+  var raw=pasteNorm(text);
+  var out={ok:false, name:"", gender:"", y:null, m:null, d:null, hour:undefined, tzFix:null,
+           calendar:"", nameGuessed:false, notes:[],
+           found:{name:false, gender:false, birth:false, hour:false, tz:false}};
+  if(!raw.replace(/\s+/g,"")) return out;
+
+  if(/음력|lunar|음\(\s*음력/.test(raw)) out.calendar="음력";
+  else if(/양력|solar/i.test(raw)) out.calendar="양력";
+
+  var lines=raw.split("\n"), rest=[], i, j, used, kind;
+  for(i=0;i<lines.length;i++){
+    var ln=lines[i].trim();
+    if(!ln) continue;
+    if(/^[\[【]/.test(ln)) continue;                        /* [사주당 입금 확인 요청] 머리말 */
+    var kv=ln.match(/^([^:]{1,18}?)\s*:\s*(.+)$/);
+    used=false;
+    if(kv){
+      var key=kv[1].replace(/\([^)]*\)/g," ").replace(/\[[^\]]*\]/g," ").replace(/[\s·]+/g," ").trim();
+      var val=kv[2].trim();
+      for(j=0;j<PASTE_KEYS.length;j++){
+        if(!PASTE_KEYS[j][1].test(key)) continue;
+        used=true; kind=PASTE_KEYS[j][0];
+        if(kind==="name" && !out.name){
+          var nm=pasteCleanName(val);
+          if(nm){ out.name=nm; out.found.name=true; }
+        } else if(kind==="gender" && !out.gender){
+          out.gender=pasteGender(val);
+          if(out.gender) out.found.gender=true;
+        } else if(kind==="birth" && out.y===null){
+          var dt=pasteDate(val);
+          if(dt && dt.ok){ out.y=dt.y; out.m=dt.m; out.d=dt.d; out.found.birth=true; out._birth=dt; }
+          else if(dt && !dt.ok) out._badDate=dt;
+        } else if(kind==="hour" && out.hour===undefined){
+          var hh=pasteHour(val);
+          if(hh){
+            out._hourInfo=hh;
+            out.found.hour=true;
+            if(hh.kind==="unknown") out.hour=null;
+            else if(!hh.ambiguous) out.hour=hh.hour;
+          }
+        } else if(kind==="tz"){
+          if(/(적용|예|켜|필요|해당|o\b)/i.test(val)){ out.tzFix=true; out.found.tz=true; }
+          else if(/(미적용|아니|없|안 함|\bno\b|\bx\b)/i.test(val)){ out.tzFix=false; out.found.tz=true; }
+        }
+        break;
+      }
+    }
+    if(!used) rest.push(ln);
+  }
+
+  var restText=rest.join("\n");
+
+  if(out.y===null){
+    var dtAll=pasteDate(raw);
+    if(dtAll && dtAll.ok){ out.y=dtAll.y; out.m=dtAll.m; out.d=dtAll.d; out.found.birth=true; out._birth=dtAll; }
+    else if(dtAll && !dtAll.ok) out._badDate=dtAll;
+  }
+  if(!out.gender){
+    out.gender=pasteGender(raw);
+    if(out.gender) out.found.gender=true;
+  }
+  if(out.hour===undefined){
+    var hAll=pasteHour(raw);
+    if(hAll){
+      out._hourInfo=hAll; out.found.hour=true;
+      if(hAll.kind==="unknown") out.hour=null;
+      else if(!hAll.ambiguous) out.hour=hAll.hour;
+    }
+  }
+
+  if(!out.name){
+    var mn=/([가-힣]{2,4})\s*님/.exec(restText);
+    if(mn){
+      var nm2=pasteCleanName(mn[1]);
+      if(nm2){ out.name=nm2; out.found.name=true; }
+    }
+  }
+  if(!out.name && (out.found.gender || out.found.birth || out.found.hour)){
+    var toks=restText.split(/[^가-힣A-Za-z]+/);
+    for(i=0;i<toks.length;i++){
+      var t=toks[i];
+      if(!/^[가-힣]{2,4}$/.test(t)) continue;
+      if(PASTE_STOP.indexOf(t)>=0) continue;
+      if(PASTE_STOP.indexOf(t.replace(/(?:은|는|이|가|을|를|도|만|께|에|의|과|와|로)$/,""))>=0) continue;
+      out.name=t; out.found.name=true; out.nameGuessed=true;
+      break;
+    }
+  }
+
+  out.tzMentioned=/표준시|서머타임/.test(raw);
+  out.ok=!!(out.found.name || out.gender || out.found.birth || out.found.hour || out.found.tz);
+  return out;
+}
+
+/* 읽은 결과를 사람이 읽는 두 줄로 — 채운 값 / 확인할 것 */
+function pasteReport(r){
+  var filled=[], need=[];
+  if(!r || !r.ok){
+    return {ok:false, filled:[], need:["사주 정보를 찾지 못했어요 — 이름·성별·생년월일을 직접 넣어 주세요."]};
+  }
+  var lunar=(r.calendar==="음력");
+  if(r.name) filled.push("이름 "+r.name);
+  if(r.gender) filled.push(r.gender);
+  if(r.y!==null && !lunar) filled.push("양력 "+r.y+"."+pad2(r.m)+"."+pad2(r.d));
+  if(r.hour===null) filled.push("태어난 시간 모름");
+  else if(r.hour!==undefined) filled.push(HOURS[r.hour].label.split(" · ")[0]);
+  if(r.tzFix===true) filled.push("표준시 보정");
+
+  if(lunar)
+    need.push("‘음력’이라고 적혀 있어요 — 사이트는 양력으로 계산하니, 양력 생년월일로 바꿔 넣어 주세요.");
+  if(r._badDate){
+    var why=r._badDate.reason==="day"?"달력에 없는 날짜예요"
+      :(r._badDate.reason==="month"?"달이 1~12 밖이에요":"연도가 "+YEAR_FIRST+"~"+YEAR_LAST+"년 밖이에요");
+    need.push("생년월일 ‘"+r._badDate.raw+"’ — "+why+". 다시 확인해 주세요.");
+  } else if(r.y===null){
+    need.push("생년월일을 찾지 못했어요 — 연·월·일을 직접 넣어 주세요.");
+  } else if(!lunar && r._birth && r._birth.loose){
+    need.push("연도를 두 자리로 보내셨어요 — "+r.y+"년으로 읽었어요. 맞는지 확인해 주세요.");
+  }
+  if(!r.gender) need.push("성별을 찾지 못했어요 — 여성/남성을 직접 골라 주세요.");
+
+  var hi=r._hourInfo;
+  if(hi && hi.kind==="clock" && hi.ambiguous){
+    var b1=hi.hour, b2=Math.floor((((hi.h24+12+1)%24))/2);
+    var lb=function(b){ return HOURS[b].label.split(" · ")[0]+"("+HOURS[b].label.split(" · ")[1]+")"; };
+    need.push("‘"+hi.raw+"’만 있어서 오전·오후를 알 수 없어요 — "+lb(b1)+" / "+lb(b2)+" 중 어느 쪽인지 골라 주세요.");
+  } else if(r.hour===undefined){
+    need.push("태어난 시간을 찾지 못했어요 — 모르면 그대로 ‘시간 모름’으로 두세요.");
+  } else if(hi && hi.kind==="clock" && hi.edgeMin<=10){
+    need.push("태어난 시간이 시 경계에 가까워요 — 표준시 보정(-30분)을 켤지 확인해 주세요.");
+  } else if(hi && hi.guessAmPm){
+    need.push("‘"+hi.raw+"’은 오전 "+hi.h24+"시로 읽었어요 — 오후 시간이면 직접 바꿔 주세요.");
+  }
+  if(r.tzFix===null && r.tzMentioned) need.push("표준시 보정 여부를 확인해 주세요.");
+  if(!r.name) need.push("이름을 찾지 못했어요 — 비워 두면 안내 문구에 ‘고객 님’으로 나갑니다.");
+  return {ok:true, filled:filled, need:need};
+}
+
+/* ── 붙여넣은 글 읽은 결과를 화면에 ─────────── */
+function adminPasteRender(rep){
+  var box=$("admin-paste-out"), fl=$("admin-paste-filled"), nl=$("admin-paste-need");
+  if(!box||!fl||!nl) return;
+  box.hidden=false;
+  if(rep.filled && rep.filled.length){
+    fl.innerHTML="<b>채운 값</b> "+rep.filled.map(function(x){ return "<span>"+esc(x)+"</span>"; }).join(" · ");
+  } else {
+    fl.innerHTML="";
+  }
+  nl.innerHTML=(rep.need||[]).map(function(x){ return "<li>"+esc(x)+"</li>"; }).join("");
+  box.classList.toggle("ok", !!(rep.ok && rep.need && !rep.need.length));
+}
+/* 붙여넣은 글에서 읽은 값만 아래 칸에 넣는다 — 읽지 못한 칸은 그대로 둔다 */
+function adminPasteApply(announce){
+  var ta=$("admin-paste"); if(!ta) return null;
+  var r=parseSajuPaste(ta.value);
+  var rep=pasteReport(r);
+  if(rep.ok){
+    /* 붙여넣은 글이 곧 이 손님의 정보 — 읽지 못한 칸은 앞 손님 값이 남지 않게 비운다 */
+    var nameEl=$("admin-name");
+    if(nameEl) nameEl.value=r.name||"";
+    if(r.gender) adminSetGender(r.gender);
+    var birthEl=$("admin-birth");
+    if(birthEl) birthEl.value=(r.y!==null && r.calendar!=="음력") ? String(r.y)+pad2(r.m)+pad2(r.d) : "";
+    var hourEl=$("admin-hour");
+    if(hourEl) hourEl.value=(r.hour===null || r.hour===undefined) ? "unknown" : String(r.hour);
+    var tzEl=$("admin-tz");
+    if(tzEl) tzEl.checked=(r.tzFix===true);
+    /* 새 손님 정보를 넣었으니 앞서 발급한 결과는 지운다 */
+    admin.current=null;
+    var res=$("admin-result"); if(res) res.hidden=true;
+    adminMsg("admin-issue-msg","");
+  }
+  adminPasteRender(rep);
+  if(announce) toast(rep.ok ? "사주 정보를 채웠어요 · 확인 후 발급하세요" : "읽을 수 있는 사주 정보가 없어요");
+  return rep;
+}
+
 function fillPayScreen(){
   applyContactOptions();
   var nm=(lastCtx && lastCtx.name) ? lastCtx.name : (state.name||"");
@@ -3898,6 +4259,21 @@ function init(){
   $("btn-admin-copy-msg").addEventListener("click", function(){
     if(!admin.current) return;
     copyAccount(customerMessage(admin.current.name, admin.current.code), this);
+  });
+  /* 관리자 · 손님 사주 정보 붙여넣기 — 붙이면 바로 채우고, 버튼으로 다시 채운다 */
+  var pasteTA=$("admin-paste");
+  if(pasteTA){
+    var pasteTimer=null;
+    pasteTA.addEventListener("input", function(){
+      clearTimeout(pasteTimer);
+      pasteTimer=setTimeout(function(){ adminPasteApply(false); },140);
+    });
+  }
+  if($("btn-admin-paste")) $("btn-admin-paste").addEventListener("click", function(){ adminPasteApply(true); });
+  if($("btn-admin-paste-clear")) $("btn-admin-paste-clear").addEventListener("click", function(){
+    var ta=$("admin-paste"); if(ta) ta.value="";
+    var out=$("admin-paste-out"); if(out) out.hidden=true;
+    try{ if(ta) ta.focus(); }catch(e){}
   });
   $("btn-admin-test").addEventListener("click", adminTest);
   $("btn-admin-back").addEventListener("click", adminBackToPay);
