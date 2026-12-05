@@ -782,6 +782,22 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 .tz-sx{margin:9px 1px 0;font-size:11.5px;line-height:1.6;color:var(--ink3)}
 .tz-sx b{color:var(--gold);font-weight:800}
 
+/* ── 가족·형제 전용 (가족 궁합 04장 전용) ────── */
+.fm{margin-top:14px;padding:15px 14px 15px;border-radius:16px;border:1px solid rgba(78,122,91,.30);background:linear-gradient(160deg,#F7FAF7,#F2F7F3 58%,#FAF8F2)}
+.fm-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:3px}
+.fm-head .tag{font-size:9.5px;letter-spacing:.1em;font-weight:800;color:#fff;background:#426B4F;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.fm-head h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.fm-sub{margin:4px 0 9px;font-size:11.5px;line-height:1.65;color:var(--ink3)}
+.fm-part{padding:11px 0 1px;border-top:1px dashed rgba(78,122,91,.24)}
+.fm-part h4{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#426B4F}
+.fm-part p{margin:0 0 7px;font-size:13.2px;line-height:1.85;color:var(--ink2)}
+.fm-part p:last-child{margin-bottom:0}
+.fm-part strong{color:var(--ink);font-weight:700}
+.fm-box{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(78,122,91,.2);background:rgba(255,255,255,.62)}
+.fm-box + .fm-box{margin-top:7px}
+.fm-box b{display:block;font-size:11.5px;font-weight:800;color:#426B4F;margin-bottom:3px}
+.fm-box span{display:block;font-size:12.8px;line-height:1.78;color:var(--ink2)}
+
 /* ── 궁합 맛보기 · 리포트 ──────────────── */
 .ht-pair{display:grid;gap:8px;margin-top:2px}
 .ht-p{display:grid;grid-template-columns:23px minmax(0,1fr);gap:9px;align-items:start;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:#FFFCF6}
@@ -3728,9 +3744,134 @@ function hmRelHTML(hc){
   var hasChild=hc.persons.some(function(p){ return p.rel==="자녀"; });
   /* 속궁합은 연인·부부 2인 궁합 전용 — 가족·형제·개인 사주에는 절대 노출하지 않는다 */
   if(hc.type==="couple" && !hasChild && hc.ctxs.length===2) h+=hmSexHTML(hc);
+  if(hc.type==="family" || hasChild) h+=hmFamilyHTML(hc);
   if(hasChild){
     h+='<p class="hint" style="margin-top:10px;text-align:left">아이가 포함된 궁합은 아이의 개인 길흉을 단정하지 않고, 부모·형제와의 기운 조화와 양육·소통법만 적었습니다.</p>';
   }
+  return h;
+}
+
+/* ── 가족·형제 전용 블록 — 가족 궁합 04장 전용 ──────────────────
+   연인·부부 2인 궁합과 개인 사주에는 노출하지 않는다.
+   1) 부모-자녀 훈육·케미 역할 분담
+   2) 형제·자매 질투·화해 포인트
+   3) 집안 돈·큰일 역할 분담 */
+var FM_CHILD_TRAIT={
+  0:"호기심이 많고 자기 방식대로 해봐야 직성이 풀리는 결입니다. ‘안 돼’보다 선택지 두 개를 주고 고르게 하면 고집이 추진력으로 바뀝니다.",
+  1:"표현이 크고 칭찬과 반응에 에너지가 확 올라오는 결입니다. 혼낼 때도 길게 훈계하기보다 핵심 한 마디로 짧게 끝내고 안아주는 편이 먹힙니다.",
+  2:"익숙한 루틴과 약속을 지키면 마음이 놓이는 결입니다. 갑작스러운 변화에 느릴 수 있으니 미리 예고해 주면 스스로 잘 따라옵니다.",
+  3:"기준이 분명하고 옳고 그름을 따지는 결입니다. 이유 없이 밀어붙이면 닫히므로 ‘왜 그래야 하는지’ 한 줄만 설명해 줘도 납득이 빠릅니다.",
+  4:"눈치가 빠르고 집안 공기를 먼저 읽는 섬세한 결입니다. 속마음을 혼자 삼키기 쉬워 잠자기 전 5분 둘만의 대화가 큰 힘이 됩니다."
+};
+var FM_SAY_ONE={
+  0:"“네 생각대로 먼저 해봐, 막히면 같이 보자.”",
+  1:"“네가 제일 먼저 해줘서 진짜 든든했어.”",
+  2:"“급하지 않아, 네 속도대로 천천히 해도 돼.”",
+  3:"“네 기준이 딱 맞았네. 설명해 줘서 고마워.”",
+  4:"“무슨 생각 했는지 나한테만 슬쩍 얘기해 줘.”"
+};
+function hmFamilyHTML(hc){
+  var ctxs=hc.ctxs, ps=hc.persons;
+  var adults=[], kids=[], sibs=[];
+  ps.forEach(function(p,i){
+    if(p.rel==="자녀") kids.push(i);
+    else adults.push(i);
+    if(p.rel==="형제·자매") sibs.push(i);
+  });
+
+  var h='<div class="fm">';
+  h+='<div class="fm-head"><span class="tag">가족·형제 전용</span><h3>훈육 · 화해 · 집안 역할 분담</h3></div>';
+  h+='<p class="fm-sub">타고난 오행과 십성(관성·인성·재성·식상)을 바탕으로 가족 안에서 누가 무엇을 맡아야 덜 부딪히는지 정리했습니다.</p>';
+
+  /* ① 부모-자녀 훈육·케미 역할 분담 */
+  h+='<div class="fm-part"><h4>① 부모·자녀 훈육 &amp; 케미 역할 분담</h4>';
+  var ruleIdx=0, careIdx=Math.min(1, ctxs.length-1);
+  var bestRule=-99, bestCare=-99;
+  var pool=adults.length>=2?adults:ctxs.map(function(_,i){return i;});
+  pool.forEach(function(i){
+    var g=ctxs[i].groupCount||{}, n=ctxs[i].counts||[0,0,0,0,0];
+    var rScore=(g.관성||0)*2 + n[3]*1.3 + n[2]*0.6;
+    var cScore=(g.인성||0)*2 + n[4]*1.3 + n[0]*0.6;
+    if(rScore>bestRule){ bestRule=rScore; ruleIdx=i; }
+    if(cScore>bestCare && i!==ruleIdx){ bestCare=cScore; careIdx=i; }
+  });
+  if(ruleIdx===careIdx && pool.length>=2) careIdx=(pool[0]===ruleIdx)?pool[1]:pool[0];
+
+  if(pool.length>=2){
+    h+='<p><strong>규칙·훈육 담당은 '+esc(hmName(hc,ruleIdx))+'</strong>, <strong>공감·달래기 담당은 '+esc(hmName(hc,careIdx))+'</strong> 쪽이 자연스럽습니다. 한 사람이 혼내고 달래기까지 다 맡으면 아이도 어른도 지치니, 선 긋기와 마음 풀기를 나누는 편이 훨씬 덜 부딪힙니다.</p>';
+  }else{
+    h+='<p><strong>'+esc(hmName(hc,0))+'</strong> 쪽에서 생활 규칙과 대화의 기준을 먼저 세워주고, 감정적으로 올라왔을 때는 바로 결론짓지 않고 반 박자 쉬어가는 편이 가족 분위기를 편하게 지켜줍니다.</p>';
+  }
+
+  if(kids.length){
+    kids.forEach(function(ki){
+      var kc=ctxs[ki], el=kc.topEls[0];
+      var bestA=null, bestP=null;
+      hc.pairs.forEach(function(pr){
+        var other=(pr.i===ki)?pr.j:((pr.j===ki)?pr.i:-1);
+        if(other>=0 && ps[other].rel!=="자녀"){
+          if(!bestP || pr.score>bestP.score){ bestP=pr; bestA=other; }
+        }
+      });
+      var chemiTxt=(bestA!==null)?' <strong>'+esc(hmName(hc,bestA))+'</strong>와 기운이 가장 부드럽게 붙어('+bestP.score+'점) 힘든 날 마음을 여는 창구가 됩니다.':'';
+      h+='<div class="fm-box"><b>'+esc(hmName(hc,ki))+' 기질 케어</b><span>'+FM_CHILD_TRAIT[el]+chemiTxt+'</span></div>';
+    });
+  }else{
+    h+='<p>세대가 다른 가족 사이에서는 조언보다 <strong>‘요즘 뭐가 제일 신경 쓰이는지’</strong> 먼저 물어주는 쪽이 기운을 부드럽게 잇습니다.</p>';
+  }
+  h+='</div>';
+
+  /* ② 형제·자매 질투·화해 포인트 */
+  h+='<div class="fm-part"><h4>② 형제·자매 질투 &amp; 화해 포인트</h4>';
+  var cmpList=(kids.length>=2)?kids:((sibs.length>=2)?sibs:null);
+  var targetPair=null;
+  if(cmpList){
+    hc.pairs.forEach(function(pr){
+      if(cmpList.indexOf(pr.i)>=0 && cmpList.indexOf(pr.j)>=0){
+        if(!targetPair || pr.score<targetPair.score) targetPair=pr;
+      }
+    });
+  }else{
+    hc.pairs.forEach(function(pr){
+      if(!targetPair || pr.score<targetPair.score) targetPair=pr;
+    });
+  }
+  if(targetPair){
+    var nA=hmName(hc,targetPair.i), nB=hmName(hc,targetPair.j);
+    var reason=targetPair.chungs.length?'서로 부딪히는 기운(충)이 있어 말투가 세지면 바로 자존심 싸움으로 번지기 쉽습니다.'
+      :(targetPair.wonjins.length?'원진 기운이 걸려 큰 싸움보다 사소한 비교·서운함이 안으로 쌓이기 쉽습니다.'
+      :'크게 모난 충돌은 없지만, 한쪽이 먼저 양보하면 속으로만 억울해질 수 있습니다.');
+    h+='<p><strong>'+esc(nA)+' · '+esc(nB)+'</strong>('+targetPair.score+'점) 사이는 '+reason+' 한 사람 편을 들거나 둘을 나란히 비교하는 말만 피해도 다툼이 절반으로 줄어듭니다.</p>';
+  }
+  var sayTargets=cmpList||ctxs.map(function(_,i){return i;}).slice(0,3);
+  sayTargets.forEach(function(idx){
+    h+='<div class="fm-box"><b>'+esc(hmName(hc,idx))+'에게 꼭 해줄 한 마디</b><span>'+FM_SAY_ONE[ctxs[idx].topEls[0]]+'</span></div>';
+  });
+  h+='</div>';
+
+  /* ③ 집안 돈·큰일 역할 분담 */
+  h+='<div class="fm-part"><h4>③ 집안 돈 · 큰일 역할 분담</h4>';
+  var moneyIdx=0, leadIdx=0, peaceIdx=0;
+  var mMax=-99, lMax=-99, pMax=-99;
+  var rolePool=adults.length?adults:ctxs.map(function(_,i){return i;});
+  rolePool.forEach(function(i){
+    var g=ctxs[i].groupCount||{}, n=ctxs[i].counts||[0,0,0,0,0];
+    var ms=(g.재성||0)*2 + n[3]*1.2 + n[2]*0.8;
+    var ls=(g.관성||0)*1.6 + (g.비겁||0)*1.2 + n[1]*0.9 + n[0]*0.7;
+    var ps2=(g.인성||0)*1.8 + n[4]*1.2 + n[2]*0.6;
+    if(ms>mMax){ mMax=ms; moneyIdx=i; }
+    if(ls>lMax){ lMax=ls; leadIdx=i; }
+    if(ps2>pMax){ pMax=ps2; peaceIdx=i; }
+  });
+  if(rolePool.length>=2 && leadIdx===moneyIdx){
+    var alt=rolePool.filter(function(i){ return i!==moneyIdx; })[0];
+    if(alt!==undefined) leadIdx=alt;
+  }
+  h+='<p><strong>돈·계약·생활비 관리</strong>는 계산이 꼼꼼한 <strong>'+esc(hmName(hc,moneyIdx))+'</strong>가 쥐고, 이사·모임 일정처럼 <strong>총대 메고 결정하는 일</strong>은 <strong>'+esc(hmName(hc,leadIdx))+'</strong>가 맡을 때 집안일이 가장 매끄럽습니다.</p>';
+  h+='<p>가족이 모여 의견이 갈릴 때는 <strong>'+esc(hmName(hc,peaceIdx))+'</strong>가 중간에서 “오늘 정할 건 이거 하나만 보자”고 정리해 주면 감정 소모 없이 결론이 납니다.</p>';
+  h+='</div>';
+
+  h+='</div>';
   return h;
 }
 
@@ -4079,7 +4220,7 @@ function renderHarmonyReport(hc){
   h+='<section class="sec card"><div class="sec-head"><span class="sec-no">01</span><div><h2>각자 기질 · 오행 비교</h2><p>누가 어떤 결로 세상과 만나는가</p></div></div>'+hmPeopleHTML(hc)+'</section>';
   h+='<section class="sec card"><div class="sec-head"><span class="sec-no">02</span><div><h2>조화 점수 · 합·충·원진</h2><p>'+hc.pairs.length+'쌍의 점수와 관계선</p></div></div>'+hmScoreHTML(hc)+'</section>';
   h+='<section class="sec card"><div class="sec-head"><span class="sec-no">03</span><div><h2>부딪히지 않는 소통법 · 역할 분담</h2><p>누가 무엇을 맡으면 편한가</p></div></div>'+hmRolesHTML(hc)+'</section>';
-  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">04</span><div><h2>관계별 조언</h2><p>'+(hc.type==="couple" && !hc.persons.some(function(p){ return p.rel==="자녀"; })?"연인·부부 둘 사이 말투·거리 · 속궁합":"연인 · 부모 · 자녀 · 형제에 맞춘 말투와 거리")+'</p></div></div>'+hmRelHTML(hc)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">04</span><div><h2>관계별 조언</h2><p>'+(hc.type==="couple" && !hc.persons.some(function(p){ return p.rel==="자녀"; })?"연인·부부 둘 사이 말투·거리 · 속궁합":"부모-자녀 훈육 · 형제 화해 · 집안 역할 분담")+'</p></div></div>'+hmRelHTML(hc)+'</section>';
   h+='<section class="sec card"><div class="sec-head"><span class="sec-no">05</span><div><h2>2027년 함께하는 달</h2><p>같이 움직일 달 · 조심할 달</p></div></div>'+hmYearHTML(hc)+'</section>';
   h+='<section class="sec card"><div class="sec-head"><span class="sec-no">06</span><div><h2>개운 컬러 · 생활 처방</h2><p>함께 채우면 좋은 기운</p></div></div>'+hmColorHTML(hc)+'</section>';
   if(hc.type==="family" || hc.persons.some(function(p){ return p.rel==="자녀"; })){
