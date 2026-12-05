@@ -572,11 +572,13 @@ body.viewing-admin .price-pill{display:none}
 .admin-k-2{margin-top:14px}
 .admin-k-2 small{font-size:10px;letter-spacing:0;color:#A79C8C;font-weight:600}
 .admin-code-sm{font-size:20px;letter-spacing:.1em}
+/* 궁합 34자리 코드 — 좁은 화면에서도 카드 안에 들어오게 */
+.admin-code.is-long{font-size:14px;letter-spacing:.02em;line-height:1.5;word-break:break-all}
 .admin-result .btn-primary{margin-top:13px}
 .admin-copy2{margin-top:6px}
 .admin-copy2 .btn-ghost{border-style:solid}
 #admin-hour{width:100%}
-@media(max-width:420px){ .admin-code{font-size:22px;letter-spacing:.05em} }
+@media(max-width:420px){ .admin-code{font-size:22px;letter-spacing:.05em} .admin-code.is-long{font-size:13px} }
 .admin-sep{margin:18px 0 0;padding-top:15px;border-top:1px dashed var(--line-2)}
 .admin-history{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px}
 .admin-history li{
@@ -584,7 +586,8 @@ body.viewing-admin .price-pill{display:none}
   border:1px solid var(--line);border-radius:10px;background:#FFFCF6;font-size:12px;color:var(--ink3)
 }
 .admin-history code{
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.13em;font-size:14px;color:var(--ink)
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.02em;font-size:11.5px;color:var(--ink);
+  word-break:break-all;text-align:right;max-width:52%;line-height:1.45
 }
 
 /* ── 관리자 · 손님 사주 정보 붙여넣기 ─────────── */
@@ -5159,12 +5162,15 @@ function adminIssueHarmony(){
     pretty:formatHarmonyCode(code), linkFull:link, name:(r.persons[0].name||"")};
   admin.current.msg=customerMessage(r.persons[0].name, code, "harmony", {persons:r.persons, type:r.type, link:link});
   $("admin-code").textContent=admin.current.pretty;
+  $("admin-code").classList.add("is-long");
   if($("admin-link")) $("admin-link").textContent=link;
   $("admin-who").innerHTML=adminWhoText(admin.current);
   $("admin-result").hidden=false;
   adminMsg("admin-hissue-msg","");
   admin.history=admin.history.filter(function(h){ return h.key!==code; });
-  admin.history.unshift({key:code, who:stripTags(adminWhoText(admin.current)).replace(/<br>/g," · "), code:admin.current.pretty});
+  admin.history.unshift({key:code,
+    who:"궁합 사주 · "+(r.type==="family"?"가족·형제":"연인·부부")+" · "+r.persons.length+"명 — "+r.persons.map(function(p,i){ return p.name||((i+1)+"번째"); }).join("·"),
+    code:admin.current.pretty});
   if(admin.history.length>10) admin.history.length=10;
   renderAdminHistory();
   toast("궁합 리포트 링크를 만들었어요");
@@ -5190,6 +5196,7 @@ function adminIssue(){
   $("admin-name").value=nm;
   $("admin-birth").value=String(bd.y)+pad2(bd.m)+pad2(bd.d);
   $("admin-code").textContent=formatAccessCode(code);
+  $("admin-code").classList.remove("is-long");
   if($("admin-link")) $("admin-link").textContent=codeLink(code);
   var who=adminWhoText(admin.current);
   $("admin-who").innerHTML=who;
