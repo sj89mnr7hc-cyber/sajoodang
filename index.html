@@ -5084,6 +5084,12 @@ function adminSetHType(t){
   var btns=document.querySelectorAll(".ahtype-btn");
   for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-ahtype")===admin.htype));
   if(admin.htype==="couple" && admin.hpersons.length>2) admin.hpersons=admin.hpersons.slice(0,2);
+  /* 연인 → 가족으로 바꿀 때 2번째 사람 관계가 ‘연인·배우자’로 남지 않게 */
+  admin.hpersons.forEach(function(p,i){
+    if(i===0){ p.rel="나"; return; }
+    if(admin.htype==="couple") p.rel="연인·배우자";
+    else if(!p.rel || p.rel==="나" || p.rel==="연인·배우자") p.rel="자녀";
+  });
   var hint=$("admin-htype-hint");
   if(hint) hint.textContent=(admin.htype==="family")
     ? "가족·형제는 2~5명까지 발급합니다. 인원이 늘어도 금액은 6,900원 그대로입니다."
