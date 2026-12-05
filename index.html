@@ -70,7 +70,10 @@ a{color:inherit;text-decoration:none}
 .hero .lede{margin:13px auto 0;max-width:430px;font-size:13px;color:var(--ink3);line-height:1.8}
 @media(min-width:640px){ .hero{padding:40px 30px 34px} .hero h1{font-size:35px} .hero .lede{font-size:14.5px} }
 .hero-cta{margin-top:20px}
-.cta-note{margin:9px 0 0;font-size:11px;color:#A79C8C}
+.cta-note{margin:9px 0 0;font-size:11px;color:#A79C8C;word-break:keep-all}
+.cta-note2{margin:10px 0 0;font-size:11.5px;color:#8A7B66;line-height:1.65;word-break:keep-all}
+.cta-note2 b{color:var(--gold);font-weight:800}
+.cta-note2 s{color:#B3A897;font-size:10.5px}
 .hero-price{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;
   margin:0 0 13px;font-size:12.5px;color:#8A7B66
@@ -712,6 +715,72 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 .tz-cta-price s{color:rgba(248,238,221,.48)}
 .tz-sub{margin:9px 2px 0;font-size:11px;color:#9C9285;line-height:1.65;text-align:center}
 .tz-alt{margin-top:12px;display:grid;gap:7px}
+
+/* ── 상품 선택 (개인 사주 / 궁합 사주) ─────── */
+.link-error{margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(196,93,62,.26);background:#FDF1EC;color:#A24B32;font-size:12.5px;line-height:1.62;font-weight:600}
+.prod-pick{margin:0 0 14px}
+.prod-head{text-align:center;margin:0 0 11px}
+.prod-head h2{margin:0;font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:-.01em}
+.prod-head p{margin:4px 0 0;font-size:11.5px;color:var(--ink3)}
+.prod-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){ .prod-grid{grid-template-columns:1fr 1fr} }
+.prod-card{
+  position:relative;text-align:left;border:1px solid var(--line);border-radius:18px;background:#FFFCF7;
+  padding:15px 40px 14px 15px;cursor:pointer;transition:.18s;font-family:var(--sans);color:var(--ink);
+}
+.prod-card .p-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line-2);border-radius:99px;padding:2px 8px;background:#FBF3E6}
+.prod-card .p-price{display:block;margin-top:8px;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.01em}
+.prod-card .p-price s{font-family:var(--sans);font-size:11.5px;font-weight:500;color:#B3A897;margin-right:5px}
+.prod-card .p-desc{display:block;margin-top:5px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.prod-card .p-check{position:absolute;right:13px;top:13px;width:19px;height:19px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:11px;color:transparent;background:#FFFDF8}
+.prod-card[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(180deg,#FFFDF8,#FBF3E6);box-shadow:0 10px 26px -22px rgba(31,29,26,.7),0 0 0 1px rgba(154,107,59,.25)}
+.prod-card[aria-pressed="true"] .p-check{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* ── 궁합 입력 · 사람 카드 ─────────────── */
+.hperson{border:1px solid var(--line);border-radius:16px;background:#FFFCF7;padding:14px 13px;margin-top:10px}
+.hperson .hp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.hperson .hp-no{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--gold);background:#FBF3E6;border:1px solid var(--line-2);border-radius:99px;padding:3px 9px}
+.hperson .hp-role{font-size:11px;color:var(--ink3)}
+.hperson .hp-del{border:1px dashed var(--line-2);background:#FFF9F4;color:#A24B32;font-size:11.5px;font-weight:700;border-radius:9px;padding:5px 9px;cursor:pointer}
+.hperson .field{margin-bottom:12px}
+.hperson .field:last-child{margin-bottom:0}
+.belief{margin-top:16px;padding:14px 15px;border-radius:14px;border:1px solid rgba(154,107,59,.28);background:linear-gradient(180deg,#FFFDF8,#FBF3E6)}
+.belief .b-k{display:block;font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--gold);margin-bottom:6px}
+.belief p{margin:0;font-family:var(--serif);font-size:13.5px;line-height:1.85;color:var(--ink2);letter-spacing:-.01em}
+.h-note{margin:10px 0 0;padding:9px 11px;border-radius:10px;border:1px dashed var(--line-2);background:#FCF8F0;font-size:11.5px;line-height:1.65;color:#8A7B66;text-align:center}
+.h-free{margin:9px 0 0;font-size:11.5px;color:var(--gold);font-weight:700;text-align:center}
+
+/* ── 궁합 맛보기 · 리포트 ──────────────── */
+.ht-pair{display:grid;gap:8px;margin-top:2px}
+.ht-p{display:grid;grid-template-columns:23px minmax(0,1fr);gap:9px;align-items:start;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:#FFFCF6}
+.ht-p .n{font-family:var(--serif);font-size:10.5px;color:var(--gold);text-align:center;line-height:17px;border:1px solid var(--line-2);border-radius:6px;background:#FBF3E6}
+.ht-p b{display:block;font-size:12.5px;font-weight:800;line-height:1.45}
+.ht-p span{display:block;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.ht-good,.ht-warn{margin-top:9px;padding:11px 12px;border-radius:12px;border:1px solid rgba(78,122,91,.22);background:#F8FBF8}
+.ht-warn{border-color:rgba(196,93,62,.22);background:#FEFAF8}
+.ht-good b,.ht-warn b{display:block;font-size:10px;letter-spacing:.1em;margin-bottom:4px;color:#426B4F}
+.ht-warn b{color:#A24B32}
+.ht-good span,.ht-warn span{font-size:12.5px;line-height:1.72;color:var(--ink2)}
+.hm-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:2px 0 4px}
+.hm-score b{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--terra);line-height:1}
+.hm-score span{font-size:12.5px;color:var(--ink3)}
+.hm-pairs{display:grid;gap:7px;margin-top:10px}
+.hm-pair{padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:#FFFCF6}
+.hm-pair .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px}
+.hm-pair .nm{color:var(--ink2)}
+.hm-pair .sc{font-weight:800;color:var(--terra);white-space:nowrap}
+.hm-bar{height:6px;border-radius:99px;background:#F0E8DA;overflow:hidden;margin-top:6px}
+.hm-bar i{display:block;height:100%;background:linear-gradient(90deg,#CFAA74,#9A6B3B);border-radius:99px}
+.hm-person{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#FFFCF6;margin-top:8px}
+.hm-person .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.hm-person .nm{font-size:13.5px;font-weight:800}
+.hm-person .gz{font-family:var(--serif);font-size:12px;color:var(--gold)}
+.hm-person p{margin:5px 0 0;font-size:12.5px;line-height:1.72;color:var(--ink2)}
+.hm-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.hm-table th,.hm-table td{border-bottom:1px solid rgba(154,107,59,.13);padding:6px 4px;text-align:center}
+.hm-table th{font-size:10.5px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
+.hm-table td.l{text-align:left;font-weight:700;color:var(--ink2);white-space:nowrap}
+.admin-seg{margin-bottom:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -720,7 +789,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 
   <div class="topbar">
     <div class="brand"><span class="mark">四</span>사주당<span class="sub">MANSEYEOK REPORT</span></div>
-    <span class="price-pill"><s>9,900원</s><b>오픈 특가 4,900원</b></span>
+    <span class="price-pill" id="price-pill"><s id="pill-was">9,900원</s><b id="pill-now">오픈 특가 4,900원</b></span>
   </div>
 
   <!-- ───────── 서비스 소개 배너 ───────── -->
@@ -730,17 +799,20 @@ body.viewing-teaser .topbar{padding-bottom:4px}
     <p class="lede">
       원국·십성·지장간·12운성·신살·대운까지 실제 만세력 규칙으로 세우고,
       좋은 기운은 키우는 법, 나쁜 기운은 <b>돌려 쓰는 법</b>까지 적어 드립니다.
+      <b>2027년 신년운세</b>와 재물이 들어오는 달, 이직·변동 타이밍까지 달력으로 짚어 드립니다.
     </p>
     <div class="hero-cta">
       <button type="button" class="btn-inline" id="cta-start">내 사주 무료로 먼저 보기</button>
       <p class="cta-note">생년월일만 입력하면 일주·2027 핵심 운세를 무료로 바로 확인 · 전체 6장은 원할 때만 4,900원</p>
       <p class="hero-price"><s>정가 9,900원</s> <b>오픈 특가 4,900원</b> <em>약 50% 할인</em></p>
+      <p class="cta-note2">궁합은 <b>6,900원</b> <s>12,900원</s> · 연인·부부 2인 / 가족은 <b>인원 추가 무료</b>(최대 5인)</p>
     </div>
     <ul class="hero-facts">
       <li>사주 8글자 · 지장간 · 12운성</li>
       <li>신살·합충형파해 심층</li>
-      <li>대운 8개 · 2026~2028 세운</li>
+      <li>2027 신년운세 · 재물·이직 타이밍</li>
       <li>월별 12달 흐름 그래프</li>
+      <li>2~5인 궁합 · 조화 점수</li>
     </ul>
   </header>
 
@@ -755,13 +827,36 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <div class="item"><span class="n">02</span><div><b>직업 · 적성 · 일하는 방식</b><span>맞는 업종, 피할 일, 조직 포지션, 3년 로드맵</span></div></div>
       <div class="item"><span class="n">03</span><div><b>재물운 3단계</b><span>모으는 법 · 지키는 법 · 불리는 법 + 지출 규칙</span></div></div>
       <div class="item"><span class="n">04</span><div><b>연애 &amp; 배우자운</b><span>배우자상, 연애 패턴, 결혼 시기</span></div></div>
-      <div class="item"><span class="n">05</span><div><b>대운 · 세운 · 월별 흐름</b><span>지금 대운, 2026~2028, 12달 그래프와 최고의 달</span></div></div>
+      <div class="item"><span class="n">05</span><div><b>2027 신년운세 · 월별 흐름</b><span>지금 대운, 2027 재물·이직 타이밍, 12달 그래프와 최고의 달</span></div></div>
       <div class="item"><span class="n">06</span><div><b>신살 · 합충형파해 심층 &amp; 개운 처방</b><span>하나하나의 작용, 실생활 활용법, 피할 선택·밀 시기</span></div></div>
     </div>
   </section>
 
   <!-- ───────── 입력 ───────── -->
   <section id="screen-input">
+    <div class="link-error" id="link-error" role="alert" hidden></div>
+    <!-- ───────── 상품 선택 (개인 사주 / 궁합 사주) ───────── -->
+    <div class="prod-pick" id="product-pick">
+      <div class="prod-head">
+        <h2>무엇을 볼까요?</h2>
+        <p>상품을 고르면 금액과 입력 칸이 그에 맞게 바뀝니다.</p>
+      </div>
+      <div class="prod-grid" role="group" aria-label="상품 선택">
+        <button type="button" class="prod-card" data-product="personal" aria-pressed="true">
+          <span class="p-tag">개인 사주</span>
+          <span class="p-price"><s>9,900원</s>4,900원</span>
+          <span class="p-desc">1인 · 원국·직업·재물·2027 신년운세 6장</span>
+          <span class="p-check">✓</span>
+        </button>
+        <button type="button" class="prod-card" data-product="harmony" aria-pressed="false">
+          <span class="p-tag">궁합 사주</span>
+          <span class="p-price"><s>12,900원</s>6,900원</span>
+          <span class="p-desc">연인·부부 2인 / 가족·형제 2~5인(추가 무료)</span>
+          <span class="p-check">✓</span>
+        </button>
+      </div>
+    </div>
+
     <form id="form" novalidate>
       <div class="card" id="form-card">
         <div class="card-head">
@@ -842,14 +937,45 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       </div>
     </form>
 
-    <!-- 이미 코드를 받은 손님 — 첫 화면 하단 보조 진입점 -->
-    <div class="direct-bar is-bottom" id="direct-bar">
-      <div class="txt">
-        <b>리포트 링크나 코드를 받으셨다면</b>
-        <span>링크가 안 열릴 때는 받은 코드를 넣으면 리포트가 바로 열립니다.</span>
+    <!-- ───────── 궁합 입력 (연인·부부 2인 / 가족·형제 2~5인) ───────── -->
+    <form id="harmony-form" novalidate hidden>
+      <div class="card" id="harmony-card">
+        <div class="card-head">
+          <span class="num">STEP 1</span>
+          <div class="grow">
+            <h2>궁합 정보</h2>
+            <p>두 사람의 양력 생년월일만 있으면 됩니다. 이름은 리포트 제목에만 쓰입니다.</p>
+          </div>
+        </div>
+
+        <div class="field" id="field-htype">
+          <span class="label">궁합 종류</span>
+          <div class="seg" role="group" aria-label="궁합 종류">
+            <button type="button" class="seg-btn htype-btn" data-htype="couple" aria-pressed="true">연인·부부 (2인)</button>
+            <button type="button" class="seg-btn htype-btn" data-htype="family" aria-pressed="false">가족·형제 (2~5인)</button>
+          </div>
+          <p class="hint" id="htype-hint">연인·부부 궁합은 <b>두 사람 고정</b>입니다. 두 분의 일주·오행이 어떻게 맞물리는지 봐 드립니다.</p>
+        </div>
+
+        <div id="harmony-persons"></div>
+
+        <button type="button" class="btn-ghost" id="btn-harmony-add" hidden>+ 인원 추가 (추가금 없음)</button>
+        <p class="h-free" id="harmony-add-note" hidden>가족은 3~5명으로 늘려도 <b>6,900원 그대로</b>입니다 · 추가금 0원</p>
+
+        <div class="belief" id="harmony-belief" hidden>
+          <span class="b-k">사주당이 지키는 선</span>
+          <p>“어린 아이의 앞날을 섣불리 단정 짓지 않기 위해 아기 단독 사주는 보지 않습니다. 대신 부모와 자녀, 형제는 서로 기운을 맞추며 함께 살아가는 관계이기에, 인원을 추가하셔도 추가 비용 없이 6,900원 그대로 함께 봐드립니다.”</p>
+        </div>
+
+        <p class="hint info-hint">입력하신 정보는 어디에도 저장되거나 노출되지 않으며, 리포트 확인에만 쓰입니다.</p>
       </div>
-      <button type="button" class="btn-direct" id="btn-direct-open">🔑 이미 열람 코드를 받으셨나요? <span class="act">바로 입력하기</span></button>
-    </div>
+
+      <div class="action">
+        <button type="button" class="btn-primary" id="btn-harmony-calc">우리 궁합 무료로 맛보기</button>
+        <p class="calc-hint" id="harmony-calc-hint">잘 맞는 점과 부딪히기 쉬운 포인트는 <b>무료</b>로 먼저 보여드립니다. 전체 궁합 리포트 6장은 6,900원입니다.</p>
+        <p class="form-error" id="harmony-error" role="alert" hidden></p>
+      </div>
+    </form>
 
     <p class="disclaimer">
       사주는 전통 해석으로, 재미와 참고를 위한 것입니다. 의학·법률·투자 판단의 근거가 아니며,<br>
@@ -910,8 +1036,52 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <p class="tz-sub">입금 확인 후 보내드리는 전용 리포트 링크로 바로 열립니다 · 오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송</p>
 
       <div class="tz-alt">
-        <button type="button" class="btn-ghost" id="btn-teaser-code">🔑 이미 열람 코드를 받으셨나요? 바로 입력하기</button>
         <button type="button" class="btn-ghost" id="btn-teaser-back">← 정보 다시 수정하기</button>
+      </div>
+    </div>
+    <p class="disclaimer">
+      사주는 전통 해석으로, 재미와 참고를 위한 것입니다. 의학·법률·투자 판단의 근거가 아닙니다.
+    </p>
+  </section>
+
+  <!-- ───────── 궁합 무료 맛보기 ───────── -->
+  <section id="screen-teaser-harmony" hidden>
+    <div class="card teaser-card" id="ht-card">
+      <div class="card-head">
+        <span class="num">무료 맛보기</span>
+        <div class="grow">
+          <h2 id="ht-title">우리 궁합, 핵심부터</h2>
+          <p>입력한 생년월일로 실제 계산한 결과입니다. 전체 궁합 리포트 6장은 결제 후 보내드리는 전용 링크로 바로 열립니다.</p>
+        </div>
+      </div>
+
+      <div class="tz-block">
+        <p class="tz-k"><span>1</span>각자의 일주 · 기운의 결</p>
+        <div class="ht-pair" id="ht-people"></div>
+      </div>
+
+      <div class="tz-block">
+        <p class="tz-k"><span>2</span>겹쳐 보면 — 오행 조합의 핵심</p>
+        <p class="tz-line" id="ht-shape"></p>
+        <div class="chips" id="ht-el"></div>
+      </div>
+
+      <div class="tz-block">
+        <p class="tz-k"><span>3</span>가장 잘 맞는 점 vs 부딪히기 쉬운 포인트</p>
+        <div class="ht-good"><b>✓ 여기서 잘 맞습니다</b><span id="ht-good"></span></div>
+        <div class="ht-warn"><b>! 여기서 부딪힙니다</b><span id="ht-warn"></span></div>
+      </div>
+
+      <div class="tz-lockbox" id="ht-lock">
+        <p class="tz-k"><span>4</span>전체 궁합 리포트 6장 · 잠금 미리보기<em>🔒</em></p>
+        <ul class="tz-locks" id="ht-lock-list"></ul>
+      </div>
+
+      <button type="button" class="btn-primary tz-cta" id="btn-ht-cta">🔒 전체 궁합 리포트 6장 열기 <span class="tz-cta-price">(오픈특가 6,900원 · <s>정가 12,900원</s>)</span></button>
+      <p class="tz-sub">입금 확인 후 보내드리는 전용 궁합 리포트 링크로 바로 열립니다 · 오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송</p>
+
+      <div class="tz-alt">
+        <button type="button" class="btn-ghost" id="btn-ht-back">← 정보 다시 수정하기</button>
       </div>
     </div>
     <p class="disclaimer">
@@ -926,15 +1096,15 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <span class="num">STEP 2</span>
         <div class="grow">
           <h2>결제 안내</h2>
-          <p>계좌이체로 4,900원을 보낸 뒤, 입금 확인 후 보내드리는 <b>전용 리포트 링크</b>로 바로 엽니다.</p>
+          <p>계좌이체로 <b id="pay-amount-lead">4,900원</b>을 보낸 뒤, 입금 확인 후 보내드리는 <b>전용 리포트 링크</b>로 바로 엽니다.</p>
         </div>
       </div>
 
       <div class="pay-product">
-        <div class="nm">사주당 정밀 사주 리포트<small>총 6장 · 명식 · 신살 · 대운 · 월별 흐름</small></div>
+        <div class="nm" id="pay-product-name">사주당 정밀 사주 리포트<small id="pay-product-sub">총 6장 · 명식 · 신살 · 대운 · 월별 흐름</small></div>
         <div class="price-row">
-          <span class="open-badge">오픈 특가 · 약 50% 할인</span>
-          <s class="was">정가 9,900원</s>
+          <span class="open-badge" id="pay-badge">오픈 특가 · 약 50% 할인</span>
+          <s class="was" id="pay-was">정가 9,900원</s>
           <div class="amt" id="pay-price">4,900<span>원</span></div>
         </div>
       </div>
@@ -951,14 +1121,15 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       </div>
 
       <div class="pay-guide" id="pay-guide">
-        <b>4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">홍길동</span>로 맞춰 주세요.
+        <b id="pay-guide-amt">4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">홍길동</span>로 맞춰 주세요.
         <span class="pay-alias">다르게 입금하셨다면 오픈채팅으로 알려주시면 바로 확인해 드립니다.</span>
       </div>
 
       <div class="pay-notice" id="pay-notice">
         <span>💬</span>
-        <div>4,900원 송금 후 아래 버튼으로 들어가 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.</div>
+        <div id="pay-notice-text">4,900원 송금 후 아래 버튼으로 들어가 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.</div>
       </div>
+      <p class="hint" id="pay-hnote" hidden></p>
 
       <button type="button" class="btn-saju" id="btn-copy-saju">
         <span class="ico">📋</span>내 사주 정보 복사하기
@@ -974,23 +1145,11 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <button type="button" class="pay-linkcopy" id="btn-copy-kakao">링크가 안 열리면 · 오픈채팅 링크 복사하기</button>
       <p class="pay-delay" id="pay-delay">오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송해 드립니다. (그 외 시간은 다음 날 오전 순차 발송)</p>
 
-      <div class="pay-code">
-        <div class="pay-code-head">받은 코드로 열기 <small>12자리 · 링크가 안 열릴 때</small></div>
-        <div class="code-row">
-          <input id="code-input" class="code-in code-in-12" type="text" maxlength="32" inputmode="text" autocomplete="off"
-                 autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX"
-                 aria-label="전용 열람 코드 12자리">
-          <button type="button" class="btn-primary" id="btn-code-open">코드 확인하고 리포트 열기</button>
-        </div>
-        <p class="code-msg" id="code-msg" role="alert" hidden></p>
-        <p class="code-help">코드 한 줄에 생년월일·성별·태어난 시간이 담겨 있습니다. 코드만 넣으면 바로 열립니다.</p>
-      </div>
-
       <div class="pay-actions">
         <button type="button" class="btn-ghost" id="btn-pay-back">정보 다시 수정하기</button>
       </div>
     </div>
-    <p class="disclaimer">입금 확인과 전용 리포트 링크 발송은 판매자가 직접 합니다.<br>링크를 누르면 바로 열리고, 링크가 안 열리면 받은 코드를 넣어도 됩니다.</p>
+    <p class="disclaimer">입금 확인과 전용 리포트 링크 발송은 판매자가 직접 합니다.<br>보내드린 전용 리포트 링크를 누르면 바로 리포트가 열립니다.</p>
   </section>
 
   <!-- ───────── 코드 발급기 (관리자 · ?admin=1) ───────── -->
@@ -1001,7 +1160,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <span class="num">ADMIN</span>
         <div class="grow">
           <h2>사주당 코드 발급기</h2>
-          <p>손님 정보를 넣으면 그 손님 전용 리포트 링크와 12자리 코드가 나옵니다.</p>
+          <p>손님 정보를 넣으면 그 손님 <b>전용 리포트 링크</b>가 나옵니다. 링크를 보내면 누를 때 바로 리포트가 열립니다.</p>
         </div>
       </div>
 
@@ -1017,6 +1176,16 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       </div>
 
       <div id="admin-body" hidden>
+        <div class="field" id="admin-product-field">
+          <span class="label">상품</span>
+          <div class="seg" role="group" aria-label="발급할 상품">
+            <button type="button" class="seg-btn aprod-btn" data-aprod="personal" aria-pressed="true">개인 사주 4,900원</button>
+            <button type="button" class="seg-btn aprod-btn" data-aprod="harmony" aria-pressed="false">궁합 사주 6,900원</button>
+          </div>
+          <p class="hint" id="admin-product-hint">받은 정보 한 사람 → 개인 사주 리포트 링크</p>
+        </div>
+
+        <div id="admin-personal-fields">
         <!-- 손님이 카톡으로 보낸 사주 정보를 통째로 붙여넣으면 아래 칸을 대신 채운다 -->
         <div class="field admin-paste" id="admin-paste-wrap">
           <label for="admin-paste">📋 손님 사주 정보 붙여넣기 <span class="opt">카톡에 온 그대로</span></label>
@@ -1078,12 +1247,40 @@ body.viewing-teaser .topbar{padding-bottom:4px}
             </span>
           </label>
         </div>
+        </div><!-- /admin-personal-fields -->
+
+        <!-- 궁합 발급 — 연인·부부 2인 / 가족·형제 2~5인 -->
+        <div id="admin-harmony-fields" hidden>
+          <div class="field">
+            <span class="label">궁합 종류</span>
+            <div class="seg" role="group" aria-label="궁합 종류">
+              <button type="button" class="seg-btn ahtype-btn" data-ahtype="couple" aria-pressed="true">연인·부부 (2인)</button>
+              <button type="button" class="seg-btn ahtype-btn" data-ahtype="family" aria-pressed="false">가족·형제 (2~5인)</button>
+            </div>
+            <p class="hint" id="admin-htype-hint">연인·부부는 두 사람 고정입니다.</p>
+          </div>
+          <div class="field admin-paste" id="admin-hpaste-wrap">
+            <label for="admin-hpaste">📋 손님 궁합 정보 붙여넣기 <span class="opt">사람별로 줄을 나눠 보낸 경우</span></label>
+            <textarea id="admin-hpaste" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off"
+                      placeholder="카톡으로 받은 궁합 정보를 그대로 붙여넣으세요.&#10;1. 지은 / 여 / 1995-03-12 / 오후 2시&#10;2. 도윤 / 남 / 1993-08-02 / 오전 7시&#10;3. 하준 / 남 / 2021-05-30 / 시간 모름"></textarea>
+            <div class="paste-acts">
+              <button type="button" class="btn-primary" id="btn-admin-hpaste">자동으로 채우기</button>
+              <button type="button" class="btn-ghost" id="btn-admin-hpaste-clear">지우기</button>
+            </div>
+            <p class="hint">빈 줄이나 1. 2. 3. 번호로 사람을 나눠 읽습니다. 채운 값은 발급 전에 꼭 확인하세요.</p>
+          </div>
+          <div id="admin-hpersons"></div>
+          <button type="button" class="btn-ghost" id="btn-admin-hadd" hidden>+ 인원 추가 (추가금 없음)</button>
+          <p class="hint" id="admin-hnote">가족은 3~5명으로 늘려도 6,900원 그대로입니다.</p>
+          <p class="code-msg" id="admin-hissue-msg" role="alert" hidden></p>
+        </div>
+
         <button type="button" class="btn-primary" id="btn-admin-issue">전용 리포트 링크 만들기</button>
 
         <div class="admin-result" id="admin-result" hidden>
           <p class="admin-result-k">전용 리포트 링크</p>
           <p class="admin-link" id="admin-link">https://····</p>
-          <p class="admin-result-k admin-k-2">전용 열람 코드 <small>링크가 안 열릴 때</small></p>
+          <p class="admin-result-k admin-k-2">링크에 담긴 코드 <small>참고용 · 손님에게는 링크만 보내세요</small></p>
           <p class="admin-code admin-code-sm" id="admin-code">······</p>
           <p class="admin-who" id="admin-who"></p>
           <button type="button" class="btn-primary" id="btn-admin-copy-msg">📋 손님 안내 + 링크 복사</button>
@@ -1094,12 +1291,12 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         </div>
 
         <div class="pay-actions admin-sep">
-          <button type="button" class="btn-ghost" id="btn-admin-test">입력한 정보로 코드 확인</button>
+          <button type="button" class="btn-ghost" id="btn-admin-test">발급한 링크 열어 보기</button>
           <button type="button" class="btn-ghost" id="btn-admin-back">결제 화면으로 돌아가기</button>
         </div>
 
         <div id="admin-history-wrap" hidden>
-          <p class="admin-result-k" style="text-align:left;margin-top:18px">이번에 발급한 코드</p>
+          <p class="admin-result-k" style="text-align:left;margin-top:18px">이번에 발급한 리포트</p>
           <ul class="admin-history" id="admin-history"></ul>
         </div>
       </div>
@@ -1116,41 +1313,12 @@ body.viewing-teaser .topbar{padding-bottom:4px}
     </div>
     <div class="pay-note">
       <span>💳</span>
-      <div><b>오픈 특가 4,900원 리포트</b> <s>정가 9,900원</s> — 토스뱅크 1000-5592-7046 (예금주 유시은)으로 입금하는 계좌이체 상품입니다.
+      <div id="result-pay-note"><b>오픈 특가 4,900원 리포트</b> <s>정가 9,900원</s> — 토스뱅크 1000-5592-7046 (예금주 유시은)으로 입금하는 계좌이체 상품입니다.
       입금 확인 후 보내드리는 전용 리포트 링크로 바로 열립니다.</div>
     </div>
     <footer>전통 만세력 방식(절기·60갑자·지장간·12운성)으로 계산 · 시간을 모르면 삼주로 봅니다</footer>
   </section>
 
-</div>
-
-<!-- ───────── 바로 열람 코드 입력 모달 ───────── -->
-<div class="modal" id="direct-modal" hidden>
-  <div class="modal-back" id="direct-back"></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="direct-title">
-    <button type="button" class="modal-x" id="btn-direct-close" aria-label="닫기">✕</button>
-    <div class="card-head">
-      <span class="num">CODE</span>
-      <div class="grow">
-        <h2 id="direct-title">받은 코드로 리포트 열기</h2>
-        <p>카톡으로 받은 12자리 코드를 붙여 넣으면 결제 안내를 거치지 않고 리포트가 열립니다.</p>
-      </div>
-    </div>
-
-    <div class="pay-code">
-      <div class="pay-code-head">받은 코드 <small>12자리 · 카톡으로 받은 코드</small></div>
-      <div class="code-row">
-        <input id="direct-code" class="code-in code-in-12" type="text" maxlength="32" inputmode="text" autocomplete="off"
-               autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX"
-               aria-label="전용 열람 코드 12자리">
-        <button type="button" class="btn-primary" id="btn-direct-submit">코드 확인하고 리포트 열기</button>
-      </div>
-      <p class="code-msg" id="direct-code-msg" role="alert" hidden></p>
-      <p class="code-help">코드 한 줄에 생년월일·성별·태어난 시간이 담겨 있어, 따로 입력하지 않아도 됩니다.</p>
-    </div>
-
-    <p class="hint" id="direct-hint">코드가 열리지 않으면 카톡 오픈채팅으로 받은 코드를 다시 확인해 주세요.</p>
-  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2060,12 +2228,26 @@ function jobContent(ctx){
       '<div class="md-cell"><span class="t">속도</span><span class="v">'+(ctx.strength==="신강"?"빠르게 밀되 사람을 남겨라":ctx.strength==="신약"?"작게 자주, 회복을 끼워라":"한 번에 하나씩")+'</span></div>'+
       '<div class="md-cell"><span class="t">리스크</span><span class="v">'+(function(){ var w=worstRel(ctx); var m={충:"잦은 변화·이직으로 흔들림",원진:"서운함이 쌓이는 인간관계",형:"자존심 싸움·뒷말",파:"마무리 직전에 깨짐",해:"오해·잔소리",육합:"끊기 어려운 인연"}; return w? m[w.kind]||"관계선의 소모" : "큰 흠 없음 — 안정이 자산"; })()+'</span></div>'+
     '</div>'+
-    '<p><strong>2026~2028 흐름.</strong> '+
+    '<p><strong>2026~2028 흐름.</strong> '+ 
       (y26j? '2026년은 '+y26j.stemTG+'의 해로, 벌이기보다 정리하기에 맞습니다. 지금 회사에서 \'내 자리\'를 정리하고 포트폴리오를 만드세요. ':'')+
-      (y27j? '2027년은 '+y27j.stemTG+'이 들어와 직책·소속이 움직이는 해입니다. 이직·승진·전환은 2027년 상반기에 걸어야 붙습니다. ':'')+
+      (y27j? '2027년은 '+josa(y27j.stemTG,"이","가")+' 들어와 직책·소속이 움직이는 해입니다. 이직·승진·전환은 2027년 상반기에 걸어야 붙습니다. ':'')+
       (y28j? '2028년은 '+y28j.stemTG+'의 해로 성과가 돈으로 바뀝니다. 2027년에 잡은 자리를 2028년에 값으로 바꾸세요.':'')+'</p>'+
     '<p><strong>이직 타이밍.</strong> '+((y27j&&(y27j.stemTG==="정관"||y27j.stemTG==="편관"))? '2027년은 관성이 들어오는 해라 이직·승진에 가장 유리합니다. 지금부터 3월까지 지원서와 경력을 정리해 두세요.'
       : '관성이 강하게 들어오는 해(2027)에 움직이는 게 안전합니다. 그 전까지는 지금 자리에서 성과를 숫자로 남기세요.')+'</p>'+
+    (function(){
+      var g=y2027Guide(ctx);
+      return '<div class="t-box era"><p class="t-k">2027년 이직·변동 타이밍</p>'+
+        g.move.map(function(x){
+          return '<p class="t-row"><span class="m">'+x.m+'월 '+x.gz+'</span>'+
+            monthWhy(x)+(x.score>=58
+              ? " 이 달에 <b>지원·면접·발령·계약</b>을 걸면 붙기 쉽습니다."
+              : " 관성은 들어오지만 기세가 약한 달이라, <b>서류·경력 정리</b>에 쓰고 면접은 기세 좋은 달로 미루세요.")+
+            "<em>"+x.score+"점</em></p>";
+        }).join("")+
+        '<p class="t-row" style="font-size:11.5px;color:var(--ink3)">2027 정미년의 관성은 회사 안에서도 움직입니다. 옮기는 게 아니라 <b>자리·직책이 바뀌는</b> 경우도 같은 달에 이뤄집니다.</p></div>'+
+        '<p>반대로 <b>'+g.low.m+'월</b>에는 퇴사·창업·큰 계약을 걸지 마세요. 그 달의 사직은 다음 자리를 못 받습니다.</p>'+
+        '<p><strong>2027년 커리어 순서.</strong> 상반기에 <b>직책·소속</b>을 바꾸고, 하반기에 <b>성과를 숫자</b>로 만든 뒤, 2028년에 그 값을 <b>연봉·수입</b>으로 바꾸는 순서가 가장 안전합니다.</p>';
+    })()+
     tips([
       "면접에서 ‘이 자리가 3년 뒤 어디로 이어지나’를 물으세요. 이 사주는 성장이 안 보이면 못 버팁니다.",
       "이직은 상사 한 명을 보고 결정하세요. 연봉 차이보다 그 사람이 3년을 좌우합니다.",
@@ -2140,6 +2322,34 @@ function moneyContent(ctx){
       "비상금은 최소 3개월치. 이 사주는 비상금이 있으면 판단이 달라지고, 없으면 급한 결정을 합니다.",
       "큰 지출은 24시간 뒤에. 장바구니에 넣고 자고 나서 사도 대부분은 안 사게 됩니다.",
       "돈을 불리는 가장 빠른 길: "+ELEM[ctx.topEls[0]].act+"를 상품으로 만드는 것."
+    ]);
+
+  /* 2027 신년운세 — 재물이 들어오는 달 */
+  var y27=ctx.seuns.filter(function(x){ return x.year===2027; })[0];
+  var g27=y2027Guide(ctx);
+  deep+='<h3>2027 신년운세 — 돈이 들어오는 시기 <span>달력으로 미리 잡아 두기</span></h3>'+
+    '<p>2027 정미년은 <strong>'+(y27? y27.stemTG+"·"+y27.branchTG : "정재·정관")+"</strong>이 들어오는 해입니다. "+
+    (y27&&(y27.stemTG==="정재"||y27.stemTG==="편재"||y27.branchTG==="정재"||y27.branchTG==="편재")
+      ? "재성이 직접 들어오니, 벌어 둔 것이 <b>실제 돈으로 정산되는</b> 흐름이 가장 크게 움직입니다."
+      : "큰 돈이 한 번에 들어오기보다, <b>해 둔 일이 값으로 바뀌는</b> 쪽입니다. 미리 해 둔 것이 없으면 그냥 지나갑니다.")+'</p>'+
+    '<div class="t-box gold"><p class="t-k">2027년 돈이 들어오는 달</p>'+
+    g27.money.map(function(x){
+      return '<p class="t-row"><span class="m">'+x.m+'월 '+x.gz+'</span>'+
+        monthWhy(x)+(x.score>=58
+          ? " 이 달에 <b>계약·정산·새 수입원</b>을 걸어 두세요."
+          : " 재성은 들어오지만 기세가 약한 달이라, <b>수입 구조 정리</b>에 쓰세요.")+
+        "<em>"+x.score+"점</em></p>";
+    }).join("")+'</div>'+
+    '<div class="t-box warn"><p class="t-k">2027년 돈이 새는 달</p>'+
+    '<p class="t-row"><span class="m">'+g27.low.m+'월 '+g27.low.gz+'</span>'+
+      (g27.low.warn.length? g27.low.warn[0] : "기세가 가장 약한 달입니다")+
+      ". 이 달에는 <b>큰 지출·투자·보증</b>을 미루세요.<em>"+g27.low.score+"점</em></p></div>"+
+    '<p><strong>2027년 재물 3단계.</strong> 상반기('+g27.money.map(function(x){ return x.m+"월"; }).join("·")+")에 <b>수입 구조를 하나 늘리고</b>, "+
+    g27.low.m+"월은 <b>고정비만</b> 남기고, 연말에는 늘어난 수입의 절반을 <b>움직이지 않는 곳</b>에 묶어 두세요. "+
+    (비>=2? "사람에게 빌려주는 돈은 이 해에 특히 조심하세요 — 비겁이 "+비+"개라 관계까지 함께 잃기 쉽습니다." : "이 해에 생긴 새 수입원은 다음 해까지 유지될 때만 진짜입니다.")+'</p>'+
+    tips([
+      g27.money[0]? (g27.money[0].m+"월에 잡은 계약·인상·새 수입원이 이 해의 중심이 됩니다. 그 달 전에 준비를 끝내 두세요.") : "수입이 늘어나는 달을 달력에 표시해 두고 그 전에 준비하세요.",
+      "2027년에 번 돈은 그 해에 다 쓰지 마세요. 다음 해로 넘기는 돈이 이 사주의 진짜 재산입니다."
     ]);
   return {
     verdict:"돈은 <strong>"+(재===0?"버는 재주와 모으는 재주가 따로 노는 구조":재>=3?"크게 들어오고 크게 나가는 구조":"꾸준히 모이는 구조")+"</strong>입니다. 다만 "+(비>=2?"사람 쪽에서":재>=3?"지출 쪽에서":관>=3?"고정비 쪽에서":"마무리에서")+" 새고 있습니다.",
@@ -2956,10 +3166,577 @@ function summaryText(ctx){
 function stripTags(s){ return String(s).replace(/<[^>]*>/g,""); }
 
 /* ════════════════════════════════════════════════════════════════
+   15-B. 상품 · 2027 타이밍 · 궁합
+   · 개인 사주 4,900원 (정가 9,900원) — 1인 6장
+   · 궁합 사주 6,900원 (정가 12,900원) — 연인·부부 2인 고정 / 가족·형제 2~5인(추가 무료)
+   ════════════════════════════════════════════════════════════════ */
+
+function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+function won(n){ return comma(n)+"원"; }
+
+var PRODUCTS={
+  personal:{key:"personal", name:"개인 사주", price:4900, list:9900,
+    title:"사주당 정밀 사주 리포트", sub:"총 6장 · 명식 · 신살 · 대운 · 2027 신년운세"},
+  harmony:{key:"harmony", name:"궁합 사주", price:6900, list:12900,
+    title:"사주당 궁합 리포트", sub:"6장 · 2인 조화 · 소통법 · 2027 함께하는 달"}
+};
+var product="personal";
+function productInfo(){ return PRODUCTS[product]||PRODUCTS.personal; }
+function productDiscount(p){ return Math.floor((1-(p.price/p.list))*100); }
+
+/* 첫 화면 상품 선택 — 금액·입력 칸·결제 안내가 같이 바뀐다 */
+function setProduct(key, opts){
+  product=(key==="harmony")?"harmony":"personal";
+  var p=productInfo();
+  var cards=document.querySelectorAll(".prod-card");
+  for(var i=0;i<cards.length;i++){
+    cards[i].setAttribute("aria-pressed", String(cards[i].getAttribute("data-product")===product));
+  }
+  var was=$("pill-was"), now=$("pill-now");
+  if(was) was.textContent=won(p.list);
+  if(now) now.textContent="오픈 특가 "+won(p.price);
+  var f=$("form"), hf=$("harmony-form");
+  if(f) f.hidden=(product!=="personal");
+  if(hf) hf.hidden=(product!=="harmony");
+  if(product==="harmony") renderHarmonyPersons();
+  if(!opts || !opts.silent){
+    document.body.classList.toggle("prod-harmony", product==="harmony");
+  }
+}
+
+/* ── 궁합 입력 상태 ─────────────────────────────── */
+var HREL=["나","연인·배우자","부모","자녀","형제·자매","지인"];
+var harmony={type:"couple", persons:[]};
+
+function hpNew(i){
+  return {name:"", gender:"여성", y:"", m:"", d:"", hour:"unknown", tzFix:false,
+          rel:(i===0?"나":(harmony.type==="couple"?"연인·배우자":"자녀"))};
+}
+function harmonyEnsure(){
+  var want=(harmony.type==="couple")?2:harmony.persons.length;
+  if(harmony.type==="couple"){ want=2; }
+  if(!harmony.persons.length){
+    harmony.persons=[hpNew(0),hpNew(1)];
+    if(harmony.type==="family"){ harmony.persons[1].rel="자녀"; }
+  }
+  if(harmony.type==="couple" && harmony.persons.length>2) harmony.persons=harmony.persons.slice(0,2);
+  if(harmony.persons.length<2) harmony.persons.push(hpNew(harmony.persons.length));
+  harmony.persons.forEach(function(p,i){ p.rel=(i===0?"나":(harmony.type==="couple"?"연인·배우자":(p.rel&&p.rel!=="나"?p.rel:"자녀"))); });
+}
+
+function hpHourOptions(sel){
+  var out='<option value="unknown"'+(sel==="unknown"||sel===null||sel===undefined?' selected':'')+'>시간 모름</option>';
+  for(var i=0;i<HOURS.length;i++){
+    out+='<option value="'+i+'"'+(String(sel)===String(i)?' selected':'')+'>'+HOURS[i].label+'</option>';
+  }
+  return out;
+}
+function hpRelOptions(i,p){
+  var opts=HREL.filter(function(r){ return r!=="나"; });
+  if(i>=1 && harmony.type==="couple") opts=["연인·배우자"];
+  return opts.map(function(r){ return '<option value="'+r+'"'+(p.rel===r?' selected':'')+'>'+r+'</option>'; }).join("");
+}
+
+function hpCardHTML(p,i){
+  var role=(i===0)?"나":(harmony.type==="couple"?"상대방":"가족");
+  var h='<div class="hperson" data-hi="'+i+'" id="hperson-'+i+'">'+
+    '<div class="hp-head"><span class="hp-no">'+(i+1)+"번째 사람 · "+(i===0?"나":esc(p.rel||role))+'</span>'+
+      (i>=2?'<button type="button" class="hp-del" data-hdel="'+i+'">삭제</button>':'')+'</div>'+
+    '<div class="field" id="hp-field-name-'+i+'">'+
+      '<label for="hp-name-'+i+'">이름 <span class="req">필수</span></label>'+
+      '<input id="hp-name-'+i+'" type="text" maxlength="16" placeholder="예: '+(i===0?"홍길동":"김바다")+'" autocomplete="off">'+
+    '</div>'+
+    '<div class="field"><span class="label">성별</span>'+
+      '<div class="seg" role="group" aria-label="성별">'+
+        '<button type="button" class="seg-btn hgender-btn" data-hgender="여성" data-hi="'+i+'" aria-pressed="'+(p.gender!=="남성")+'">여성</button>'+
+        '<button type="button" class="seg-btn hgender-btn" data-hgender="남성" data-hi="'+i+'" aria-pressed="'+(p.gender==="남성")+'">남성</button>'+
+      '</div></div>'+
+    '<div class="field" id="hp-field-date-'+i+'"><span class="label">생년월일 <span class="opt">양력</span></span>'+
+      '<div class="date-row">'+
+        '<input id="hp-year-'+i+'" class="date-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1999" aria-label="태어난 연도 4자리" value="'+esc(p.y)+'">'+
+        '<input id="hp-month-'+i+'" class="date-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1~12" aria-label="태어난 월" value="'+esc(p.m)+'">'+
+        '<input id="hp-day-'+i+'" class="date-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="1~31" aria-label="태어난 일" value="'+esc(p.d)+'">'+
+      '</div></div>'+
+    '<div class="field"><label for="hp-hour-'+i+'">태어난 시간</label>'+
+      '<select id="hp-hour-'+i+'">'+hpHourOptions(p.hour)+'</select></div>'+
+    ((i>=1)?'<div class="field"><label for="hp-rel-'+i+'">관계</label><select id="hp-rel-'+i+'">'+hpRelOptions(i,p)+'</select></div>':'')+
+    '</div>';
+  return h;
+}
+
+function renderHarmonyPersons(){
+  harmonyEnsure();
+  var box=$("harmony-persons");
+  if(!box) return;
+  box.innerHTML=harmony.persons.map(function(p,i){ return hpCardHTML(p,i); }).join("");
+  var add=$("btn-harmony-add"), note=$("harmony-add-note");
+  var family=(harmony.type==="family");
+  if(add){
+    add.hidden=!(family && harmony.persons.length<5);
+    add.textContent="+ 인원 추가 (추가금 없음)";
+  }
+  if(note) note.hidden=!family;
+  var belief=$("harmony-belief");
+  if(belief) belief.hidden=!family;
+  var hint=$("htype-hint");
+  if(hint){
+    hint.innerHTML=family
+      ? "가족·형제 궁합은 <b>2명에서 시작해 최대 5명</b>까지 볼 수 있습니다. 인원을 늘려도 <b>추가금 없이 6,900원</b>입니다."
+      : "연인·부부 궁합은 <b>두 사람 고정</b>입니다. 두 분의 일주·오행이 어떻게 맞물리는지 봐 드립니다.";
+  }
+}
+
+function setHarmonyType(t){
+  var next=(t==="family")?"family":"couple";
+  if(next===harmony.type){ return; }
+  harmony.type=next;
+  var btns=document.querySelectorAll(".htype-btn");
+  for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-htype")===next));
+  if(next==="couple" && harmony.persons.length>2) harmony.persons=harmony.persons.slice(0,2);
+  if(next==="family" && !harmony.persons.length) harmony.persons=[hpNew(0),hpNew(1)];
+  /* 연인 → 가족으로 바꿀 때 2번째 사람의 관계가 ‘연인·배우자’로 남지 않게자녀를 기본값으로 */
+  if(next==="family"){
+    harmony.persons.forEach(function(p,i){
+      if(i===0){ p.rel="나"; return; }
+      if(!p.rel || p.rel==="나" || p.rel==="연인·배우자") p.rel="자녀";
+    });
+  } else {
+    harmony.persons.forEach(function(p,i){ p.rel=(i===0?"나":"연인·배우자"); });
+  }
+  renderHarmonyPersons();
+}
+
+function harmonyAddPerson(){
+  if(harmony.type!=="family") return;
+  if(harmony.persons.length>=5){ toast("가족 궁합은 최대 5명까지입니다"); return; }
+  harmony.persons.push(hpNew(harmony.persons.length));
+  renderHarmonyPersons();
+  toast("인원을 추가했어요 · 추가금 0원");
+}
+function harmonyRemovePerson(i){
+  if(i<2) return;
+  harmony.persons.splice(i,1);
+  renderHarmonyPersons();
+}
+
+/* 입력값 → 사람 배열 (검증 포함) */
+function harmonyCollect(){
+  var n=(harmony.type==="couple")?2:harmony.persons.length;
+  var persons=[];
+  for(var i=0;i<n;i++){
+    var p=harmony.persons[i]||hpNew(i);
+    var nm=parseNameValue(p.name);
+    if(!nm.ok){ return {ok:false, i:i, field:"name", msg:(i+1)+"번째 사람의 이름을 입력해 주세요."}; }
+    var dt=parseDateParts(p.y,p.m,p.d);
+    if(!dt.ok){ return {ok:false, i:i, field:"date", msg:(i+1)+"번째 사람의 "+dt.message}; }
+    persons.push({
+      name:nm.name, gender:(p.gender==="남성"?"남성":"여성"),
+      y:dt.y, m:dt.m, d:dt.d,
+      hour:(p.hour==="unknown"||p.hour===""||p.hour===null||p.hour===undefined)?null:parseInt(p.hour,10),
+      tzFix:!!p.tzFix,
+      rel:(i===0?"나":(harmony.type==="couple"?"연인·배우자":(p.rel||"자녀")))
+    });
+  }
+  return {ok:true, type:harmony.type, persons:persons};
+}
+
+/* ── 궁합 계산 ─────────────────────────────────── */
+function elKindOf(a,b){
+  if(a===b) return "same";
+  if((a+1)%5===b) return "aGen";
+  if((b+1)%5===a) return "bGen";
+  if((a+2)%5===b) return "aCon";
+  return "bCon";
+}
+var HKIND_NOTE={
+  충:"일지끼리 충(沖) — 생활 리듬과 고집이 정면으로 부딪칩니다. 붙어 있는 시간보다 각자의 방이 필요한 사이입니다.",
+  원진:"일지끼리 원진 — 크게 싸우지 않는데 자꾸 서운해집니다. 말투 하나가 오래 남습니다.",
+  형:"일지끼리 형 — 자존심 싸움과 뒷말로 에너지가 샙니다.",
+  파:"일지끼리 파 — 마무리 직전에 어긋나기 쉽습니다.",
+  해:"일지끼리 해 — 은은하게 발목을 잡는 자리입니다. 배신보다 오해와 잔소리 쪽입니다.",
+  육합:"일지끼리 육합 — 정이 깊게 붙는 인연입니다. 끊기도 어려운 대신 좋은 흐름이면 아주 단단합니다."
+};
+var HKIND_W={충:-9, 원진:-5, 형:-4, 파:-4, 해:-3, 육합:9};
+
+function hmPair(A,B,ia,ib,nA,nB){
+  var ea=STEM_EL[A.dayStem], eb=STEM_EL[B.dayStem];
+  var k=elKindOf(ea,eb);
+  var score=72, good=[], bad=[], kinds=[];
+  var eA=ELEM[ea].k, eB=ELEM[eb].k;
+  if(k==="aGen"){
+    score+=9;
+    good.push(nA+"의 "+eA+" 기운이 "+nB+"의 "+eB+" 기운을 살립니다 — 한쪽이 힘을 넣고 다른 쪽이 자라나는 배합입니다.");
+  } else if(k==="bGen"){
+    score+=9;
+    good.push(nB+"의 "+eB+" 기운이 "+nA+"의 "+eA+" 기운을 살립니다 — 받쳐 주는 쪽이 분명한 관계입니다.");
+  } else if(k==="aCon"){
+    score-=7;
+    bad.push(nA+"의 "+eA+" 기운이 "+nB+"의 "+eB+" 기운을 누릅니다 — "+nB+"이 맞춰 주는 자리가 생기고, 그게 오래 쌓이면 서운해집니다.");
+  } else if(k==="bCon"){
+    score-=7;
+    bad.push(nB+"의 "+eB+" 기운이 "+nA+"의 "+eA+" 기운을 누릅니다 — "+nA+"이 맞춰 주는 자리가 생기고, 그게 오래 쌓이면 서운해집니다.");
+  } else {
+    score+=2;
+    good.push("둘 다 "+eA+" 기운으로 세상을 만납니다 — 결이 같아 편하고 말이 잘 통합니다. 다만 같은 약점도 함께 갖습니다.");
+  }
+
+  kinds=branchKinds(A.dayBranch,B.dayBranch);
+  kinds.forEach(function(kd){
+    score+=(HKIND_W[kd]||0);
+    var note=HKIND_NOTE[kd]||(BRANCHES[A.dayBranch]+BRANCHES[B.dayBranch]+kd);
+    if(kd==="육합") good.push(note); else bad.push(note);
+  });
+
+  if(B.topEls.indexOf(A.lackEl)>=0){
+    score+=5;
+    good.push(nA+"에게 부족한 "+ELEM[A.lackEl].k+" 기운을 "+nB+"이 타고나 채워 줍니다.");
+  }
+  if(A.topEls.indexOf(B.lackEl)>=0){
+    score+=5;
+    good.push(nB+"에게 부족한 "+ELEM[B.lackEl].k+" 기운을 "+nA+"이 타고나 채워 줍니다.");
+  }
+  if((A.strength==="신강"&&B.strength==="신약")||(A.strength==="신약"&&B.strength==="신강")){
+    score+=4;
+    good.push("한쪽이 밀고 한쪽이 받쳐 주는 힘의 배합입니다 — 주도권이 한 사람에게만 쏠리지 않습니다.");
+  } else if(A.strength===B.strength && A.strength!=="중화"){
+    score-=2;
+    bad.push("둘 다 "+A.strength+"이라 힘의 균형이 한쪽으로 기웁니다.");
+  }
+
+  if(A.groupCount.재성>=2 && B.groupCount.식상>=1){
+    score+=3; good.push(nB+"이 만들고 "+nA+"이 계산하는 구조 — 살림과 돈 관리가 맞는 조합입니다.");
+  }
+  if(B.groupCount.재성>=2 && A.groupCount.식상>=1){
+    score+=3; good.push(nA+"이 만들고 "+nB+"이 계산하는 구조 — 살림과 돈 관리가 맞는 조합입니다.");
+  }
+  if(A.groupCount.비겁>=3 && B.groupCount.비겁>=3){
+    score-=4; bad.push("둘 다 자기 힘이 센 편이라 주도권 다툼이 생깁니다. 결정할 일은 미리 나눠 두세요.");
+  }
+  score=Math.max(28, Math.min(96, Math.round(score)));
+  return {i:ia, j:ib, score:score, good:good, bad:bad, kinds:kinds};
+}
+function hmScoreLabel(s){
+  if(s>=88) return "아주 좋은 조합";
+  if(s>=78) return "좋은 조합";
+  if(s>=68) return "무난한 조합";
+  if(s>=58) return "노력이 필요한 조합";
+  return "부딪힘이 많은 조합";
+}
+function hmMonths(hc){
+  var out=[];
+  for(var m=1;m<=12;m++){
+    var tot=0;
+    hc.ctxs.forEach(function(c){ tot+=monthLuckOf(c,2027)[m-1].score; });
+    out.push({m:m, avg:Math.round(tot/hc.ctxs.length)});
+  }
+  return out;
+}
+
+function harmonyAnalyze(type, persons){
+  var ctxs=persons.map(function(p){
+    return analyze({name:p.name, gender:p.gender, y:p.y, m:p.m, d:p.d, hourBranch:p.hour, tzFix:p.tzFix});
+  });
+  var pairs=[], hc={type:type, persons:persons, ctxs:ctxs};
+  for(var i=0;i<ctxs.length;i++){
+    for(var j=i+1;j<ctxs.length;j++){
+      pairs.push(hmPair(ctxs[i],ctxs[j],i,j,hmName(hc,i),hmName(hc,j)));
+    }
+  }
+  var sum=0;
+  pairs.forEach(function(p){ sum+=p.score; });
+  hc.pairs=pairs;
+  hc.overall=pairs.length?Math.round(sum/pairs.length):0;
+  hc.months=hmMonths(hc);
+  var ms=hc.months;
+  hc.best=ms.slice().sort(function(a,b){ return b.avg-a.avg; }).slice(0,2).sort(function(a,b){ return a.m-b.m; });
+  hc.worst=ms.reduce(function(a,x){ return (x.avg<a.avg || (x.avg===a.avg && x.m<a.m))?x:a; });
+  if(type==="couple" && persons.length>2){ /* couple은 항상 2인 */ }
+  return hc;
+}
+function hmName(hc,i){
+  var p=hc.persons[i]||{};
+  var nm=String(p.name||"").trim();
+  return nm || ((i+1)+"번째 분");
+}
+
+/* ── 궁합 무료 맛보기 ──────────────────────────── */
+function harmonyTeaserData(hc){
+  var pair=hc.pairs[0]||{score:hc.overall, good:[], bad:[], kinds:[]};
+  var best=pair;
+  hc.pairs.forEach(function(p){ if(p.score>best.score) best=p; });
+  var good=(best.good[0]||"같은 오행을 나눠 가져 말이 잘 통하는 편입니다.");
+  var bad=(pair.bad[0]||best.bad[0]||"큰 충돌 없이 무난한 조합입니다. 대신 서운함을 쌓지 않는 게 관건입니다.");
+  var shape="";
+  if(hc.ctxs.length>=2){
+    var a=hc.ctxs[0], b=hc.ctxs[1];
+    shape=hmName(hc,0)+"은 "+ELEM[a.topEls[0]].k+" 기운이 중심이고, "+hmName(hc,1)+"은 "+ELEM[b.topEls[0]].k+" 기운이 중심입니다. ";
+    var k=elKindOf(STEM_EL[a.dayStem],STEM_EL[b.dayStem]);
+    shape+= (k==="aGen"||k==="bGen") ? "한쪽 기운이 다른 쪽을 살리는 흐름이라, 함께 있으면 서로가 편해집니다."
+      : (k==="same") ? "두 사람의 결이 같아 편하지만, 같은 약점을 함께 갖습니다."
+      : "서로 다른 결이라 부딪히는 자리가 있지만, 그만큼 서로에게 없는 것을 채워 줍니다.";
+    if(hc.ctxs.length>2) shape+=" "+hc.ctxs.length+"명을 겹쳐 보면 조화 점수 "+hc.overall+"점입니다.";
+  }
+  var locks=[
+    {no:"01", t:"각자 기질 · 오행 비교", ln:"일간·십성·강약을 나란히 놓고 보는 표"},
+    {no:"02", t:"조화 점수 · 합·충·원진 분석", ln:"1:1 점수 "+hc.pairs.length+"쌍 · 전체 "+hc.overall+"점"},
+    {no:"03", t:"부딪히지 않는 소통법 · 역할 분담", ln:"누가 돈·일정·말·기록을 맡으면 되는지"},
+    {no:"04", t:"관계별 조언", ln:"연인·부모·자녀·형제에 맞춘 말투와 거리"},
+    {no:"05", t:"2027년 함께하는 달", ln:"좋은 달 "+hc.best.map(function(x){ return x.m+"월"; }).join("·")+" · 조심할 달 "+hc.worst.m+"월"},
+    {no:"06", t:"개운 컬러 · 생활 처방", ln:"함께 채우면 좋은 기운과 생활 습관"}
+  ];
+  return {shape:shape, good:good, bad:bad, locks:locks, score:hc.overall};
+}
+function fillHarmonyTeaser(hc){
+  var d=harmonyTeaserData(hc);
+  var nm=hc.persons.map(function(p,i){ return hmName(hc,i); }).join(" · ");
+  var set=function(id,t){ var el=$(id); if(el) el.textContent=t; };
+  var put=function(id,h){ var el=$(id); if(el) el.innerHTML=h; };
+  set("ht-title", nm+" 궁합, 핵심부터");
+  put("ht-people", hc.ctxs.map(function(c,i){
+    var dm=dmOf(c);
+    return '<div class="ht-p"><span class="n">'+(i+1)+'</span><div><b>'+esc(hmName(hc,i))+
+      ' · '+STEMS[c.dayStem]+BRANCHES[c.dayBranch]+"일 · "+dm.title+'</b>'+
+      '<span>'+ELEM[c.topEls[0]].k+' '+c.counts[c.topEls[0]]+' · '+c.strength+' · '+dm.kw.join("·")+'</span></div></div>';
+  }).join(""));
+  put("ht-el", hc.ctxs.map(function(c,i){
+    return '<span class="chip">'+esc(hmName(hc,i))+' — '+ELEM[c.topEls[0]].k+' '+c.counts[c.topEls[0]]+' / 부족 '+ELEM[c.lackEl].k+'</span>';
+  }).join(""));
+  set("ht-shape", d.shape);
+  set("ht-good", d.good);
+  set("ht-warn", d.bad);
+  put("ht-lock-list", d.locks.map(function(x){
+    return '<li class="tz-lock"><span class="n">'+x.no+'</span><div><b>'+x.t+'</b>'+
+      '<span class="ln tz-blur">'+x.ln+'</span></div><span class="lk">🔒</span></li>';
+  }).join(""));
+}
+
+/* ── 궁합 리포트 (6장) ─────────────────────────── */
+/* 받침에 따라 조사를 고른다 (엄마는 / 하준은, 엄마와 / 하준과) */
+function hasJong(s){
+  var t=String(s==null?"":s).trim();
+  if(!t) return false;
+  var c=t.charCodeAt(t.length-1);
+  if(c<0xAC00 || c>0xD7A3) return false;
+  return ((c-0xAC00)%28)!==0;
+}
+function josa(s, withJong, noJong){ return String(s==null?"":s)+(hasJong(s)?withJong:noJong); }
+
+var HROLE={재성:"돈·계산·살림", 관성:"일정·규칙·약속", 식상:"말·분위기·표현", 인성:"기록·공부·자료", 비겁:"실행·몸·추진"};
+
+function hmPeopleHTML(hc){
+  var rows=hc.ctxs.map(function(c,i){
+    var p=hc.persons[i], d=dmOf(c);
+    return '<tr><td class="l">'+esc(hmName(hc,i))+'<br><small style="font-weight:400;color:#A79C8C">'+esc(p.rel||"")+'</small></td>'+
+      '<td>'+STEM_H[c.dayStem]+BRANCH_H[c.dayBranch]+'<br><small style="color:#A79C8C">'+STEMS[c.dayStem]+BRANCHES[c.dayBranch]+'일</small></td>'+
+      '<td>'+d.title+'</td>'+
+      '<td>'+ELEM[c.topEls[0]].k+' '+c.counts[c.topEls[0]]+'</td>'+
+      '<td>'+ELEM[c.lackEl].k+'</td>'+
+      '<td>'+c.strength+'</td></tr>';
+  }).join("");
+  var h='<table class="hm-table"><thead><tr><th>이름</th><th>일주</th><th>기질</th><th>많은 기운</th><th>부족한 기운</th><th>강약</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  hc.ctxs.forEach(function(c,i){
+    var p=hc.persons[i], d=dmOf(c);
+    var isChild=(p.rel==="자녀");
+    var para=isChild
+      ? "아이의 앞날을 단정하지 않고, 부모·형제와 부딪히지 않는 방법으로만 적었습니다. "+d.strong
+      : d.strong+" "+d.trap;
+    h+='<div class="hm-person"><div class="hd"><span class="nm">'+esc(hmName(hc,i))+'</span>'+
+      '<span class="gz">'+STEMS[c.dayStem]+BRANCHES[c.dayBranch]+"일 · "+d.title+'</span>'+
+      '<span class="chip dim">'+esc(p.rel||"")+'</span></div>'+
+      '<p>'+para+'</p>'+
+      '<div class="chips">'+Object.keys(c.groupCount).filter(function(k){ return c.groupCount[k]>0; })
+        .sort(function(a,b){ return c.groupCount[b]-c.groupCount[a]; })
+        .map(function(k){ return '<span class="chip'+(k===c.topGroup?' gold':'')+'">'+k+' '+c.groupCount[k]+'</span>'; }).join("")+
+        '<span class="chip">'+c.strength+'</span></div></div>';
+  });
+  return h;
+}
+
+function hmScoreHTML(hc){
+  var h='<div class="hm-score"><b>'+hc.overall+'</b><span>'+hmScoreLabel(hc.overall)+' · '+hc.pairs.length+'쌍 평균 (20~96점)</span></div>';
+  h+='<div class="hm-pairs">';
+  hc.pairs.forEach(function(p){
+    h+='<div class="hm-pair"><div class="row"><span class="nm">'+esc(hmName(hc,p.i))+' ↔ '+esc(hmName(hc,p.j))+
+      (p.kinds.length?' · '+p.kinds.join("·"):'')+'</span><span class="sc">'+p.score+'점</span></div>'+
+      '<div class="hm-bar"><i style="width:'+Math.max(8,p.score)+'%"></i></div></div>';
+  });
+  h+='</div>';
+  /* 다인 — 삼합·방합 */
+  if(hc.ctxs.length>=3){
+    var present=hc.ctxs.map(function(c){ return c.dayBranch; });
+    var haps=[];
+    SAMHAP.forEach(function(g){
+      var hit=[g[0],g[1],g[2]].filter(function(x){ return present.indexOf(x)>=0; });
+      if(hit.length>=3) haps.push("삼합("+hit.map(function(x){ return BRANCHES[x]; }).join("")+" → "+g[3]+"국)");
+    });
+    h+='<p class="t-row" style="margin-top:10px;font-size:12.5px">'+hc.ctxs.length+"명을 함께 보면 ";
+    h+=haps.length? haps.join(", ")+"이 이루어져 <b>한 방향으로 힘이 모입니다</b>."
+      : "따로 도는 기운이 많습니다. 모임에서는 <b>한 사람이 진행을 맡고 나머지는 역할만 나누는</b> 방식이 맞습니다.";
+    h+='</p>';
+  }
+  var bads=[];
+  hc.pairs.forEach(function(p){ p.bad.forEach(function(b){ if(bads.indexOf(b)<0) bads.push(b); }); });
+  h+='<div class="deep" style="margin-top:12px"><h3>합·충·원진, 이렇게 읽었습니다</h3>';
+  h+='<p>'+(bads.length? bads.slice(0,3).join(" ") : "두 사람 사이를 가로막는 충·원진이 없습니다. 이건 드문 편이고, 대신 서운함을 말하지 않고 넘기면 그게 더 오래 갑니다.")+'</p>';
+  var goods=[];
+  hc.pairs.forEach(function(p){ p.good.forEach(function(g){ if(goods.indexOf(g)<0) goods.push(g); }); });
+  h+='<p><strong>반대로 여기가 힘입니다.</strong> '+(goods.length? goods.slice(0,2).join(" ") : "같은 방향을 보고 있어 다툼이 적습니다.")+'</p></div>';
+  return h;
+}
+
+function hmRolesHTML(hc){
+  var keys=["재성","관성","식상","인성","비겁"];
+  var rows=[];
+  keys.forEach(function(k){
+    var best=-1, bi=-1;
+    hc.ctxs.forEach(function(c,i){ if(c.groupCount[k]>best){ best=c.groupCount[k]; bi=i; } });
+    if(bi>=0 && best>0){
+      var whoTxt = (best<=1) ? '<b>함께 나누기</b> <small style="color:#A79C8C">(각 '+best+'</small>)'
+                             : esc(hmName(hc,bi))+' <small style="color:#A79C8C">('+k+' '+best+')</small>';
+      rows.push('<tr><td class="l">'+HROLE[k]+'</td><td>'+whoTxt+'</td></tr>');
+    }
+  });
+  var h='<table class="hm-table"><thead><tr><th>맡을 일</th><th>유리한 사람</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>';
+  h+='<div class="deep" style="margin-top:12px"><h3>부딪히지 않는 소통법 <span>말투와 거리</span></h3>';
+  var notes=[];
+  hc.pairs.forEach(function(p){
+    p.kinds.forEach(function(kd){
+      var t={충:"충이 있는 사이는 <b>같은 시간에 결정하지 마세요</b>. 한 번 자고 나서 말하면 절반이 사라집니다.",
+        원진:"원진은 <b>말투</b>에서 갈립니다. 서운한 것을 그날 말하고, ‘왜 그랬냐’ 대신 ‘그래서 내가 서운했어’로 말하세요.",
+        형:"형은 자존심 싸움으로 번집니다. <b>누가 맞는지</b>를 정하지 말고 <b>어떻게 할지</b>만 정하세요.",
+        파:"파는 마무리에서 어긋납니다. 약속은 말로 끝내지 말고 <b>문자로 남기세요</b>.",
+        해:"해는 잔소리와 오해로 옵니다. 같은 말을 세 번 하면 <b>한 번은 쓰지 말고 넘기세요</b>."}[kd];
+      if(t && notes.indexOf(t)<0) notes.push(t);
+    });
+  });
+  if(notes.length) h+='<p>'+notes.slice(0,3).join(" ")+'</p>';
+  else h+='<p>서로를 누르는 관계선이 없습니다. 대신 <b>편하다는 이유로 말을 아끼는 것</b>이 이 조합의 유일한 위험입니다.</p>';
+  h+='<p>돈 이야기는 <b>'+(function(){ var bi=0,best=-1; hc.ctxs.forEach(function(c,i){ if(c.groupCount.재성>best){ best=c.groupCount.재성; bi=i; } }); return esc(josa(hmName(hc,bi),"이","가")); })()+'</b> 맡으면 오래 갑니다. 재성이 가장 많은 사람이라 계산이 아니라 <b>구조</b>를 세우는 데 강합니다.</p>';
+  h+='</div>';
+  return h;
+}
+
+function hmRelAdvice(hc,i){
+  var p=hc.persons[i], c=hc.ctxs[i];
+  var rel=p.rel||"지인";
+  var others=hc.pairs.filter(function(x){ return x.i===i||x.j===i; });
+  var worst=others.slice().sort(function(a,b){ return a.score-b.score; })[0];
+  var otherName=worst? hmName(hc, worst.i===i?worst.j:worst.i) : "상대";
+  var el=ELEM[c.topEls[0]].k;
+  if(rel==="자녀"){
+    return '<p><strong>'+esc(hmName(hc,i))+' (자녀)</strong> — 아이의 사주를 단독으로 길흉 판단하지 않습니다. 이 아이는 <b>'+el+"</b> 기운으로 세상과 만나는 결이라, "+
+      (el==="목"?"먼저 말을 걸고 스스로 해 보게 두는 쪽이 잘 자랍니다. 대신 시작을 재촉하면 몸이 굳습니다."
+       : el==="화"?"칭찬과 반응이 밥입니다. 무반응으로 혼내는 방식은 가장 안 통합니다."
+       : el==="토"?"정해진 순서와 예고가 있으면 안정됩니다. 갑작스러운 변화는 미리 말해 주세요."
+       : el==="금"?"기준이 또렷한 아이입니다. ‘왜 안 되지’를 설명해 주면 스스로 납득합니다."
+       : "혼자 있는 시간이 필요합니다. 조용한 아이가 아니라 충전하는 시간을 주세요.")+
+      ' 부모인 '+esc(josa(otherName,"과","와"))+"의 사이에서는 <b>"+(worst? hmScoreLabel(worst.score):"무난한 조합")+"</b>"+(hasJong(hmScoreLabel(worst.score))?"으로":"로")+" 읽히니, 가르치기보다 같이 해 보는 쪽이 잘 통해요.";
+  }
+  var map={
+    "연인·배우자":"생활 리듬과 금전 감각이 이 관계의 바닥입니다. 애정 표현보다 ‘오늘 뭐 먹었는지’를 아는 쪽이 오래 갑니다.",
+    "부모":"부모와 자식 사이는 고칠 수 없는 자리라, 기대를 낮추는 대신 <b>연락의 규칙</b>을 정하는 게 효과적입니다.",
+    "형제·자매":"어릴 때의 서열이 어른이 돼서도 남습니다. 돈과 부모 일은 <b>역할을 문서로</b> 나누면 다툼이 줄어듭니다.",
+    "지인":"가까운 지인일수록 거리 조절이 핵심입니다. 같이 일을 벌일 때는 반드시 역할을 나눠 두세요."
+  };
+  return '<p><strong>'+esc(hmName(hc,i))+' ('+esc(rel)+')</strong> — '+esc(josa(otherName,"과","와"))+" "+(worst?worst.score+"점":"무난")+"으로 읽혔습니다. "+(map[rel]||map["지인"])+'</p>';
+}
+
+function hmRelHTML(hc){
+  var h='';
+  for(var i=1;i<hc.ctxs.length;i++) h+=hmRelAdvice(hc,i);
+  if(!h) h='<p>두 사람의 관계 조언은 04장 본문에서 이어집니다.</p>';
+  var hasChild=hc.persons.some(function(p){ return p.rel==="자녀"; });
+  if(hasChild){
+    h+='<p class="hint" style="margin-top:10px;text-align:left">아이가 포함된 궁합은 아이의 개인 길흉을 단정하지 않고, 부모·형제와의 기운 조화와 양육·소통법만 적었습니다.</p>';
+  }
+  return h;
+}
+
+function hmYearHTML(hc){
+  var best=hc.best, worst=hc.worst;
+  var h='<div class="t-box gold"><p class="t-k">2027년, 함께 움직이기 좋은 달</p>';
+  best.forEach(function(x){
+    h+='<p class="t-row"><span class="m">'+x.m+'월</span>'+hc.ctxs.map(function(c,i){
+      var s=monthLuckOf(c,2027)[x.m-1].score;
+      return esc(hmName(hc,i))+' '+s;
+    }).join(" · ")+" — 평균 <b>"+x.avg+"점</b>. 이 달에 <b>"+(hc.type==="family"?"가족 여행·큰 결정·모임":"여행·데이트·큰 결정")+"</b>을 잡으세요.<em>"+x.avg+"</em></p>";
+  });
+  h+='</div><div class="t-box warn"><p class="t-k">2027년, 함께 조심할 달</p>';
+  h+='<p class="t-row"><span class="m">'+worst.m+'월</span>평균 <b>'+worst.avg+"점</b>으로 가장 낮습니다. 이 달에는 <b>큰 지출·이사·계약·중대한 대화</b>를 미루고, 각자 회복에 쓰세요.<em>"+worst.avg+"</em></p></div>";
+  h+='<div class="deep" style="margin-top:12px"><h3>달마다 누가 흔들리는지</h3><p>';
+  var notes=[];
+  hc.ctxs.forEach(function(c,i){
+    var ms=monthLuckOf(c,2027);
+    var low=worstMonth(ms);
+    notes.push(esc(josa(hmName(hc,i),"은","는"))+" "+low.m+"월("+low.score+"점)이 가장 약합니다");
+  });
+  h+=notes.join(", ")+". 같은 달에 겹치면 그 달은 <b>서로 기대를 낮추고</b> 각자 할 일만 하세요.</p></div>";
+  return h;
+}
+
+function hmColorHTML(hc){
+  var lacks={};
+  hc.ctxs.forEach(function(c){ lacks[c.lackEl]=(lacks[c.lackEl]||0)+1; });
+  var order=Object.keys(lacks).sort(function(a,b){ return lacks[b]-lacks[a]; });
+  var e1=ELEM[+order[0]];
+  var e2=order.length>1?ELEM[+order[1]]:null;
+  var h='<p>함께 채우면 좋은 기운은 <strong>'+e1.k+(e2?" · "+e2.k:"")+"</strong>입니다. "+
+    (hc.ctxs.length>1? "두 사람이 같이 부족한 쪽을 채우면, 같은 자리에서 서운해지는 일이 줄어듭니다.":"")+'</p>'+
+    '<div class="chips" style="margin:8px 0 10px">'+
+    '<span class="chip gold">'+e1.k+' 계열 — '+colorList(+order[0])+'</span>'+
+    (e2? '<span class="chip gold">'+e2.k+' 계열 — '+colorList(+order[1])+'</span>':'')+
+    '<span class="chip">방향 '+e1.dir+'</span></div>'+
+    '<p><strong>생활 처방.</strong> '+e1.boost+' — 이걸 <b>같이</b> 하면 관계가 편해집니다.</p>';
+  h+='<div class="deep" style="margin-top:12px"><h3>같이 하면 좋은 것 · 피할 것</h3>'+
+    '<p><strong>같이 하면 좋은 것.</strong> '+e1.boost+(e2?", "+e2.boost:"")+" — 거창한 것보다 <b>같이 반복하는 습관</b>이 관계를 잡아 줍니다.</p>"+
+    '<p><strong>피할 것.</strong> '+(hc.ctxs[0]?ELEM[hc.ctxs[0].topEls[0]].k:"")+" 기운이 센 사람끼리 같은 방식으로 밀어붙이는 일입니다. 한 사람이 말하면 한 사람은 듣는 순서를 정해 두세요.</p></div>";
+  return h;
+}
+
+var HM_BELIEF="“어린 아이의 앞날을 섣불리 단정 짓지 않기 위해 아기 단독 사주는 보지 않습니다. 대신 부모와 자녀, 형제는 서로 기운을 맞추며 함께 살아가는 관계이기에, 인원을 추가하셔도 추가 비용 없이 6,900원 그대로 함께 봐드립니다.”";
+
+function renderHarmonyReport(hc){
+  var names=hc.ctxs.map(function(c,i){ return hmName(hc,i); }).join(" · ");
+  var typeTxt=(hc.type==="family")?"가족·형제 궁합":"연인·부부 궁합";
+  var h='<div class="res-head"><p class="who">'+esc(names)+" 궁합 리포트</p>"+
+    '<p class="meta">'+typeTxt+" · "+hc.persons.length+"명 · 조화 "+hc.overall+"점</p></div>";
+
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">01</span><div><h2>각자 기질 · 오행 비교</h2><p>누가 어떤 결로 세상과 만나는가</p></div></div>'+hmPeopleHTML(hc)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">02</span><div><h2>조화 점수 · 합·충·원진</h2><p>'+hc.pairs.length+'쌍의 점수와 관계선</p></div></div>'+hmScoreHTML(hc)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">03</span><div><h2>부딪히지 않는 소통법 · 역할 분담</h2><p>누가 무엇을 맡으면 편한가</p></div></div>'+hmRolesHTML(hc)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">04</span><div><h2>관계별 조언</h2><p>연인 · 부모 · 자녀 · 형제에 맞춘 말투와 거리</p></div></div>'+hmRelHTML(hc)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">05</span><div><h2>2027년 함께하는 달</h2><p>같이 움직일 달 · 조심할 달</p></div></div>'+hmYearHTML(hc)+'</section>';
+  h+='<section class="sec card"><div class="sec-head"><span class="sec-no">06</span><div><h2>개운 컬러 · 생활 처방</h2><p>함께 채우면 좋은 기운</p></div></div>'+hmColorHTML(hc)+'</section>';
+  if(hc.type==="family" || hc.persons.some(function(p){ return p.rel==="자녀"; })){
+    h+='<div class="card belief"><span class="b-k">사주당이 지키는 선</span><p>'+HM_BELIEF+'</p></div>';
+  }
+  h+='<p class="disclaimer">사주는 전통 해석으로, 재미와 참고를 위한 것입니다. 의학·법률·투자 판단의 근거가 아닙니다.</p>';
+  return h;
+}
+
+/* ── 개인 사주 2027 타이밍 보강 ─────────────────── */
+function y2027Guide(ctx){
+  var ms=monthLuckOf(ctx,2027);
+  function pick(test,n){
+    var a=ms.filter(test).sort(function(x,y){ return y.score-x.score; });
+    return a.slice(0,n).sort(function(x,y){ return x.m-y.m; });
+  }
+  function grp(x){ return [TG_GROUP[x.stTG], TG_GROUP[x.brTG]]; }
+  var money=pick(function(x){ var g=grp(x); return g[0]==="재성"||g[1]==="재성"||g[0]==="식상"||g[1]==="식상"; },2);
+  var move=pick(function(x){ var g=grp(x); return g[0]==="관성"||g[1]==="관성"; },2);
+  var top2=ms.slice().sort(function(a,b){ return b.score-a.score; }).slice(0,2).sort(function(a,b){ return a.m-b.m; });
+  if(money.length<2){ top2.forEach(function(x){ if(money.length<2 && money.indexOf(x)<0) money.push(x); }); }
+  if(move.length<2){ top2.forEach(function(x){ if(move.length<2 && move.indexOf(x)<0) move.push(x); }); }
+  return {ms:ms, money:money, move:move, top2:top2, low:worstMonth(ms)};
+}
+
+/* ════════════════════════════════════════════════════════════════
    16. UI
    ════════════════════════════════════════════════════════════════ */
 var state={ name:"", gender:"여성", y:null, m:null, d:null, hour:null, tzFix:false };
 var lastCtx=null;
+var lastHarmony=null;
+var lastView="personal";
 
 function $(id){ return document.getElementById(id); }
 
@@ -3087,6 +3864,7 @@ function toast(msg){
 function showScreen(which){
   $("screen-input").hidden=(which!=="input");
   $("screen-teaser").hidden=(which!=="teaser");
+  var th=$("screen-teaser-harmony"); if(th) th.hidden=(which!=="teaserHarmony");
   $("screen-pay").hidden=(which!=="pay");
   $("screen-result").hidden=(which!=="result");
   var ad=$("screen-admin"); if(ad) ad.hidden=(which!=="admin");
@@ -3094,7 +3872,7 @@ function showScreen(which){
   var dm=$("direct-modal"); if(dm) dm.hidden=true;
   document.body.classList.remove("viewing-direct");
   document.body.classList.toggle("viewing-result", which==="result");
-  document.body.classList.toggle("viewing-teaser", which==="teaser");
+  document.body.classList.toggle("viewing-teaser", which==="teaser"||which==="teaserHarmony");
   document.body.classList.toggle("viewing-pay", which==="pay");
   document.body.classList.toggle("viewing-admin", which==="admin");
 }
@@ -3301,7 +4079,110 @@ function parseAccessCode(input){
     gender:(pay.charAt(17)==="1"?"남성":"여성"),
     hourBranch:(hi===0?null:hi-1), tzFix:(pay.charAt(22)==="1")};
 }
-function codeMatches(input){ return parseAccessCode(input).ok; }
+function codeMatches(input){ return parseAnyCode(input).ok; }
+
+/* ── 궁합 전용 코드 — 34자리 ─────────────────────────────
+   정보 133비트(종류 1 + 인원 2 + 사람 26×5) + 서명 35비트 + 패딩 2비트 = 170비트 = 34자리
+   사람 26비트: 생년월일(1900-01-01부터 일수, 17) · 성별(1) · 시간(4) · 표준시(1) · 관계(3)
+   기존 12자리 개인 코드는 그대로 개인 사주로 열린다(길이로 구분).
+   ──────────────────────────────────────────────────────── */
+var HCODE_LEN=34;
+var HCODE_ERR="유효하지 않은 궁합 열람 코드입니다. 34자리 코드를 다시 확인해 주세요.";
+function normalizeCodeAny(v){
+  var s=(v==null?"":String(v)).toUpperCase().replace(/[^A-Z0-9]/g,"");
+  return s.length>CODE_LEN ? s.slice(0,HCODE_LEN) : s;
+}
+function dayNum(y,m,d){ return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,1))/86400000); }
+function dayFromNum(n){ var dt=new Date(Date.UTC(1900,0,1)+n*86400000); return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()}; }
+function hrelIndex(r){ var i=HREL.indexOf(r); return i<0?1:i; }
+function hPersonBits(p){
+  return padBits(dayNum(p.y,p.m,p.d),17)+(p.gender==="남성"?"1":"0")+
+    padBits(hourIndex(p.hour),4)+(p.tzFix?"1":"0")+padBits(hrelIndex(p.rel),3);
+}
+function makeHarmonyCode(o){
+  var ps=o.persons||[];
+  var cnt=Math.max(2,Math.min(5,ps.length));
+  var pay=(o.type==="family"?"1":"0")+padBits(cnt-2,2);
+  for(var i=0;i<5;i++) pay += (i<cnt) ? hPersonBits(ps[i]) : padBits(0,26);
+  var bytes=sha256Bytes(utf8Bytes("SDH1|"+pay+"|"+codeSalt()));
+  var sig="";
+  for(var k=0;k<35;k++) sig += ((bytes[Math.floor(k/8)]>>(7-(k%8)))&1)?"1":"0";
+  return bitsToCode(pay+sig+"00");
+}
+function formatHarmonyCode(code){ return groupCode(normalizeCodeAny(code)); }
+function parseHarmonyCode(input){
+  var c=normalizeCodeAny(input);
+  var bad={ok:false, kind:""};
+  if(c.length!==HCODE_LEN) return bad;
+  var bits=codeToBits(c);
+  if(!bits) return bad;
+  var pay=bits.slice(0,133), sig=bits.slice(133,168);
+  var bytes=sha256Bytes(utf8Bytes("SDH1|"+pay+"|"+codeSalt()));
+  var want="";
+  for(var k=0;k<35;k++) want += ((bytes[Math.floor(k/8)]>>(7-(k%8)))&1)?"1":"0";
+  if(want!==sig) return bad;
+  var type=(pay.charAt(0)==="1")?"family":"couple";
+  var cnt=bitsToInt(pay.slice(1,3))+2;
+  if(cnt<2 || cnt>5) return bad;
+  if(type==="couple" && cnt!==2) return bad;
+  var persons=[];
+  for(var i=0;i<cnt;i++){
+    var b=pay.slice(3+i*26, 3+(i+1)*26);
+    var dt=dayFromNum(bitsToInt(b.slice(0,17)));
+    var hi=bitsToInt(b.slice(18,22));
+    if(!(dt.y>=CODE_YEAR_FIRST && dt.y<=CODE_YEAR_LAST)) return bad;
+    if(!(hi>=0 && hi<=12)) return bad;
+    persons.push({
+      name:"", gender:(b.charAt(17)==="1"?"남성":"여성"),
+      y:dt.y, m:dt.m, d:dt.d,
+      hour:(hi===0?null:hi-1), tzFix:(b.charAt(22)==="1"),
+      rel:(HREL[bitsToInt(b.slice(23,26))]||"지인")
+    });
+  }
+  persons[0].rel="나";
+  return {ok:true, kind:"harmony", type:type, persons:persons, count:cnt, code:c, pretty:formatHarmonyCode(c)};
+}
+/* 12자리 = 개인, 34자리 = 궁합 */
+function parseAnyCode(input){
+  var s=normalizeCodeAny(input);
+  if(s.length===CODE_LEN){
+    var r=parseAccessCode(s);
+    if(r.ok) r.kind="personal";
+    return r;
+  }
+  if(s.length===HCODE_LEN) return parseHarmonyCode(s);
+  return {ok:false, kind:""};
+}
+function codeErrFor(el){
+  var v=el && el.value!=null ? el.value : "";
+  return normalizeCodeAny(v).length>CODE_LEN ? HCODE_ERR : CODE_ERR;
+}
+function harmonyLink(code, persons){
+  var base=siteURL()+"?code="+formatHarmonyCode(code);
+  var names=(persons||[]).map(function(p){ return String(p.name||"").trim(); });
+  var has=names.some(function(n){ return !!n; });
+  return has ? base+"&n="+encodeURIComponent(names.join("|")) : base;
+}
+function namesFromURL(){
+  try{
+    var m=/[?&]n=([^&#]*)/i.exec(String(location.search||""));
+    if(!m) return null;
+    var v=decodeURIComponent(m[1].replace(/\+/g," "));
+    return v.split("|").map(function(s){ return String(s||"").replace(/\|/g,"").slice(0,16); });
+  }catch(e){ return null; }
+}
+var HCACHE_KEY="sajoodang::harmony::v1::";
+function saveHarmonyCache(code, o){
+  try{ window.localStorage.setItem(HCACHE_KEY+code, JSON.stringify(o)); }catch(e){}
+}
+function loadHarmonyCache(code){
+  try{
+    var raw=window.localStorage.getItem(HCACHE_KEY+code);
+    if(!raw) return null;
+    var o=JSON.parse(raw);
+    return (o && o.persons) ? o : null;
+  }catch(e){ return null; }
+}
 function siteURL(){
   var live="https://sj89mnr7hc-cyber.github.io/sajoodang/";
   try{
@@ -3322,21 +4203,27 @@ function codeParamFromURL(){
   if(!m) return "";
   var v=m[1];
   try{ v=decodeURIComponent(v.replace(/\+/g," ")); }catch(e){}
-  return normalizeCodeInput(v);
+  return normalizeCodeAny(v);
 }
-function customerMessage(name,code){
+function customerMessage(name, code, kind, o){
   var nm=String(name==null?"":name).trim();
-  return (nm||"고객")+" 님, 안녕하세요. 사주당입니다.\n\n"+
-    "4,900원 입금 확인했습니다. 감사합니다!\n\n"+
-    "· 전용 리포트 링크: "+codeLink(code)+"\n"+
-    "  (링크를 누르면 바로 리포트가 열립니다)\n\n"+
-    "· 링크가 안 열리면 코드 직접 입력: "+formatAccessCode(code);
+  var isH=(kind==="harmony");
+  var link=(isH && o && o.link) ? o.link : codeLink(code);
+  var lines=[(nm||"고객")+" 님, 안녕하세요. 사주당입니다.","",
+    won(isH?PRODUCTS.harmony.price:PRODUCTS.personal.price)+" 입금 확인했습니다. 감사합니다!","",
+    "· 전용 리포트 링크: "+link,
+    "  (링크를 누르면 바로 리포트가 열립니다)"];
+  if(isH && o && o.type==="family"){
+    lines.push("","· 가족 궁합은 인원을 추가해도 추가금 없이 "+won(PRODUCTS.harmony.price)+" 그대로입니다.");
+  }
+  return lines.join("\n");
 }
 
 /* ── 관리자 잠금 · 발급기 ─────────────────── */
 var ADMIN_PIN_HASH="298242a3e2990639c1a3a424c97e7545db01b059dfcfecabde520bbea611951c";
 var ADMIN_TRIES=5, ADMIN_WAIT=30000;
-var admin={open:false,fails:0,until:0,current:null,history:[],gender:"여성"};
+var admin={open:false,fails:0,until:0,current:null,history:[],gender:"여성",
+  product:"personal", htype:"couple", hpersons:[]};
 function adminPinOk(pin){
   return sha256Hex("sajoodang::admin::v1|"+String(pin==null?"":pin).replace(/\D/g,""))===ADMIN_PIN_HASH;
 }
@@ -3666,21 +4553,96 @@ function adminPasteApply(announce){
   return rep;
 }
 
+/* ── 궁합 정보 여러 사람 붙여넣기 ─────────────────
+   '1. 2. 3.' 번호나 빈 줄로 사람을 나눠 각각 읽는다. */
+function splitPersonBlocks(text){
+  var t=pasteNorm(text).trim();
+  if(!t) return [];
+  var parts=t.split(/(?:^|\n)\s*(?:\d{1,2}\s*[.)]\s*|[①-⑤]\s*)/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if(parts.length>=2) return parts;
+  var byBlank=t.split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if(byBlank.length>=2) return byBlank;
+  return [t];
+}
+function adminHPasteApply(){
+  var ta=$("admin-hpaste"); if(!ta) return;
+  var blocks=splitPersonBlocks(ta.value);
+  if(!blocks.length){ adminMsg("admin-hissue-msg","붙여넣은 정보를 읽지 못했어요 — 직접 넣어 주세요."); return; }
+  if(blocks.length>2 && admin.htype==="couple") adminSetHType("family");
+  var n=Math.min(5, Math.max(2, blocks.length));
+  while(admin.hpersons.length<n) admin.hpersons.push(ahNew(admin.hpersons.length));
+  var filled=0, need=[];
+  blocks.slice(0,5).forEach(function(b,i){
+    var r=parseSajuPaste(b);
+    var p=admin.hpersons[i]||ahNew(i);
+    if(r.found.name && r.name) p.name=r.name;
+    if(r.gender) p.gender=r.gender;
+    if(r.y!==null && r.calendar!=="음력") p.birth=String(r.y)+pad2(r.m)+pad2(r.d);
+    if(r.hour===null) p.hour="unknown";
+    else if(r.hour!==undefined) p.hour=String(r.hour);
+    if(r.tzFix===true) p.tzFix=true;
+    admin.hpersons[i]=p;
+    if(r.y!==null) filled++; else need.push((i+1)+"번째 생년월일 못 읽음");
+  });
+  adminHRender();
+  admin.current=null;
+  var res=$("admin-result"); if(res) res.hidden=true;
+  if(need.length) adminMsg("admin-hissue-msg", need.join(" · "));
+  else adminMsg("admin-hissue-msg","");
+  toast(filled? ("궁합 정보 "+filled+"명을 채웠어요 · 확인 후 발급하세요") : "읽을 수 있는 생년월일이 없어요");
+}
+
 function fillPayScreen(){
   applyContactOptions();
-  var nm=(lastCtx && lastCtx.name) ? lastCtx.name : (state.name||"");
+  var p=productInfo();
+  var isH=(product==="harmony");
+  var nm=(isH && lastHarmony && lastHarmony.persons[0])
+    ? (lastHarmony.persons[0].name||"")
+    : ((lastCtx && lastCtx.name) ? lastCtx.name : (state.name||""));
   var el=$("pay-name"); if(el) el.textContent=nm;
+
+  /* 상품 · 금액 */
+  var pn=$("pay-product-name");
+  if(pn){
+    pn.innerHTML=esc(p.title)+"<small id=\"pay-product-sub\">"+
+      (isH
+        ? (lastHarmony ? (lastHarmony.type==="family"?"가족·형제 궁합 · ":"연인·부부 궁합 · ")+lastHarmony.persons.length+"명 · 6장":"6장 · 조화·소통법·2027 함께하는 달")
+        : "총 6장 · 명식 · 신살 · 대운 · 2027 신년운세")+"</small>";
+  }
+  var badge=$("pay-badge"); if(badge) badge.textContent="오픈 특가 · 약 "+productDiscount(p)+"% 할인";
+  var was=$("pay-was"); if(was) was.textContent="정가 "+won(p.list);
+  var price=$("pay-price"); if(price) price.innerHTML=comma(p.price)+"<span>원</span>";
+  var lead=$("pay-amount-lead"); if(lead) lead.textContent=won(p.price);
+  var ga=$("pay-guide-amt"); if(ga) ga.textContent=won(p.price);
+  var nt=$("pay-notice-text");
+  if(nt){
+    nt.innerHTML=won(p.price)+" 송금 후 아래 버튼으로 들어가 "+
+      (isH
+        ? "<b>이름(입금자명) · 궁합 종류 · 두 사람(가족은 전원)의 성별·생년월일·태어난 시간</b>을 보내주시면 전용 궁합 리포트 링크를 바로 보내드립니다."
+        : "<b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.");
+  }
+  var hn=$("pay-hnote");
+  if(hn){
+    if(isH && lastHarmony && lastHarmony.type==="family"){
+      hn.hidden=false;
+      hn.innerHTML="가족 궁합은 인원을 3~5명으로 늘려도 <b>추가금 없이 "+won(p.price)+"</b>입니다. 아기 단독 사주는 보지 않고, 부모·형제와의 조화만 봅니다.";
+    } else { hn.hidden=true; hn.textContent=""; }
+  }
+  var rn=$("result-pay-note");
+  if(rn){
+    rn.innerHTML="<b>오픈 특가 "+won(p.price)+" "+(isH?"궁합":"")+"리포트</b> <s>정가 "+won(p.list)+"</s> — 토스뱅크 "+PAY.account+" (예금주 "+PAY.holder+")으로 입금하는 계좌이체 상품입니다. 입금 확인 후 보내드리는 전용 리포트 링크로 바로 열립니다.";
+  }
+
+  var label=isH ? "📋 우리 궁합 정보 복사하기" : COPY_LABELS["btn-copy-saju"];
   var sj=$("btn-copy-saju");
-  if(sj){ clearTimeout(sj._t); sj._label=""; sj.textContent=COPY_LABELS["btn-copy-saju"]; sj.classList.remove("copied"); }
+  if(sj){ clearTimeout(sj._t); sj._label=""; sj.textContent=label; sj.classList.remove("copied"); }
   Object.keys(COPY_LABELS).forEach(function(id){
+    if(id==="btn-copy-saju") return;
     var b=$(id); if(!b) return;
     clearTimeout(b._t);
     b.textContent=COPY_LABELS[id];
     b.classList.remove("copied");
   });
-  var ci=$("code-input");
-  if(ci){ ci.value=""; ci.classList.remove("invalid"); }
-  codeMsg("");
 }
 
 function copyText(text, done){
@@ -3716,6 +4678,18 @@ function hourLabelForCopy(){
   return "시간 "+(state.hour+1)+"번째 구간";
 }
 function sajuInfoText(){
+  if(product==="harmony" && lastHarmony){
+    var hp=lastHarmony.persons;
+    var lines=["[사주당 궁합 입금 확인 요청]",
+      "상품: 궁합 사주 ("+won(PRODUCTS.harmony.price)+") · "+(lastHarmony.type==="family"?"가족·형제":"연인·부부")+" · "+hp.length+"명"];
+    hp.forEach(function(p,i){
+      lines.push((i+1)+". "+(i===0?"나":(p.rel||""))+" / 이름(입금자명): "+(String(p.name||"").trim()||"미입력"));
+      lines.push("   성별: "+p.gender+" / 생년월일(양력): "+(p.y&&p.m&&p.d ? p.y+"-"+pad2(p.m)+"-"+pad2(p.d) : "미입력")+
+        " / 태어난 시간: "+(p.hour===null||p.hour===undefined?"시간 모름":HOURS[p.hour].label));
+      if(p.tzFix) lines.push("   표준시 보정(-30분): 적용");
+    });
+    return lines.join("\n");
+  }
   var nm=String(state.name||"").trim()||"미입력";
   var birth=(state.y&&state.m&&state.d)
     ? state.y+"-"+pad2(state.m)+"-"+pad2(state.d) : "미입력";
@@ -3747,12 +4721,82 @@ function copyAccount(text, btn, msg){
   });
 }
 
+function setResultNote(kind){
+  var rn=$("result-pay-note"); if(!rn) return;
+  var p=PRODUCTS[kind]||PRODUCTS.personal;
+  rn.innerHTML="<b>오픈 특가 "+won(p.price)+" "+(kind==="harmony"?"궁합":"")+"리포트</b> <s>정가 "+won(p.list)+"</s> — 토스뱅크 "+PAY.account+" (예금주 "+PAY.holder+")으로 입금하는 계좌이체 상품입니다. 입금 확인 후 보내드리는 전용 리포트 링크로 바로 열립니다.";
+}
 function openReport(){
   if(!lastCtx){ showScreen("input"); return; }
+  product="personal";
+  lastHarmony=null;
+  var cards=document.querySelectorAll(".prod-card");
+  for(var i=0;i<cards.length;i++) cards[i].setAttribute("aria-pressed", String(cards[i].getAttribute("data-product")==="personal"));
+  var was=$("pill-was"), now=$("pill-now");
+  if(was) was.textContent=won(PRODUCTS.personal.list);
+  if(now) now.textContent="오픈 특가 "+won(PRODUCTS.personal.price);
   $("result-body").innerHTML=renderReport(lastCtx);
+  setResultNote("personal");
+  lastView="personal";
   showScreen("result");
   window.scrollTo({top:0,behavior:"smooth"});
   setTimeout(animateBars,60);
+}
+
+/* ── 코드로 열기 (개인 12자리 / 궁합 34자리) ─────────── */
+function openAnyReport(cp, names){
+  if(cp.kind==="harmony") return openHarmonyByCode(cp, names);
+  return openCodeReport(cp, nameForCode(cp));
+}
+function openHarmonyByCode(cp, names){
+  var cached=loadHarmonyCache(cp.code);
+  if(!names && cached && cached.persons) names=cached.persons.map(function(p){ return p.name||""; });
+  var persons=cp.persons.map(function(p,i){
+    return {name:(names&&names[i])||"", gender:p.gender, y:p.y, m:p.m, d:p.d,
+            hour:p.hour, tzFix:p.tzFix, rel:p.rel};
+  });
+  var hc=harmonyAnalyze(cp.type, persons);
+  lastHarmony=hc;
+  lastCtx=hc.ctxs[0];
+  product="harmony";
+  var cards=document.querySelectorAll(".prod-card");
+  for(var i=0;i<cards.length;i++) cards[i].setAttribute("aria-pressed", String(cards[i].getAttribute("data-product")==="harmony"));
+  var was=$("pill-was"), now=$("pill-now");
+  if(was) was.textContent=won(PRODUCTS.harmony.list);
+  if(now) now.textContent="오픈 특가 "+won(PRODUCTS.harmony.price);
+  $("result-body").innerHTML=renderHarmonyReport(hc);
+  setResultNote("harmony");
+  lastView="harmony";
+  showScreen("result");
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(animateBars,60);
+  return hc;
+}
+function harmonySummaryText(hc){
+  var lines=["[사주당] "+hc.ctxs.map(function(c,i){ return hmName(hc,i); }).join(" · ")+" 궁합 리포트"];
+  lines.push((hc.type==="family"?"가족·형제":"연인·부부")+" 궁합 · "+hc.persons.length+"명 · 조화 "+hc.overall+"점 ("+hmScoreLabel(hc.overall)+")");
+  lines.push("");
+  hc.ctxs.forEach(function(c,i){
+    lines.push("■ "+hmName(hc,i)+" ("+(hc.persons[i].rel||"")+")");
+    lines.push("일주 "+STEMS[c.dayStem]+BRANCHES[c.dayBranch]+"("+STEM_H[c.dayStem]+BRANCH_H[c.dayBranch]+") · "+dmOf(c).title+" · "+c.strength);
+    lines.push("기운 "+ELEM[c.topEls[0]].k+" "+c.counts[c.topEls[0]]+" · 부족 "+ELEM[c.lackEl].k);
+    lines.push("");
+  });
+  lines.push("■ 조화 점수");
+  hc.pairs.forEach(function(p){
+    lines.push(hmName(hc,p.i)+" ↔ "+hmName(hc,p.j)+": "+p.score+"점"+(p.kinds.length?" ("+p.kinds.join("·")+")":""));
+  });
+  lines.push("전체 평균: "+hc.overall+"점");
+  lines.push("");
+  lines.push("■ 2027 함께하는 달");
+  lines.push("좋은 달: "+hc.best.map(function(x){ return x.m+"월 "+x.avg; }).join(", "));
+  lines.push("조심할 달: "+hc.worst.m+"월 "+hc.worst.avg);
+  lines.push("");
+  lines.push("■ 개운");
+  lines.push("같이 채울 기운: "+ELEM[hc.ctxs[0].lackEl].k+" 계열 · "+ELEM[hc.ctxs[0].lackEl].boost);
+  lines.push("");
+  lines.push("※ 전통 만세력 해석 · 재미와 참고용");
+  return lines.join("\n");
 }
 
 /* ── 결제 화면: 전용 열람 코드 확인 ─────────────── */
@@ -3766,15 +4810,15 @@ function codeMsg(text){
 function codeFail(){
   var el=$("code-input");
   if(el){ el.classList.add("invalid"); try{ el.focus(); el.select(); }catch(e){} }
-  codeMsg(CODE_ERR);
+  codeMsg(codeErrFor(el));
 }
 
 /* 코드 입력칸 — 영숫자만 남겨 4자리씩 하이픈으로 묶고 커서 위치를 지킨다 */
 function codeInputSync(el, msgId){
-  var raw=normalizeCodeInput(el.value);
+  var raw=normalizeCodeAny(el.value);
   var caret=raw.length;
   try{
-    if(el.selectionStart!=null) caret=normalizeCodeInput(el.value.slice(0,el.selectionStart)).length;
+    if(el.selectionStart!=null) caret=normalizeCodeAny(el.value.slice(0,el.selectionStart)).length;
   }catch(e){}
   var pretty=groupCode(raw);
   if(el.value!==pretty) el.value=pretty;
@@ -3789,7 +4833,7 @@ function codeInputSync(el, msgId){
 function codeInputPaste(e, el, msgId){
   var d=e.clipboardData||window.clipboardData;
   if(!d) return;
-  var v=normalizeCodeInput(d.getData("text"));
+  var v=normalizeCodeAny(d.getData("text"));
   if(!v) return;
   e.preventDefault();
   el.value=groupCode(v);
@@ -3835,14 +4879,14 @@ function openCodeReport(p, name){
 }
 function tryOpenWithCode(){
   var el=$("code-input");
-  var p=parseAccessCode(el?el.value:"");
+  var p=parseAnyCode(el?el.value:"");
   if(!p.ok){ codeFail(); return; }
   var btn=$("btn-code-open");
   if(btn) btn.disabled=true;
   try{
     codeMsg("");
-    openCodeReport(p, nameForCode(p));
-    toast("코드 확인 · 리포트를 열었어요");
+    openAnyReport(p);
+    toast(p.kind==="harmony" ? "코드 확인 · 궁합 리포트를 열었어요" : "코드 확인 · 리포트를 열었어요");
   }catch(err){
     console.error(err);
     codeMsg("리포트를 만드는 중 문제가 생겼습니다: "+err.message);
@@ -3882,6 +4926,11 @@ function saveLastInput(o){
   try{ window.localStorage.setItem(DIRECT_STORE_KEY, JSON.stringify(o)); }catch(e){}
 }
 
+function linkError(msg){
+  var el=$("link-error");
+  if(!el){ toast(msg); return; }
+  if(msg){ el.textContent=msg; el.hidden=false; } else { el.hidden=true; el.textContent=""; }
+}
 function setMsg(id, text){
   var e=$(id); if(!e) return;
   if(text){ e.textContent=text; e.hidden=false; }
@@ -3908,20 +4957,20 @@ function closeDirect(){
 function directCodeFail(){
   var el=$("direct-code");
   if(el){ el.classList.add("invalid"); try{ el.focus(); el.select(); }catch(e){} }
-  setMsg("direct-code-msg", CODE_ERR);
+  setMsg("direct-code-msg", codeErrFor(el));
 }
 function directOpenReport(){
   directClearMsgs();
   var el=$("direct-code");
   if(el) el.classList.remove("invalid");
-  var p=parseAccessCode(el?el.value:"");
+  var p=parseAnyCode(el?el.value:"");
   if(!p.ok){ directCodeFail(); return; }
   var btn=$("btn-direct-submit");
   if(btn) btn.disabled=true;
   try{
-    openCodeReport(p, nameForCode(p));
+    openAnyReport(p);
     closeDirect();
-    toast("코드 확인 · 리포트를 열었어요");
+    toast(p.kind==="harmony" ? "코드 확인 · 궁합 리포트를 열었어요" : "코드 확인 · 리포트를 열었어요");
   }catch(err){
     console.error(err);
     setMsg("direct-code-msg","리포트를 만드는 중 문제가 생겼습니다: "+err.message);
@@ -3951,6 +5000,7 @@ function adminUnlock(){
     $("admin-pin").value="";
     $("admin-pin").classList.remove("invalid");
     adminMsg("admin-msg","");
+    if(admin.product==="harmony") adminHRender();
     toast("발급기를 열었어요");
     setTimeout(function(){ focusIfIdle("admin-name"); },120);
   } else {
@@ -3984,12 +5034,21 @@ function adminHour(){
 }
 function adminSetGender(g){
   admin.gender=(g==="남성"?"남성":"여성");
-  var btns=document.querySelectorAll("#admin-body .seg-btn");
+  var btns=document.querySelectorAll("#admin-body .seg-btn[data-agender]");
   for(var i=0;i<btns.length;i++){
     btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-agender")===admin.gender));
   }
 }
 function adminWhoText(c){
+  if(c && c.kind==="harmony"){
+    var head='<b>궁합 사주 · '+(c.type==="family"?"가족·형제":"연인·부부")+" · "+c.persons.length+"명</b>";
+    var rows=c.persons.map(function(p,i){
+      return (i+1)+". "+esc(p.name||"이름 없음")+" · "+p.gender+" · 양력 "+p.y+"."+pad2(p.m)+"."+pad2(p.d)+
+        " · "+(p.hour===null||p.hour===undefined?"시간 모름":HOURS[p.hour].label.split(" · ")[0])+
+        (i===0?"" : " · "+esc(p.rel||""));
+    }).join("<br>");
+    return head+"<br>"+rows;
+  }
   var parts=[];
   if(c.name) parts.push(c.name+" 님");
   parts.push(c.gender);
@@ -3998,8 +5057,116 @@ function adminWhoText(c){
   if(c.tzFix) parts.push("표준시 -30분");
   return parts.join(" · ");
 }
+
+/* ── 발급기 · 상품/궁합 ────────────────────── */
+function ahNew(i){
+  return {name:"", gender:"여성", birth:"", hour:"unknown", tzFix:false,
+          rel:(i===0?"나":(admin.htype==="couple"?"연인·배우자":"자녀"))};
+}
+function adminSetProduct(k){
+  admin.product=(k==="harmony")?"harmony":"personal";
+  var btns=document.querySelectorAll(".aprod-btn");
+  for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-aprod")===admin.product));
+  var pf=$("admin-personal-fields"), hf=$("admin-harmony-fields");
+  if(pf) pf.hidden=(admin.product!=="personal");
+  if(hf) hf.hidden=(admin.product!=="harmony");
+  var hint=$("admin-product-hint");
+  if(hint) hint.textContent=(admin.product==="harmony")
+    ? "궁합은 2~5명 정보로 발급하고, 안내 문구 금액은 6,900원입니다."
+    : "받은 정보 한 사람 → 개인 사주 리포트 링크";
+  if(admin.product==="harmony") adminHRender();
+  admin.current=null;
+  var res=$("admin-result"); if(res) res.hidden=true;
+  adminMsg("admin-issue-msg",""); adminMsg("admin-hissue-msg","");
+}
+function adminSetHType(t){
+  admin.htype=(t==="family")?"family":"couple";
+  var btns=document.querySelectorAll(".ahtype-btn");
+  for(var i=0;i<btns.length;i++) btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-ahtype")===admin.htype));
+  if(admin.htype==="couple" && admin.hpersons.length>2) admin.hpersons=admin.hpersons.slice(0,2);
+  var hint=$("admin-htype-hint");
+  if(hint) hint.textContent=(admin.htype==="family")
+    ? "가족·형제는 2~5명까지 발급합니다. 인원이 늘어도 금액은 6,900원 그대로입니다."
+    : "연인·부부는 두 사람 고정입니다.";
+  adminHRender();
+  admin.current=null;
+  var res=$("admin-result"); if(res) res.hidden=true;
+}
+function adminHRender(){
+  var box=$("admin-hpersons"); if(!box) return;
+  if(!admin.hpersons.length) admin.hpersons=[ahNew(0),ahNew(1)];
+  if(admin.hpersons.length<2) admin.hpersons.push(ahNew(admin.hpersons.length));
+  var n=(admin.htype==="couple")?2:admin.hpersons.length;
+  var html="";
+  for(var i=0;i<n;i++){
+    var p=admin.hpersons[i];
+    if(i>=1){ p.rel=(admin.htype==="couple"?"연인·배우자":(p.rel&&p.rel!=="나"?p.rel:"자녀")); }
+    var relSel="";
+    if(i>=1){
+      var opts=(admin.htype==="couple")?["연인·배우자"]:HREL.filter(function(r){ return r!=="나"; });
+      relSel='<div class="field"><label for="ah-rel-'+i+'">관계</label><select id="ah-rel-'+i+'" data-ahi="'+i+'" data-ahrel="1">'+
+        opts.map(function(r){ return '<option value="'+r+'"'+(p.rel===r?' selected':'')+'>'+r+'</option>'; }).join("")+'</select></div>';
+    }
+    html+='<div class="hperson" id="ahperson-'+i+'"><div class="hp-head"><span class="hp-no">'+(i+1)+"번째 사람 · "+(i===0?"나":esc(p.rel||""))+'</span>'+
+      (i>=2?'<button type="button" class="hp-del" data-ahdel="'+i+'">삭제</button>':'')+'</div>'+
+      '<div class="field"><label for="ah-name-'+i+'">이름 <span class="opt">선택</span></label>'+
+      '<input id="ah-name-'+i+'" type="text" maxlength="16" data-ahi="'+i+'" data-ahname="1" value="'+esc(p.name||"")+'" placeholder="예: 홍길동"></div>'+
+      '<div class="field"><span class="label">성별</span><div class="seg" role="group" aria-label="성별">'+
+      '<button type="button" class="seg-btn" data-ahgender="여성" data-ahi="'+i+'" aria-pressed="'+(p.gender!=="남성")+'">여성</button>'+
+      '<button type="button" class="seg-btn" data-ahgender="남성" data-ahi="'+i+'" aria-pressed="'+(p.gender==="남성")+'">남성</button></div></div>'+
+      '<div class="field"><label for="ah-birth-'+i+'">생년월일 <span class="opt">양력 8자리</span></label>'+
+      '<input id="ah-birth-'+i+'" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" data-ahi="'+i+'" data-ahbirth="1" value="'+esc(p.birth||"")+'" placeholder="19940517"></div>'+
+      '<div class="field"><label for="ah-hour-'+i+'">태어난 시간</label><select id="ah-hour-'+i+'" data-ahi="'+i+'" data-ahhour="1">'+hpHourOptions(p.hour)+'</select></div>'+
+      relSel+'</div>';
+  }
+  box.innerHTML=html;
+  var add=$("btn-admin-hadd");
+  if(add) add.hidden=!(admin.htype==="family" && n<5);
+}
+function adminHCollect(){
+  var n=(admin.htype==="couple")?2:admin.hpersons.length;
+  var persons=[];
+  for(var i=0;i<n;i++){
+    var p=admin.hpersons[i]||ahNew(i);
+    var nm="";
+    if(String(p.name||"").trim()){
+      var pn=parseNameValue(p.name);
+      if(!pn.ok) return {ok:false, msg:(i+1)+"번째 사람의 이름을 확인해 주세요."};
+      nm=pn.name;
+    }
+    var bd=adminParseBirth(p.birth);
+    if(!bd.ok) return {ok:false, msg:(i+1)+"번째 사람 · "+bd.message};
+    persons.push({name:nm, gender:(p.gender==="남성"?"남성":"여성"), y:bd.y, m:bd.m, d:bd.d,
+      hour:(p.hour==="unknown"||p.hour===null||p.hour===undefined)?null:parseInt(p.hour,10),
+      tzFix:!!p.tzFix,
+      rel:(i===0?"나":(admin.htype==="couple"?"연인·배우자":(p.rel||"자녀")))});
+  }
+  return {ok:true, persons:persons, type:admin.htype};
+}
+function adminIssueHarmony(){
+  var r=adminHCollect();
+  if(!r.ok){ adminMsg("admin-hissue-msg", r.msg); return; }
+  var code=makeHarmonyCode({type:r.type, persons:r.persons});
+  var link=harmonyLink(code, r.persons);
+  saveHarmonyCache(code, {type:r.type, persons:r.persons});
+  admin.current={kind:"harmony", type:r.type, persons:r.persons, code:code,
+    pretty:formatHarmonyCode(code), linkFull:link, name:(r.persons[0].name||"")};
+  admin.current.msg=customerMessage(r.persons[0].name, code, "harmony", {persons:r.persons, type:r.type, link:link});
+  $("admin-code").textContent=admin.current.pretty;
+  if($("admin-link")) $("admin-link").textContent=link;
+  $("admin-who").innerHTML=adminWhoText(admin.current);
+  $("admin-result").hidden=false;
+  adminMsg("admin-hissue-msg","");
+  admin.history=admin.history.filter(function(h){ return h.key!==code; });
+  admin.history.unshift({key:code, who:stripTags(adminWhoText(admin.current)).replace(/<br>/g," · "), code:admin.current.pretty});
+  if(admin.history.length>10) admin.history.length=10;
+  renderAdminHistory();
+  toast("궁합 리포트 링크를 만들었어요");
+}
+
 function adminIssue(){
   if(!admin.open) return;
+  if(admin.product==="harmony"){ adminIssueHarmony(); return; }
   var nmRaw=String($("admin-name")?$("admin-name").value:"").trim();
   var nm="";
   if(nmRaw){
@@ -4011,13 +5178,15 @@ function adminIssue(){
   if(!bd.ok){ adminMsg("admin-issue-msg",bd.message); try{ $("admin-birth").focus(); }catch(e){} return; }
   var hour=adminHour(), gender=admin.gender, tzFix=!!($("admin-tz") && $("admin-tz").checked);
   var code=makeAccessCode({y:bd.y,m:bd.m,d:bd.d,gender:gender,hourBranch:hour,tzFix:tzFix});
-  admin.current={name:nm,y:bd.y,m:bd.m,d:bd.d,gender:gender,hour:hour,tzFix:tzFix,code:code};
+  admin.current={name:nm,y:bd.y,m:bd.m,d:bd.d,gender:gender,hour:hour,tzFix:tzFix,code:code,
+    pretty:formatAccessCode(code), linkFull:codeLink(code)};
+  admin.current.msg=customerMessage(nm, code);
   $("admin-name").value=nm;
   $("admin-birth").value=String(bd.y)+pad2(bd.m)+pad2(bd.d);
   $("admin-code").textContent=formatAccessCode(code);
   if($("admin-link")) $("admin-link").textContent=codeLink(code);
   var who=adminWhoText(admin.current);
-  $("admin-who").textContent=who;
+  $("admin-who").innerHTML=who;
   $("admin-result").hidden=false;
   adminMsg("admin-issue-msg","");
   var key=bd.y+pad2(bd.m)+pad2(bd.d)+"|"+gender+"|"+(hour===null?"x":hour)+"|"+(tzFix?1:0);
@@ -4029,14 +5198,17 @@ function adminIssue(){
 }
 function adminTest(){
   var cur=admin.current;
-  if(!cur){ adminMsg("admin-issue-msg","먼저 코드를 발급해 주세요."); return; }
-  openDirect();
-  var el=$("direct-code");
-  if(el){ el.value=formatAccessCode(cur.code); try{ el.focus(); }catch(e){} }
-  toast("코드를 채웠어요 · ‘코드 확인하고 리포트 열기’를 누르면 리포트가 열립니다");
+  if(!cur){ adminMsg(admin.product==="harmony"?"admin-hissue-msg":"admin-issue-msg","먼저 리포트 링크를 만들어 주세요."); return; }
+  var link=cur.linkFull||codeLink(cur.code);
+  try{
+    var w=window.open(link,"_blank");
+    if(!w) location.href=link;
+    toast("전용 리포트 링크를 새 창으로 열었어요");
+  }catch(e){ toast("팝업이 막혔어요 · ‘링크만 복사’로 확인해 주세요"); }
 }
 function adminBackToPay(){
-  if(lastCtx){ fillPayScreen(); showScreen("pay"); window.scrollTo({top:0,behavior:"smooth"}); }
+  if(lastView==="harmony" && lastHarmony){ fillPayScreen(); showScreen("pay"); window.scrollTo({top:0,behavior:"smooth"}); }
+  else if(lastCtx){ fillPayScreen(); showScreen("pay"); window.scrollTo({top:0,behavior:"smooth"}); }
   else { showScreen("input"); toast("결제 화면이 없어요 · 입력부터 진행해 주세요"); }
 }
 
@@ -4181,6 +5353,43 @@ function run(){
   }
 }
 
+/* 궁합 입력 → 무료 맛보기 */
+function runHarmony(){
+  var errEl=$("harmony-error");
+  if(errEl){ errEl.hidden=true; errEl.textContent=""; errEl.removeAttribute("role"); }
+  var boxes=document.querySelectorAll("#harmony-persons .field.invalid, #harmony-persons input.invalid");
+  for(var b=0;b<boxes.length;b++) boxes[b].classList.remove("invalid");
+  var r=harmonyCollect();
+  if(!r.ok){
+    if(errEl){ errEl.textContent=r.msg; errEl.hidden=false; errEl.setAttribute("role","alert"); }
+    var f=$(r.field==="name" ? ("hp-name-"+r.i) : ("hp-year-"+r.i));
+    if(f){ try{ f.focus(); }catch(e){} }
+    var box=$(r.field==="name" ? ("hp-field-name-"+r.i) : ("hp-field-date-"+r.i));
+    if(box) box.classList.add("invalid");
+    return;
+  }
+  try{
+    var hc=harmonyAnalyze(r.type, r.persons);
+    lastHarmony=hc;
+    lastCtx=hc.ctxs[0];
+    lastView="harmony";
+    product="harmony";
+    fillPayScreen();
+    fillHarmonyTeaser(hc);
+    showScreen("teaserHarmony");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){
+    console.error(err);
+    if(errEl){ errEl.textContent="계산 중 문제가 생겼습니다: "+err.message; errEl.hidden=false; }
+  }
+}
+function harmonyToPay(){
+  if(!lastHarmony){ showScreen("input"); return; }
+  fillPayScreen();
+  showScreen("pay");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
 function animateBars(){
   var bars=document.querySelectorAll(".bar > i[data-w]");
   for(var i=0;i<bars.length;i++){
@@ -4189,6 +5398,7 @@ function animateBars(){
 }
 
 function copySummary(){
+  if(lastView==="harmony" && lastHarmony) { copyText(harmonySummaryText(lastHarmony), function(){ toast("궁합 요약을 복사했어요"); }); return; }
   if(!lastCtx) return;
   var text=summaryText(lastCtx);
   function done(){ toast("결과 요약을 복사했어요"); }
@@ -4218,10 +5428,10 @@ function init(){
   $("name").addEventListener("keydown", function(e){
     if(e.key==="Enter"){ e.preventDefault(); $("inp-year").focus(); }
   });
-  document.querySelectorAll(".seg-btn").forEach(function(b){
+  document.querySelectorAll("#form .seg-btn[data-gender]").forEach(function(b){
     b.addEventListener("click", function(){
       state.gender=b.getAttribute("data-gender");
-      document.querySelectorAll(".seg-btn").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+      document.querySelectorAll("#form .seg-btn[data-gender]").forEach(function(x){ x.setAttribute("aria-pressed", String(x===b)); });
     });
   });
   $("sel-hour").addEventListener("change", function(){ state.hour=(this.value==="unknown")?null:parseInt(this.value,10); });
@@ -4229,8 +5439,121 @@ function init(){
   $("form").addEventListener("submit", function(e){ e.preventDefault(); run(); });
 
   $("btn-calc").addEventListener("click", run);
+
+  /* ── 상품 선택 · 궁합 ─────────────────────── */
+  document.querySelectorAll(".prod-card").forEach(function(c){
+    c.addEventListener("click", function(){
+      setProduct(c.getAttribute("data-product"));
+      try{ c.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){}
+    });
+  });
+  document.querySelectorAll(".htype-btn").forEach(function(b){
+    b.addEventListener("click", function(){ setHarmonyType(b.getAttribute("data-htype")); });
+  });
+  if($("btn-harmony-add")) $("btn-harmony-add").addEventListener("click", harmonyAddPerson);
+  if($("btn-harmony-calc")) $("btn-harmony-calc").addEventListener("click", runHarmony);
+  if($("harmony-form")) $("harmony-form").addEventListener("submit", function(e){ e.preventDefault(); runHarmony(); });
+  var hpc=$("harmony-persons");
+  if(hpc){
+    hpc.addEventListener("input", function(e){
+      var t=e.target, id=t.id||"";
+      var m=/^hp-(name|year|month|day)-(\d)$/.exec(id);
+      if(!m) return;
+      var i=parseInt(m[2],10), p=harmony.persons[i];
+      if(!p) return;
+      var v=t.value;
+      if(m[1]!=="name"){
+        v=onlyDigits(v).slice(0, m[1]==="year"?4:2);
+        if(t.value!==v) t.value=v;
+        p[m[1]==="year"?"y":(m[1]==="month"?"m":"d")]=v;
+      } else { p.name=v; }
+      t.classList.remove("invalid");
+      var box=t.closest?t.closest(".field"):null;
+      if(box) box.classList.remove("invalid");
+      var err=$("harmony-error"); if(err){ err.hidden=true; err.textContent=""; }
+    });
+    hpc.addEventListener("change", function(e){
+      var t=e.target, id=t.id||"";
+      var m=/^hp-(hour|rel)-(\d)$/.exec(id);
+      if(!m) return;
+      var p=harmony.persons[parseInt(m[2],10)];
+      if(!p) return;
+      if(m[1]==="hour") p.hour=t.value; else p.rel=t.value;
+    });
+    hpc.addEventListener("click", function(e){
+      var t=e.target;
+      var del=t.getAttribute && t.getAttribute("data-hdel");
+      if(del!==null && del!==undefined && del!==""){ harmonyRemovePerson(parseInt(del,10)); return; }
+      var g=t.getAttribute && t.getAttribute("data-hgender");
+      if(g){
+        var i=parseInt(t.getAttribute("data-hi"),10);
+        if(harmony.persons[i]) harmony.persons[i].gender=g;
+        var btns=hpc.querySelectorAll('[data-hgender][data-hi="'+i+'"]');
+        for(var k=0;k<btns.length;k++) btns[k].setAttribute("aria-pressed", String(btns[k].getAttribute("data-hgender")===g));
+      }
+    });
+  }
+  if($("btn-ht-cta")) $("btn-ht-cta").addEventListener("click", harmonyToPay);
+  if($("btn-ht-back")) $("btn-ht-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
+
+  /* 발급기 상품 · 궁합 */
+  document.querySelectorAll(".aprod-btn").forEach(function(b){
+    b.addEventListener("click", function(){ adminSetProduct(b.getAttribute("data-aprod")); });
+  });
+  document.querySelectorAll(".ahtype-btn").forEach(function(b){
+    b.addEventListener("click", function(){ adminSetHType(b.getAttribute("data-ahtype")); });
+  });
+  var ahbox=$("admin-hpersons");
+  if(ahbox){
+    ahbox.addEventListener("input", function(e){
+      var t=e.target, i=parseInt(t.getAttribute("data-ahi"),10);
+      if(isNaN(i) || !admin.hpersons[i]) return;
+      if(t.getAttribute("data-ahname")) admin.hpersons[i].name=t.value;
+      else if(t.getAttribute("data-ahbirth")){
+        var v=String(t.value).replace(/\D/g,"").slice(0,8);
+        if(t.value!==v) t.value=v;
+        admin.hpersons[i].birth=v;
+      }
+      adminMsg("admin-hissue-msg","");
+    });
+    ahbox.addEventListener("change", function(e){
+      var t=e.target, i=parseInt(t.getAttribute("data-ahi"),10);
+      if(isNaN(i) || !admin.hpersons[i]) return;
+      if(t.getAttribute("data-ahhour")) admin.hpersons[i].hour=t.value;
+      else if(t.getAttribute("data-ahrel")){ admin.hpersons[i].rel=t.value; adminHRender(); }
+      adminMsg("admin-hissue-msg","");
+    });
+    ahbox.addEventListener("click", function(e){
+      var t=e.target;
+      var del=t.getAttribute && t.getAttribute("data-ahdel");
+      if(del!==null && del!==undefined && del!==""){
+        var di=parseInt(del,10);
+        if(di>=2){ admin.hpersons.splice(di,1); adminHRender(); }
+        return;
+      }
+      var g=t.getAttribute && t.getAttribute("data-ahgender");
+      if(g){
+        var i=parseInt(t.getAttribute("data-ahi"),10);
+        if(admin.hpersons[i]) admin.hpersons[i].gender=g;
+        var btns=ahbox.querySelectorAll('[data-ahgender][data-ahi="'+i+'"]');
+        for(var k=0;k<btns.length;k++) btns[k].setAttribute("aria-pressed", String(btns[k].getAttribute("data-ahgender")===g));
+        adminMsg("admin-hissue-msg","");
+      }
+    });
+  }
+  if($("btn-admin-hadd")) $("btn-admin-hadd").addEventListener("click", function(){
+    if(admin.htype!=="family") return;
+    if(admin.hpersons.length>=5){ toast("가족 궁합은 최대 5명까지입니다"); return; }
+    admin.hpersons.push(ahNew(admin.hpersons.length));
+    adminHRender();
+  });
+  if($("btn-admin-hpaste")) $("btn-admin-hpaste").addEventListener("click", adminHPasteApply);
+  if($("btn-admin-hpaste-clear")) $("btn-admin-hpaste-clear").addEventListener("click", function(){
+    var ta=$("admin-hpaste"); if(ta) ta.value="";
+    adminMsg("admin-hissue-msg","");
+    try{ if(ta) ta.focus(); }catch(e){}
+  });
   $("btn-teaser-cta").addEventListener("click", teaserToPay);
-  $("btn-teaser-code").addEventListener("click", openDirect);
   $("btn-teaser-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
   $("btn-copy-acct").addEventListener("click", function(){ copyAccount(PAY.account, this); });
   $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); });
@@ -4238,29 +5561,6 @@ function init(){
   $("btn-copy-kakao").addEventListener("click", function(){ copyAccount(CONTACT.kakao, this, "오픈채팅 링크를 복사했어요. 카카오톡에 붙여넣어 주세요"); });
   applyContactOptions();
   $("btn-pay-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
-
-  /* 전용 열람 코드 입력 (결제 화면) */
-  $("code-input").addEventListener("input", function(){ codeInputSync(this, "code-msg"); });
-  $("code-input").addEventListener("keydown", function(e){
-    if(e.key==="Enter"){ e.preventDefault(); tryOpenWithCode(); }
-  });
-  $("code-input").addEventListener("paste", function(e){ codeInputPaste(e, this, "code-msg"); });
-  $("btn-code-open").addEventListener("click", tryOpenWithCode);
-
-  /* 첫 화면 바로 코드 입력 (이미 코드를 받은 손님) — 12자리 한 칸 */
-  $("btn-direct-open").addEventListener("click", openDirect);
-  $("btn-direct-close").addEventListener("click", closeDirect);
-  $("direct-back").addEventListener("click", closeDirect);
-  $("btn-direct-submit").addEventListener("click", directOpenReport);
-  $("direct-code").addEventListener("input", function(){ codeInputSync(this, "direct-code-msg"); });
-  $("direct-code").addEventListener("keydown", function(e){
-    if(e.key==="Enter"){ e.preventDefault(); directOpenReport(); }
-  });
-  $("direct-code").addEventListener("paste", function(e){ codeInputPaste(e, this, "direct-code-msg"); });
-  document.addEventListener("keydown", function(e){
-    var box=$("direct-modal");
-    if(e.key==="Escape" && box && !box.hidden) closeDirect();
-  });
 
   /* 관리자 발급기 (?admin=1) */
   $("btn-admin-unlock").addEventListener("click", adminUnlock);
@@ -4292,15 +5592,15 @@ function init(){
   $("btn-admin-issue").addEventListener("click", adminIssue);
   $("btn-admin-copy-code").addEventListener("click", function(){
     if(!admin.current) return;
-    copyAccount(formatAccessCode(admin.current.code), this);
+    copyAccount(admin.current.pretty||formatAccessCode(admin.current.code), this);
   });
   $("btn-admin-copy-link").addEventListener("click", function(){
     if(!admin.current) return;
-    copyAccount(codeLink(admin.current.code), this, "전용 리포트 링크를 복사했어요");
+    copyAccount(admin.current.linkFull||codeLink(admin.current.code), this, "전용 리포트 링크를 복사했어요");
   });
   $("btn-admin-copy-msg").addEventListener("click", function(){
     if(!admin.current) return;
-    copyAccount(customerMessage(admin.current.name, admin.current.code), this);
+    copyAccount(admin.current.msg||customerMessage(admin.current.name, admin.current.code), this);
   });
   /* 관리자 · 손님 사주 정보 붙여넣기 — 붙이면 바로 채우고, 버튼으로 다시 채운다 */
   var pasteTA=$("admin-paste");
@@ -4336,21 +5636,16 @@ function init(){
     setTimeout(function(){ focusIfIdle("admin-pin"); },80);
     return;
   }
-  /* ?code=XXXX-XXXX-XXXX — 손님 전용 리포트 링크 */
+  /* ?code=XXXX-XXXX-XXXX (개인 12자리) / 궁합 34자리 — 손님 전용 리포트 링크 */
   var urlCode=codeParamFromURL();
   if(urlCode){
-    var up=parseAccessCode(urlCode);
+    var up=parseAnyCode(urlCode);
     if(up.ok){
-      openCodeReport(up, nameForCode(up));
-      toast("전용 리포트 링크로 열었어요");
+      openAnyReport(up, namesFromURL());
+      toast(up.kind==="harmony"? "전용 궁합 리포트 링크로 열었어요" : "전용 리포트 링크로 열었어요");
     } else {
       showScreen("input");
-      setTimeout(function(){
-        openDirect();
-        var el=$("direct-code");
-        if(el){ el.value=formatAccessCode(urlCode); el.classList.add("invalid"); }
-        setMsg("direct-code-msg", "링크의 코드를 확인하지 못했어요. 받은 코드를 다시 확인해 주세요.");
-      },120);
+      linkError("받은 링크를 확인하지 못했어요. 링크가 잘리지 않았는지 확인하시고, 다시 문자·카톡으로 받은 링크를 눌러 주세요.");
     }
   }
 }
