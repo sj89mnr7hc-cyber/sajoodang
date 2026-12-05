@@ -853,7 +853,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <button type="button" class="btn-inline" id="cta-start">내 사주 무료로 먼저 보기</button>
       <p class="cta-note">생년월일만 입력하면 일주·2027 핵심 운세를 무료로 바로 확인 · 전체 6장은 원할 때만 4,900원</p>
       <p class="hero-price"><s>정가 9,900원</s> <b>오픈 특가 4,900원</b> <em>약 50% 할인</em></p>
-      <p class="cta-note2">연인·부부 궁합 <b>9,900원</b> <s>19,900원</s> · 19금 속궁합 포함 / 가족·형제 <b>6,900원</b> <s>12,900원</s> · 인원 추가 무료(최대 5인)</p>
+      <p class="cta-note2">연인·부부 궁합 <b>9,900원</b> <s>19,900원</s> · 깊은 케미·스킨십 궁합 포함 / 가족·형제 <b>6,900원</b> <s>12,900원</s> · 인원 추가 무료(최대 5인)</p>
     </div>
     <ul class="hero-facts">
       <li>사주 8글자 · 지장간 · 12운성</li>
@@ -899,7 +899,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <button type="button" class="prod-card" data-product="harmony" aria-pressed="false">
           <span class="p-tag">궁합 사주</span>
           <span class="p-price">6,900 · 9,900원</span>
-          <span class="p-desc">가족·형제 2~5인 6,900원(추가 무료) / 연인·부부 2인 9,900원 · 19금 속궁합</span>
+          <span class="p-desc">가족·형제 2~5인 6,900원(추가 무료) / 연인·부부 2인 9,900원 · 깊은 케미·스킨십 궁합</span>
           <span class="p-check">✓</span>
         </button>
       </div>
@@ -3224,7 +3224,7 @@ function comma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 function won(n){ return comma(n)+"원"; }
 
 var HARMONY_PLAN={
-  couple:{price:9900, list:19900, label:"연인·부부 궁합", tag:"프리미엄 · 19금 속궁합"},
+  couple:{price:9900, list:19900, label:"연인·부부 궁합", tag:"프리미엄 · 깊은 케미 궁합"},
   family:{price:6900, list:12900, label:"가족·형제 궁합", tag:"인원 추가 무료"}
 };
 /* 궁합 금액은 종류에 따라 다르다 — 연인·부부 9,900원(정가 19,900원) / 가족·형제 6,900원(정가 12,900원) */
@@ -3232,7 +3232,7 @@ function harmonyInfo(type){
   var k=(type==="family")?"family":"couple";
   return {key:"harmony", name:"궁합 사주", price:HARMONY_PLAN[k].price, list:HARMONY_PLAN[k].list,
     title:"사주당 궁합 리포트",
-    sub:(k==="couple"?"6장 · 속궁합 · 은밀한 취향 · 2027 함께하는 달":"6장 · 조화·소통법 · 2027 함께하는 달")};
+    sub:(k==="couple"?"6장 · 깊은 케미 · 스킨십 궁합 · 2027 함께하는 달":"6장 · 조화·소통법 · 2027 함께하는 달")};
 }
 var PRODUCTS={
   personal:{key:"personal", name:"개인 사주", price:4900, list:9900,
@@ -3348,12 +3348,12 @@ function renderHarmonyPersons(){
   var cta=$("harmony-calc-hint");
   if(cta){
     cta.innerHTML="잘 맞는 점과 부딪히기 쉬운 포인트는 <b>무료</b>로 먼저 보여드립니다. 전체 궁합 리포트 6장은 "
-      +(family?"6,900원":"9,900원 (19금 속궁합 포함)")+"입니다.";
+      +(family?"6,900원":"9,900원 (깊은 케미·스킨십 궁합 포함)")+"입니다.";
   }
   if(hint){
     hint.innerHTML=family
       ? "가족·형제 궁합은 <b>2명에서 시작해 최대 5명</b>까지 볼 수 있습니다. 인원을 늘려도 <b>추가금 없이 6,900원</b>입니다."
-      : "연인·부부 궁합은 <b>두 사람 고정</b>입니다. 일주·오행·신살로 <b>속궁합과 은밀한 취향</b>까지 담아 <b>9,900원</b>입니다.";
+      : "연인·부부 궁합은 <b>두 사람 고정</b>입니다. 일주·오행·신살로 <b>둘만의 깊은 케미와 스킨십 궁합</b>까지 담아 <b>9,900원</b>입니다.";
   }
   syncPricePill();
 }
@@ -3562,7 +3562,7 @@ function harmonyTeaserData(hc){
     {no:"01", t:"각자 기질 · 오행 비교", ln:"일간·십성·강약을 나란히 놓고 보는 표"},
     {no:"02", t:"조화 점수 · 합·충·원진 분석", ln:"1:1 점수 "+hc.pairs.length+"쌍 · 전체 "+hc.overall+"점"},
     {no:"03", t:"부딪히지 않는 소통법 · 역할 분담", ln:"누가 돈·일정·말·기록을 맡으면 되는지"},
-    {no:"04", t:"관계별 조언"+(isCouple?" · 속궁합":""), ln:(isCouple?"말투·거리 + 스킨십·잠자리 텐션·주도권·맞춰가는 법":"연인·부모·자녀·형제에 맞춘 말투와 거리")},
+    {no:"04", t:"관계별 조언"+(isCouple?" · 깊은 케미":""), ln:(isCouple?"말투·거리 + 연애·동거 온도차·스킨십 케미·화해법":"연인·부모·자녀·형제에 맞춘 말투와 거리")},
     {no:"05", t:"2027년 함께하는 달", ln:"좋은 달 "+hc.best.map(function(x){ return x.m+"월"; }).join("·")+" · 조심할 달 "+hc.worst.m+"월"},
     {no:"06", t:"개운 컬러 · 생활 처방", ln:"함께 채우면 좋은 기운과 생활 습관"}
   ];
@@ -3601,7 +3601,7 @@ function fillHarmonyTeaser(hc){
   if(sx){
     if(d.couple){
       sx.hidden=false;
-      sx.innerHTML="연인·부부 궁합 04장에는 <b>속궁합 · 자극 포인트 · 은밀한 취향 · 잠자리 텐션 · 소통법</b>까지 숨기지 않고 담았습니다.";
+      sx.innerHTML="연인·부부 궁합 04장에는 <b>둘만의 깊은 케미 · 애정 온도 · 스킨십 자극 · 소통법</b>까지 숨기지 않고 담았습니다.";
     } else { sx.hidden=true; sx.innerHTML=""; }
   }
 }
@@ -5211,7 +5211,7 @@ function fillPayScreen(){
   if(pn){
     pn.innerHTML=esc(p.title)+"<small id=\"pay-product-sub\">"+
       (isH
-        ? (lastHarmony ? (lastHarmony.type==="family"?"가족·형제 궁합 · ":"연인·부부 궁합 · ")+lastHarmony.persons.length+"명 · 6장"+(lastHarmony.type==="family"?"":" · 19금 속궁합"):"6장 · 조화·소통법·2027 함께하는 달")
+        ? (lastHarmony ? (lastHarmony.type==="family"?"가족·형제 궁합 · ":"연인·부부 궁합 · ")+lastHarmony.persons.length+"명 · 6장"+(lastHarmony.type==="family"?"":" · 깊은 케미·스킨십 궁합"):"6장 · 조화·소통법·2027 함께하는 달")
         : "총 6장 · 명식 · 신살 · 대운 · 2027 신년운세")+"</small>";
   }
   var badge=$("pay-badge"); if(badge) badge.textContent="오픈 특가 · 약 "+productDiscount(p)+"% 할인";
@@ -5233,7 +5233,7 @@ function fillPayScreen(){
       hn.innerHTML="가족 궁합은 인원을 3~5명으로 늘려도 <b>추가금 없이 "+won(p.price)+"</b>입니다. 아기 단독 사주는 보지 않고, 부모·형제와의 조화만 봅니다.";
     } else if(isH && lastHarmony && lastHarmony.type==="couple"){
       hn.hidden=false;
-      hn.innerHTML="연인·부부 궁합은 <b>19금 속궁합 · 은밀한 성적 취향</b>까지 담은 프리미엄 리포트입니다.";
+      hn.innerHTML="연인·부부 궁합은 <b>깊은 케미 · 스킨십 궁합</b>까지 담은 프리미엄 리포트입니다.";
     } else { hn.hidden=true; hn.textContent=""; }
   }
   var rn=$("result-pay-note");
