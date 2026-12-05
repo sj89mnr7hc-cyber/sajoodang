@@ -561,6 +561,17 @@ body.viewing-admin .price-pill{display:none}
   font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--ink);word-break:break-all
 }
 .admin-who{margin:5px 0 0;font-size:12px;color:var(--ink3);line-height:1.6}
+.admin-link{
+  margin:7px 0 0;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#FFFCF6;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:12px;line-height:1.6;color:var(--ink2);word-break:break-all;text-align:left
+}
+.admin-k-2{margin-top:14px}
+.admin-k-2 small{font-size:10px;letter-spacing:0;color:#A79C8C;font-weight:600}
+.admin-code-sm{font-size:20px;letter-spacing:.1em}
+.admin-result .btn-primary{margin-top:13px}
+.admin-copy2{margin-top:6px}
+.admin-copy2 .btn-ghost{border-style:solid}
 #admin-hour{width:100%}
 @media(max-width:420px){ .admin-code{font-size:22px;letter-spacing:.05em} }
 .admin-sep{margin:18px 0 0;padding-top:15px;border-top:1px dashed var(--line-2)}
@@ -834,8 +845,8 @@ body.viewing-teaser .topbar{padding-bottom:4px}
     <!-- 이미 코드를 받은 손님 — 첫 화면 하단 보조 진입점 -->
     <div class="direct-bar is-bottom" id="direct-bar">
       <div class="txt">
-        <b>열람 코드를 받으셨다면</b>
-        <span>결제 단계 없이 코드만 넣으면 리포트가 바로 열립니다.</span>
+        <b>리포트 링크나 코드를 받으셨다면</b>
+        <span>링크가 안 열릴 때는 받은 코드를 넣으면 리포트가 바로 열립니다.</span>
       </div>
       <button type="button" class="btn-direct" id="btn-direct-open">🔑 이미 열람 코드를 받으셨나요? <span class="act">바로 입력하기</span></button>
     </div>
@@ -853,7 +864,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <span class="num">무료 맛보기</span>
         <div class="grow">
           <h2 id="teaser-title">사주 핵심부터 먼저</h2>
-          <p>입력한 생년월일로 실제 계산한 결과입니다. 전체 6장 리포트는 결제 후 전용 열람 코드로 열립니다.</p>
+          <p>입력한 생년월일로 실제 계산한 결과입니다. 전체 6장 리포트는 결제 후 보내드리는 전용 리포트 링크로 바로 열립니다.</p>
         </div>
       </div>
 
@@ -896,7 +907,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       </div>
 
       <button type="button" class="btn-primary tz-cta" id="btn-teaser-cta">🔒 전체 6장 리포트 &amp; 2027 황금달 TOP 2 열기 <span class="tz-cta-price">(오픈특가 4,900원 · <s>정가 9,900원</s>)</span></button>
-      <p class="tz-sub">입금 확인 후 받은 전용 열람 코드로 열립니다 · 오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송</p>
+      <p class="tz-sub">입금 확인 후 보내드리는 전용 리포트 링크로 바로 열립니다 · 오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송</p>
 
       <div class="tz-alt">
         <button type="button" class="btn-ghost" id="btn-teaser-code">🔑 이미 열람 코드를 받으셨나요? 바로 입력하기</button>
@@ -915,7 +926,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <span class="num">STEP 2</span>
         <div class="grow">
           <h2>결제 안내</h2>
-          <p>계좌이체로 4,900원을 보낸 뒤, 입금 확인 후 받은 <b>전용 열람 코드</b>로 리포트를 엽니다.</p>
+          <p>계좌이체로 4,900원을 보낸 뒤, 입금 확인 후 보내드리는 <b>전용 리포트 링크</b>로 바로 엽니다.</p>
         </div>
       </div>
 
@@ -946,7 +957,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 
       <div class="pay-notice" id="pay-notice">
         <span>💬</span>
-        <div>4,900원 송금 후 아래 버튼으로 들어가 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 열람 코드를 바로 보내드립니다.</div>
+        <div>4,900원 송금 후 아래 버튼으로 들어가 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.</div>
       </div>
 
       <button type="button" class="btn-saju" id="btn-copy-saju">
@@ -964,7 +975,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <p class="pay-delay" id="pay-delay">오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송해 드립니다. (그 외 시간은 다음 날 오전 순차 발송)</p>
 
       <div class="pay-code">
-        <div class="pay-code-head">전용 열람 코드 <small>12자리 · 입금 확인 후 받은 코드</small></div>
+        <div class="pay-code-head">받은 코드로 열기 <small>12자리 · 링크가 안 열릴 때</small></div>
         <div class="code-row">
           <input id="code-input" class="code-in code-in-12" type="text" maxlength="32" inputmode="text" autocomplete="off"
                  autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX"
@@ -979,7 +990,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <button type="button" class="btn-ghost" id="btn-pay-back">정보 다시 수정하기</button>
       </div>
     </div>
-    <p class="disclaimer">입금 확인과 전용 열람 코드 발송은 판매자가 직접 합니다.<br>코드는 손님마다 하나씩, 받은 코드 한 줄로 리포트가 열립니다.</p>
+    <p class="disclaimer">입금 확인과 전용 리포트 링크 발송은 판매자가 직접 합니다.<br>링크를 누르면 바로 열리고, 링크가 안 열리면 받은 코드를 넣어도 됩니다.</p>
   </section>
 
   <!-- ───────── 코드 발급기 (관리자 · ?admin=1) ───────── -->
@@ -990,7 +1001,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <span class="num">ADMIN</span>
         <div class="grow">
           <h2>사주당 코드 발급기</h2>
-          <p>손님 정보를 넣으면 그 손님 전용 12자리 열람 코드가 나옵니다.</p>
+          <p>손님 정보를 넣으면 그 손님 전용 리포트 링크와 12자리 코드가 나옵니다.</p>
         </div>
       </div>
 
@@ -1067,15 +1078,18 @@ body.viewing-teaser .topbar{padding-bottom:4px}
             </span>
           </label>
         </div>
-        <button type="button" class="btn-primary" id="btn-admin-issue">전용 열람 코드 발급</button>
+        <button type="button" class="btn-primary" id="btn-admin-issue">전용 리포트 링크 만들기</button>
 
         <div class="admin-result" id="admin-result" hidden>
-          <p class="admin-result-k">전용 열람 코드</p>
-          <p class="admin-code" id="admin-code">······</p>
+          <p class="admin-result-k">전용 리포트 링크</p>
+          <p class="admin-link" id="admin-link">https://····</p>
+          <p class="admin-result-k admin-k-2">전용 열람 코드 <small>링크가 안 열릴 때</small></p>
+          <p class="admin-code admin-code-sm" id="admin-code">······</p>
           <p class="admin-who" id="admin-who"></p>
-          <div class="pay-copy">
-            <button type="button" class="btn-primary" id="btn-admin-copy-code">코드 복사</button>
-            <button type="button" class="btn-ghost" id="btn-admin-copy-msg">손님 안내 문구 복사</button>
+          <button type="button" class="btn-primary" id="btn-admin-copy-msg">📋 손님 안내 + 링크 복사</button>
+          <div class="pay-copy admin-copy2">
+            <button type="button" class="btn-ghost" id="btn-admin-copy-link">링크만 복사</button>
+            <button type="button" class="btn-ghost" id="btn-admin-copy-code">코드 복사</button>
           </div>
         </div>
 
@@ -1103,7 +1117,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
     <div class="pay-note">
       <span>💳</span>
       <div><b>오픈 특가 4,900원 리포트</b> <s>정가 9,900원</s> — 토스뱅크 1000-5592-7046 (예금주 유시은)으로 입금하는 계좌이체 상품입니다.
-      입금 확인 후 보내드린 전용 열람 코드로 열립니다.</div>
+      입금 확인 후 보내드리는 전용 리포트 링크로 바로 열립니다.</div>
     </div>
     <footer>전통 만세력 방식(절기·60갑자·지장간·12운성)으로 계산 · 시간을 모르면 삼주로 봅니다</footer>
   </section>
@@ -1118,13 +1132,13 @@ body.viewing-teaser .topbar{padding-bottom:4px}
     <div class="card-head">
       <span class="num">CODE</span>
       <div class="grow">
-        <h2 id="direct-title">전용 열람 코드로 바로 열기</h2>
+        <h2 id="direct-title">받은 코드로 리포트 열기</h2>
         <p>카톡으로 받은 12자리 코드를 붙여 넣으면 결제 안내를 거치지 않고 리포트가 열립니다.</p>
       </div>
     </div>
 
     <div class="pay-code">
-      <div class="pay-code-head">전용 열람 코드 <small>12자리 · 카톡으로 받은 코드</small></div>
+      <div class="pay-code-head">받은 코드 <small>12자리 · 카톡으로 받은 코드</small></div>
       <div class="code-row">
         <input id="direct-code" class="code-in code-in-12" type="text" maxlength="32" inputmode="text" autocomplete="off"
                autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX"
@@ -3297,12 +3311,26 @@ function siteURL(){
   }catch(e){}
   return live;
 }
+function codeLink(code){
+  return siteURL()+"?code="+formatAccessCode(code);
+}
+/* 주소의 ?code=… — 하이픈·대소문자·URL 인코딩이 섞여도 코드만 남긴다 */
+function codeParamFromURL(){
+  var s="";
+  try{ s=String(location.search||""); }catch(e){ return ""; }
+  var m=/(?:[?&])code=([^&#]*)/i.exec(s);
+  if(!m) return "";
+  var v=m[1];
+  try{ v=decodeURIComponent(v.replace(/\+/g," ")); }catch(e){}
+  return normalizeCodeInput(v);
+}
 function customerMessage(name,code){
   var nm=String(name==null?"":name).trim();
   return (nm||"고객")+" 님, 안녕하세요. 사주당입니다.\n\n"+
     "4,900원 입금 확인했습니다. 감사합니다!\n\n"+
-    "· 전용 열람 코드: "+formatAccessCode(code)+"\n"+
-    "· 사이트: "+siteURL();
+    "· 전용 리포트 링크: "+codeLink(code)+"\n"+
+    "  (링크를 누르면 바로 리포트가 열립니다)\n\n"+
+    "· 링크가 안 열리면 코드 직접 입력: "+formatAccessCode(code);
 }
 
 /* ── 관리자 잠금 · 발급기 ─────────────────── */
@@ -3814,7 +3842,7 @@ function tryOpenWithCode(){
   try{
     codeMsg("");
     openCodeReport(p, nameForCode(p));
-    toast("전용 열람 코드 확인 · 리포트를 열었어요");
+    toast("코드 확인 · 리포트를 열었어요");
   }catch(err){
     console.error(err);
     codeMsg("리포트를 만드는 중 문제가 생겼습니다: "+err.message);
@@ -3893,7 +3921,7 @@ function directOpenReport(){
   try{
     openCodeReport(p, nameForCode(p));
     closeDirect();
-    toast("전용 열람 코드 확인 · 리포트를 열었어요");
+    toast("코드 확인 · 리포트를 열었어요");
   }catch(err){
     console.error(err);
     setMsg("direct-code-msg","리포트를 만드는 중 문제가 생겼습니다: "+err.message);
@@ -3987,6 +4015,7 @@ function adminIssue(){
   $("admin-name").value=nm;
   $("admin-birth").value=String(bd.y)+pad2(bd.m)+pad2(bd.d);
   $("admin-code").textContent=formatAccessCode(code);
+  if($("admin-link")) $("admin-link").textContent=codeLink(code);
   var who=adminWhoText(admin.current);
   $("admin-who").textContent=who;
   $("admin-result").hidden=false;
@@ -3996,7 +4025,7 @@ function adminIssue(){
   admin.history.unshift({key:key,who:who,code:formatAccessCode(code)});
   if(admin.history.length>10) admin.history.length=10;
   renderAdminHistory();
-  toast("전용 열람 코드를 발급했어요");
+  toast("전용 리포트 링크를 만들었어요");
 }
 function adminTest(){
   var cur=admin.current;
@@ -4265,6 +4294,10 @@ function init(){
     if(!admin.current) return;
     copyAccount(formatAccessCode(admin.current.code), this);
   });
+  $("btn-admin-copy-link").addEventListener("click", function(){
+    if(!admin.current) return;
+    copyAccount(codeLink(admin.current.code), this, "전용 리포트 링크를 복사했어요");
+  });
   $("btn-admin-copy-msg").addEventListener("click", function(){
     if(!admin.current) return;
     copyAccount(customerMessage(admin.current.name, admin.current.code), this);
@@ -4297,9 +4330,28 @@ function init(){
     setTimeout(function(){ $("name").focus(); },400);
   });
 
-  if(/[?&]admin=1(?:[&#]|$)/.test(location.search)){
+  var qs=(function(){ try{ return String(location.search||""); }catch(e){ return ""; } })();
+  if(/[?&]admin=1(?:[&#]|$)/.test(qs)){
     showScreen("admin");
     setTimeout(function(){ focusIfIdle("admin-pin"); },80);
+    return;
+  }
+  /* ?code=XXXX-XXXX-XXXX — 손님 전용 리포트 링크 */
+  var urlCode=codeParamFromURL();
+  if(urlCode){
+    var up=parseAccessCode(urlCode);
+    if(up.ok){
+      openCodeReport(up, nameForCode(up));
+      toast("전용 리포트 링크로 열었어요");
+    } else {
+      showScreen("input");
+      setTimeout(function(){
+        openDirect();
+        var el=$("direct-code");
+        if(el){ el.value=formatAccessCode(urlCode); el.classList.add("invalid"); }
+        setMsg("direct-code-msg", "링크의 코드를 확인하지 못했어요. 받은 코드를 다시 확인해 주세요.");
+      },120);
+    }
   }
 }
 
