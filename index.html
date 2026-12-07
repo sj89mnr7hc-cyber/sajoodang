@@ -720,6 +720,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 .prod-head p{margin:4px 0 0;font-size:11.5px;color:var(--ink3)}
 .prod-grid{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:520px){ .prod-grid{grid-template-columns:1fr 1fr} }
+@media(min-width:720px){ .prod-grid{grid-template-columns:repeat(3,1fr)} }
 .prod-card{
   position:relative;text-align:left;border:1px solid var(--line);border-radius:18px;background:#FFFCF7;
   padding:15px 40px 14px 15px;cursor:pointer;transition:.18s;font-family:var(--sans);color:var(--ink);
@@ -846,7 +847,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <button type="button" class="btn-inline" id="cta-start">내 사주 무료로 먼저 보기</button>
       <p class="cta-note">생년월일만 입력하면 일주·2027 핵심 운세를 무료로 바로 확인 · 전체 6장은 원할 때만 4,900원</p>
       <p class="hero-price"><s>정가 9,900원</s> <b>오픈 특가 4,900원</b> <em>약 50% 할인</em></p>
-      <p class="cta-note2">연인·부부 궁합 <b>9,900원</b> <s>19,900원</s> · 깊은 애정 케미 포함 / 가족·형제 <b>6,900원</b> <s>12,900원</s> · 인원 추가 무료(최대 5인)</p>
+      <p class="cta-note2">연인궁합 <b>9,900원</b> <s>19,900원</s> · 깊은 애정 케미 포함 / 가족궁합 <b>6,900원</b> <s>12,900원</s> · 최대 5인·인원 추가요금 없음</p>
     </div>
     <ul class="hero-facts">
       <li>사주 8글자 · 지장간 · 12운성</li>
@@ -890,9 +891,15 @@ body.viewing-teaser .topbar{padding-bottom:4px}
           <span class="p-check">✓</span>
         </button>
         <button type="button" class="prod-card" data-product="harmony" aria-pressed="false">
-          <span class="p-tag">궁합 사주</span>
-          <span class="p-price">6,900 · 9,900원</span>
-          <span class="p-desc">가족·형제 2~5인 6,900원(추가 무료) / 연인·부부 2인 9,900원 · 깊은 애정 케미</span>
+          <span class="p-tag">연인궁합</span>
+          <span class="p-price"><s>19,900원</s>9,900원</span>
+          <span class="p-desc">2인 고정 · 깊은 애정 케미 포함 6장</span>
+          <span class="p-check">✓</span>
+        </button>
+        <button type="button" class="prod-card" data-product="family" aria-pressed="false">
+          <span class="p-tag">가족궁합</span>
+          <span class="p-price"><s>12,900원</s>6,900원</span>
+          <span class="p-desc">최대 5인 · 인원 추가요금 없음 · 6장</span>
           <span class="p-check">✓</span>
         </button>
       </div>
@@ -992,8 +999,8 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <div class="field" id="field-htype">
           <span class="label">궁합 종류</span>
           <div class="seg" role="group" aria-label="궁합 종류">
-            <button type="button" class="seg-btn htype-btn" data-htype="couple" aria-pressed="true">연인·부부 (2인)</button>
-            <button type="button" class="seg-btn htype-btn" data-htype="family" aria-pressed="false">가족·형제 (2~5인)</button>
+            <button type="button" class="seg-btn htype-btn" data-htype="couple" aria-pressed="true">연인궁합 (2인)</button>
+            <button type="button" class="seg-btn htype-btn" data-htype="family" aria-pressed="false">가족궁합 (2~5인)</button>
           </div>
           <p class="hint" id="htype-hint">연인·부부 궁합은 <b>두 사람 고정</b>입니다. 두 분의 일주·오행이 어떻게 맞물리는지 봐 드립니다.</p>
         </div>
@@ -3242,13 +3249,19 @@ function productInfo(){
 function productDiscount(p){ return Math.floor((1-(p.price/p.list))*100); }
 
 /* 첫 화면 상품 선택 — 금액·입력 칸·결제 안내가 같이 바뀐다 */
-function setProduct(key, opts){
-  product=(key==="harmony")?"harmony":"personal";
-  var p=productInfo();
+function syncProductCards(){
+  var active=(product==="harmony")?((typeof harmony!=="undefined" && harmony && harmony.type==="family")?"family":"harmony"):"personal";
   var cards=document.querySelectorAll(".prod-card");
   for(var i=0;i<cards.length;i++){
-    cards[i].setAttribute("aria-pressed", String(cards[i].getAttribute("data-product")===product));
+    cards[i].setAttribute("aria-pressed", String(cards[i].getAttribute("data-product")===active));
   }
+}
+function setProduct(key, opts){
+  var want=(key==="family")?"family":((key==="harmony"||key==="couple")?"couple":null);
+  product=want?"harmony":"personal";
+  if(want && harmony.type!==want) setHarmonyType(want);
+  var p=productInfo();
+  syncProductCards();
   var was=$("pill-was"), now=$("pill-now");
   if(was) was.textContent=won(p.list);
   if(now) now.textContent="오픈 특가 "+won(p.price);
@@ -5003,8 +5016,7 @@ function openReport(){
   if(!lastCtx){ showScreen("input"); return; }
   product="personal";
   lastHarmony=null;
-  var cards=document.querySelectorAll(".prod-card");
-  for(var i=0;i<cards.length;i++) cards[i].setAttribute("aria-pressed", String(cards[i].getAttribute("data-product")==="personal"));
+  syncProductCards();
   var was=$("pill-was"), now=$("pill-now");
   if(was) was.textContent=won(PRODUCTS.personal.list);
   if(now) now.textContent="오픈 특가 "+won(PRODUCTS.personal.price);
@@ -5032,8 +5044,8 @@ function openHarmonyByCode(cp, names){
   lastHarmony=hc;
   lastCtx=hc.ctxs[0];
   product="harmony";
-  var cards=document.querySelectorAll(".prod-card");
-  for(var i=0;i<cards.length;i++) cards[i].setAttribute("aria-pressed", String(cards[i].getAttribute("data-product")==="harmony"));
+  if(typeof harmony!=="undefined" && harmony) harmony.type=(cp.type==="family")?"family":"couple";
+  syncProductCards();
   syncPricePill();
   $("result-body").innerHTML=renderHarmonyReport(hc);
   setResultNote("harmony", hc.type);
