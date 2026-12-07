@@ -478,23 +478,16 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
 .pay-actions{margin-top:14px;display:grid;gap:8px}
 .pay-actions .btn-ghost{border-style:solid;background:#FFFCF6}
 
-/* ── 입금 확인 안내 · 카카오톡 ────────────── */
+/* ── 입금 확인 안내 · 당근 채팅 ────────────── */
 .pay-notice{
   display:flex;gap:9px;align-items:flex-start;margin-top:13px;padding:12px 13px;border-radius:13px;
   background:#FBF1E2;border:1px solid var(--line-2);font-size:12.5px;line-height:1.72;color:var(--ink2)
 }
 .pay-notice b{color:var(--gold)}
-.btn-kakao{
-  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;padding:15px 12px;
-  border-radius:13px;background:#FEE500;color:#32231B;font-size:15px;font-weight:800;letter-spacing:-0.01em;
-  text-align:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)
-}
-.btn-kakao:active{transform:translateY(1px)}
-.btn-kakao .ico{font-size:16px;line-height:1;margin-top:-1px}
 .btn-daangn{
-  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:8px;padding:15px 12px;
-  border-radius:13px;background:#FF6F0F;color:#fff;font-size:15px;font-weight:800;letter-spacing:-0.01em;
-  text-align:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:16px 12px;
+  border-radius:13px;background:#FF6F0F;color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-0.01em;
+  text-align:center;box-shadow:0 6px 16px -6px rgba(255,111,15,.55), inset 0 0 0 1px rgba(0,0,0,.04)
 }
 .btn-daangn:active{transform:translateY(1px)}
 .btn-daangn .ico{font-size:16px;line-height:1;margin-top:-1px}
@@ -1171,12 +1164,12 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 
       <div class="pay-guide" id="pay-guide">
         <b id="pay-guide-amt">4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">홍길동</span>로 맞춰 주세요.
-        <span class="pay-alias">다르게 입금하셨다면 오픈채팅으로 알려주시면 바로 확인해 드립니다.</span>
+        <span class="pay-alias">다르게 입금하셨다면 당근 채팅으로 알려주시면 바로 확인해 드립니다.</span>
       </div>
 
       <div class="pay-notice" id="pay-notice">
         <span>💬</span>
-        <div id="pay-notice-text">4,900원 송금 후 아래 버튼으로 들어가 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.</div>
+        <div id="pay-notice-text">4,900원 송금 후 아래 <b>🥕 당근 채팅으로 보내기</b> 버튼을 눌러 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.</div>
       </div>
       <p class="hint" id="pay-hnote" hidden></p>
 
@@ -1184,14 +1177,11 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         <span class="ico">📋</span>내 사주 정보 복사하기
       </button>
 
-      <a class="btn-kakao" id="btn-kakao" href="https://open.kakao.com/o/s0vagvZi" target="_blank" rel="noopener">
-        <span class="ico">💬</span>카카오톡 오픈채팅으로 보내기
-      </a>
-      <!-- 당근 채팅: 비즈프로필이 승인되면 CONTACT.daangn 에 프로필 주소를 넣으면 이 버튼이 나타난다 -->
-      <a class="btn-daangn" id="btn-daangn" href="#" target="_blank" rel="noopener" hidden>
+      <!-- 입금 확인은 당근 채팅으로만 받는다 (CONTACT.daangn) -->
+      <a class="btn-daangn" id="btn-daangn" href="https://www.daangn.com/kr/local-profile/20268808/" target="_blank" rel="noopener">
         <span class="ico">🥕</span>당근 채팅으로 보내기
       </a>
-      <button type="button" class="pay-linkcopy" id="btn-copy-kakao">링크가 안 열리면 · 오픈채팅 링크 복사하기</button>
+      <button type="button" class="pay-linkcopy" id="btn-copy-daangn">링크가 안 열리면 · 당근 채팅 주소 복사하기</button>
       <p class="pay-delay" id="pay-delay">오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송해 드립니다. (그 외 시간은 다음 날 오전 순차 발송)</p>
 
       <div class="pay-actions">
@@ -1235,11 +1225,11 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         </div>
 
         <div id="admin-personal-fields">
-        <!-- 손님이 카톡으로 보낸 사주 정보를 통째로 붙여넣으면 아래 칸을 대신 채운다 -->
+        <!-- 손님이 당근 채팅으로 보낸 사주 정보를 통째로 붙여넣으면 아래 칸을 대신 채운다 -->
         <div class="field admin-paste" id="admin-paste-wrap">
-          <label for="admin-paste">📋 손님 사주 정보 붙여넣기 <span class="opt">카톡에 온 그대로</span></label>
+          <label for="admin-paste">📋 손님 사주 정보 붙여넣기 <span class="opt">당근 채팅에 온 그대로</span></label>
           <textarea id="admin-paste" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"
-                    placeholder="카톡으로 받은 사주 정보를 그대로 붙여넣으세요.&#10;예) 홍길동 / 여 / 1995-03-12 / 오후 2시 30분"></textarea>
+                    placeholder="당근 채팅으로 받은 사주 정보를 그대로 붙여넣으세요.&#10;예) 홍길동 / 여 / 1995-03-12 / 오후 2시 30분"></textarea>
           <div class="paste-acts">
             <button type="button" class="btn-primary" id="btn-admin-paste">자동으로 채우기</button>
             <button type="button" class="btn-ghost" id="btn-admin-paste-clear">지우기</button>
@@ -1311,7 +1301,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
           <div class="field admin-paste" id="admin-hpaste-wrap">
             <label for="admin-hpaste">📋 손님 궁합 정보 붙여넣기 <span class="opt">사람별로 줄을 나눠 보낸 경우</span></label>
             <textarea id="admin-hpaste" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off"
-                      placeholder="카톡으로 받은 궁합 정보를 그대로 붙여넣으세요.&#10;1. 지은 / 여 / 1995-03-12 / 오후 2시&#10;2. 도윤 / 남 / 1993-08-02 / 오전 7시&#10;3. 하준 / 남 / 2021-05-30 / 시간 모름"></textarea>
+                      placeholder="당근 채팅으로 받은 궁합 정보를 그대로 붙여넣으세요.&#10;1. 지은 / 여 / 1995-03-12 / 오후 2시&#10;2. 도윤 / 남 / 1993-08-02 / 오전 7시&#10;3. 하준 / 남 / 2021-05-30 / 시간 모름"></textarea>
             <div class="paste-acts">
               <button type="button" class="btn-primary" id="btn-admin-hpaste">자동으로 채우기</button>
               <button type="button" class="btn-ghost" id="btn-admin-hpaste-clear">지우기</button>
@@ -1373,6 +1363,7 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button type="button" class="admin-fab" id="admin-fab" hidden>발급기</button>
 
+<script src="couple-detail.js?v=1" id="couple-detail-script" defer></script>
 <script>
 "use strict";
 /* ════════════════════════════════════════════════════════════════
@@ -3877,8 +3868,8 @@ function hmFamilyHTML(hc){
   }
   if(targetPair){
     var nA=hmName(hc,targetPair.i), nB=hmName(hc,targetPair.j);
-    var reason=targetPair.chungs.length?'서로 부딪히는 기운(충)이 있어 말투가 세지면 바로 자존심 싸움으로 번지기 쉽습니다.'
-      :(targetPair.wonjins.length?'원진 기운이 걸려 큰 싸움보다 사소한 비교·서운함이 안으로 쌓이기 쉽습니다.'
+    var reason=targetPair.kinds.indexOf("충")>=0?'서로 부딪히는 기운(충)이 있어 말투가 세지면 바로 자존심 싸움으로 번지기 쉽습니다.'
+      :(targetPair.kinds.indexOf("원진")>=0?'원진 기운이 걸려 큰 싸움보다 사소한 비교·서운함이 안으로 쌓이기 쉽습니다.'
       :'크게 모난 충돌은 없지만, 한쪽이 먼저 양보하면 속으로만 억울해질 수 있습니다.');
     h+='<p><strong>'+esc(nA)+' · '+esc(nB)+'</strong>('+targetPair.score+'점) 사이는 '+reason+' 한 사람 편을 들거나 둘을 나란히 비교하는 말만 피해도 다툼이 절반으로 줄어듭니다.</p>';
   }
@@ -4170,21 +4161,18 @@ var PAY={
   holder:"유시은"
 };
 
-/* 손님이 입금자명·사주 정보를 보낼 곳 — 당근은 비즈프로필 주소가 생기면 채운다 */
+/* 손님이 입금자명·사주 정보를 보낼 곳 — 당근 채팅 단일 */
 var CONTACT={
-  kakao:"https://open.kakao.com/o/s0vagvZi",
   daangn:"https://www.daangn.com/kr/local-profile/20268808/"
 };
 
-var COPY_LABELS={"btn-copy-acct":"계좌번호 복사","btn-copy-acct-raw":"숫자만 복사","btn-copy-saju":"📋 내 사주 정보 복사하기","btn-copy-kakao":"링크가 안 열리면 · 오픈채팅 링크 복사하기"};
+var COPY_LABELS={"btn-copy-acct":"계좌번호 복사","btn-copy-acct-raw":"숫자만 복사","btn-copy-saju":"📋 내 사주 정보 복사하기","btn-copy-daangn":"링크가 안 열리면 · 당근 채팅 주소 복사하기"};
 
 function applyContactOptions(){
-  var k=$("btn-kakao"); if(k) k.href=CONTACT.kakao;
   var d=$("btn-daangn");
-  if(d){
-    if(CONTACT.daangn){ d.href=CONTACT.daangn; d.hidden=false; }
-    else { d.hidden=true; }
-  }
+  if(!d) return;
+  if(CONTACT.daangn){ d.href=CONTACT.daangn; d.hidden=false; }
+  else { d.hidden=true; }
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -4898,7 +4886,7 @@ function fillPayScreen(){
   var ga=$("pay-guide-amt"); if(ga) ga.textContent=won(p.price);
   var nt=$("pay-notice-text");
   if(nt){
-    nt.innerHTML=won(p.price)+" 송금 후 아래 버튼으로 들어가 "+
+    nt.innerHTML=won(p.price)+" 송금 후 아래 <b>🥕 당근 채팅으로 보내기</b> 버튼을 눌러 "+
       (isH
         ? "<b>이름(입금자명) · 궁합 종류 · 두 사람(가족은 전원)의 성별·생년월일·태어난 시간</b>을 보내주시면 전용 궁합 리포트 링크를 바로 보내드립니다."
         : "<b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.");
@@ -4947,7 +4935,7 @@ function copyText(text, done){
   } else { fallback(); }
 }
 
-/* 오픈채팅에 붙여넣을 사주 정보 — STEP 1에 입력한 최신 값 그대로 */
+/* 당근 채팅에 붙여넣을 사주 정보 — STEP 1에 입력한 최신 값 그대로 */
 function hourLabelForCopy(){
   if(state.hour===null || state.hour===undefined) return "시간 모름";
   var sel=$("sel-hour");
@@ -5178,7 +5166,7 @@ function tryOpenWithCode(){
 }
 
 /* ════════════════════════════════════════════════════════════════
-   첫 화면 바로 열기 — 이미 카톡으로 12자리 코드를 받은 손님은
+   첫 화면 바로 열기 — 이미 전용 리포트 링크를 받은 손님은
    결제 안내도, 이름·생년월일 입력도 없이 코드 한 줄로 리포트를 연다.
    같은 브라우저에 그 사람 이름이 남아 있으면 제목에만 쓴다.
    ════════════════════════════════════════════════════════════════ */
@@ -5851,7 +5839,7 @@ function init(){
   $("btn-copy-acct").addEventListener("click", function(){ copyAccount(PAY.account, this); });
   $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); });
   $("btn-copy-saju").addEventListener("click", function(){ copyAccount(sajuInfoText(), this, "사주 정보를 복사했어요"); });
-  $("btn-copy-kakao").addEventListener("click", function(){ copyAccount(CONTACT.kakao, this, "오픈채팅 링크를 복사했어요. 카카오톡에 붙여넣어 주세요"); });
+  $("btn-copy-daangn").addEventListener("click", function(){ copyAccount(CONTACT.daangn, this, "당근 채팅 주소를 복사했어요. 당근 채팅에 붙여넣어 주세요"); });
   applyContactOptions();
   $("btn-pay-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
 
@@ -5938,7 +5926,7 @@ function init(){
       toast(up.kind==="harmony"? "전용 궁합 리포트 링크로 열었어요" : "전용 리포트 링크로 열었어요");
     } else {
       showScreen("input");
-      linkError("받은 링크를 확인하지 못했어요. 링크가 잘리지 않았는지 확인하시고, 다시 문자·카톡으로 받은 링크를 눌러 주세요.");
+      linkError("받은 링크를 확인하지 못했어요. 링크가 잘리지 않았는지 확인하시고, 다시 문자·당근 채팅으로 받은 링크를 눌러 주세요.");
     }
   }
 }
