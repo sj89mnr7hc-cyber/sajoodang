@@ -508,12 +508,12 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
 .btn-kakao[hidden]{display:none}
 .pay-contact-note{margin:9px 2px 0;text-align:center;font-size:11.5px;line-height:1.6;color:#9C9285}
 .pay-linkcopy{
-  display:block;width:100%;margin-top:8px;padding:11px 10px;border:1px dashed var(--line-2);border-radius:12px;
-  background:#FFFCF6;color:#8A6034;cursor:pointer;font-family:var(--sans);font-size:12.5px;font-weight:700;
-  letter-spacing:-0.01em;line-height:1.45;transition:.18s
+  display:inline-block;margin-top:8px;padding:3px 0;border:0;background:none;color:#8A6034;cursor:pointer;
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:-0.01em;line-height:1.5;
+  text-align:left;text-decoration:underline;text-underline-offset:3px;transition:opacity .18s
 }
-.pay-linkcopy:active{transform:translateY(1px)}
-.pay-linkcopy.copied{background:linear-gradient(180deg,#3C6C4C,#2A5138);color:#FFF6E6;border-color:#2A5138;border-style:solid}
+.pay-linkcopy:active{opacity:.55}
+.pay-linkcopy.copied{background:none;border:0;color:#3C6C4C;text-decoration:none}
 .btn-saju{
   display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:11px;padding:13px 12px;
   border:1px solid var(--line-2);border-radius:13px;background:#FFFCF6;color:var(--gold);cursor:pointer;
@@ -526,6 +526,47 @@ footer{margin-top:26px;text-align:center;font-size:10.5px;color:#B3A897;line-hei
   margin:9px 2px 0;padding:9px 11px;border-radius:11px;background:#FFF7E2;border:1px dashed var(--line-2);
   font-size:11.5px;line-height:1.6;font-weight:600;color:#8A6034;text-align:center
 }
+
+/* ── 결제 3단계 · 안심 안내 ───────────────── */
+.pay-assure{
+  display:flex;gap:10px;align-items:flex-start;margin:0 0 13px;padding:12px 13px;border-radius:14px;
+  background:linear-gradient(120deg,#EDF5EE,#F8FBF6);border:1px solid rgba(60,108,76,.26)
+}
+.pay-assure .pa-ico{
+  flex:0 0 auto;width:23px;height:23px;margin-top:1px;border-radius:50%;display:grid;place-items:center;
+  background:#3C6C4C;color:#F4FBEF;font-size:11.5px;line-height:1;font-weight:700
+}
+.pay-assure b{display:block;font-size:12.5px;font-weight:800;color:#2A5138;line-height:1.55;letter-spacing:-0.01em}
+.pay-assure span{display:block;margin-top:3px;font-size:11.5px;color:#4C6B56;line-height:1.62}
+.pay-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.pay-step{
+  padding:13px 13px 14px;border-radius:16px;border:1px solid var(--line);background:#FFFDF8;
+  transition:border-color .2s,box-shadow .2s
+}
+.pay-step.is-next{border-color:rgba(154,107,59,.44);box-shadow:0 10px 24px -20px rgba(154,107,59,.9)}
+.ps-head{display:flex;gap:9px;align-items:flex-start;margin-bottom:10px}
+.ps-n{
+  flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:var(--gold);color:#FFF8EA;
+  font-family:var(--serif);font-size:13px;font-weight:700;display:grid;place-items:center;letter-spacing:0;line-height:1
+}
+.ps-t{min-width:0}
+.ps-t b{display:block;font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-0.01em}
+.ps-t span{display:block;margin-top:2px;font-size:11.5px;color:var(--ink3);line-height:1.55}
+.pay-step .pay-account{margin-top:0;border:0;border-radius:0;background:transparent;padding:0}
+.pay-step .pay-row:first-of-type{padding-top:0}
+.pay-step .pay-guide{margin-top:11px}
+.pay-step .pay-notice{margin-top:0}
+.pay-step .btn-daangn{margin-top:9px}
+.pay-mini{
+  display:inline-block;margin-top:7px;padding:3px 0;border:0;background:none;color:#8A6034;cursor:pointer;
+  font-family:var(--sans);font-size:11.5px;font-weight:700;line-height:1.5;text-align:left;
+  text-decoration:underline;text-underline-offset:3px;transition:opacity .18s
+}
+.pay-mini:active{opacity:.55}
+.pay-mini.copied{color:#3C6C4C;text-decoration:none}
+#btn-copy-acct-raw{display:block;margin:9px auto 0;text-align:center}
+.pay-mini-row{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(154,107,59,.18)}
+.pay-mini-row .pay-mini,.pay-mini-row .pay-linkcopy{margin-top:0}
 
 /* ── 전용 열람 코드 ──────────────────────── */
 .pay-code{margin-top:13px;padding:14px 14px 15px;border:1px solid var(--line);border-radius:16px;background:#FFFCF6}
@@ -726,6 +767,48 @@ body.viewing-teaser .topbar{padding-bottom:4px}
 .tz-cta-price s{color:rgba(248,238,221,.48)}
 .tz-sub{margin:9px 2px 0;font-size:11px;color:#9C9285;line-height:1.65;text-align:center}
 .tz-alt{margin-top:12px;display:grid;gap:7px}
+
+/* ── 실제 리포트 샘플 한 컷 (분량·구성·화면 퀄리티) ──────── */
+.tz-cut{margin-top:11px;padding-top:11px;border-top:1px dashed rgba(154,107,59,.22)}
+.tz-spec{
+  display:block;text-align:center;margin:0 0 10px;padding:9px 10px 10px;border-radius:12px;
+  background:linear-gradient(120deg,#FBF1E2,#FDF8F0);border:1px solid rgba(154,107,59,.26)
+}
+.tz-spec b{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+.tz-spec i{font-style:normal;color:#B08A5A;font-size:12px;margin:0 5px}
+.tz-spec-sub{display:block;margin-top:3px;font-size:10.5px;color:#8A7B66;line-height:1.55;letter-spacing:-0.01em}
+.tz-shot{padding:9px 9px 10px;border:1px solid var(--line);border-radius:12px;background:#FFFCF6;overflow:hidden}
+.tz-shot + .tz-shot{margin-top:8px}
+.tz-shot-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.tz-shot-n{
+  flex:0 0 auto;padding:1px 5px;border:1px solid var(--line-2);border-radius:5px;background:#FBF3E6;
+  font-family:var(--serif);font-size:9.5px;font-weight:700;color:var(--gold);letter-spacing:.02em;line-height:1.5
+}
+.tz-shot-h b{
+  min-width:0;font-size:11.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.45;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.tz-shot-h i{flex:0 0 auto;margin-left:auto;font-style:normal;font-size:9.5px;color:#B3A897;white-space:nowrap}
+.tz-shot .mc-grid{margin-top:0;gap:2px}
+.tz-shot .mc-bar{height:52px;border-radius:4px}
+.tz-shot .mc-bar i{border-radius:4px}
+.tz-shot .mc-v{font-size:8.5px;margin-bottom:3px;filter:blur(2.8px);-webkit-filter:blur(2.8px)}
+.tz-shot .mc-m{font-size:8.5px;margin-top:3px}
+.tz-shot .mc-gz{display:none}
+.tz-cap{margin:7px 0 0;font-size:9.5px;color:#B3A897;line-height:1.5;text-align:center;letter-spacing:-0.01em}
+.tz-lead{margin:8px 0 3px;font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.tz-lead:first-of-type{margin-top:0}
+.tz-txt{margin:0;font-size:11px;line-height:1.8;color:var(--ink3);letter-spacing:-0.01em}
+.tz-score{display:flex;align-items:center;gap:9px;margin-top:2px}
+.tz-score b{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.2;color:var(--ink);white-space:nowrap}
+.tz-meter{flex:1;min-width:0;height:7px;border-radius:99px;background:#F0E8DA;overflow:hidden}
+.tz-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#CFAA74,#9A6B3B)}
+.tz-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tz-chips span{
+  font-size:9.5px;font-weight:700;color:var(--gold);background:#FBF2E1;border:1px solid rgba(154,107,59,.2);
+  border-radius:99px;padding:2px 8px;line-height:1.4
+}
+.tz-note{margin:9px 0 0;font-size:9.5px;color:#B3A897;line-height:1.55;text-align:center;letter-spacing:-0.01em}
 
 /* ── 상품 선택 (개인 사주 / 궁합 사주) ─────── */
 .link-error{margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(196,93,62,.26);background:#FDF1EC;color:#A24B32;font-size:12.5px;line-height:1.62;font-weight:600}
@@ -1094,6 +1177,27 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <div class="tz-lockbox" id="teaser-lock">
         <p class="tz-k"><span>3</span>전체 6장 리포트 · 잠금 미리보기<em>🔒</em></p>
         <ul class="tz-locks" id="teaser-lock-list"></ul>
+
+        <!-- 실제 리포트 샘플 한 컷 — 분량·구성·화면 퀄리티 -->
+        <div class="tz-cut" id="teaser-cut">
+          <div class="tz-spec">
+            <b>총 6장</b><i>·</i><b>읽는 시간 약 22분 분량</b>
+            <span class="tz-spec-sub">명식 · 직업·재물 · 애정운 · 2027 월별 그래프 · 신살 개운 — 실제 결제 리포트와 같은 구성</span>
+          </div>
+          <div class="tz-shot" id="teaser-shot-chart">
+            <div class="tz-shot-h"><span class="tz-shot-n">05장</span><b>2027 월별 기운 그래프</b><i>실제 리포트 화면</i></div>
+            <div class="mc-grid" id="teaser-chart"></div>
+            <p class="tz-cap">막대 높이 = 그 달 기운 점수 · 점수 숫자는 결제 후 공개</p>
+          </div>
+          <div class="tz-shot" id="teaser-shot-love">
+            <div class="tz-shot-h"><span class="tz-shot-n">04장</span><b>애정운 · 연애 &amp; 배우자운</b><i>본문 맛보기</i></div>
+            <p class="tz-lead">타고난 연애 스타일</p>
+            <p class="tz-txt tz-blur" id="teaser-love-cut"></p>
+            <p class="tz-lead">2027 인연이 트이는 달</p>
+            <div class="tz-chips tz-blur" id="teaser-love-months"></div>
+          </div>
+          <p class="tz-note">🔒 위 두 컷은 실제 리포트 화면을 그대로 가져와 흐리게 가린 것입니다.</p>
+        </div>
       </div>
 
       <button type="button" class="btn-primary tz-cta" id="btn-teaser-cta">🔒 전체 6장 리포트 &amp; 2027 황금달 TOP 2 열기 <span class="tz-cta-price">(오픈특가 4,900원 · <s>정가 9,900원</s>)</span></button>
@@ -1139,6 +1243,26 @@ body.viewing-teaser .topbar{padding-bottom:4px}
       <div class="tz-lockbox" id="ht-lock">
         <p class="tz-k"><span>4</span>전체 궁합 리포트 6장 · 잠금 미리보기<em>🔒</em></p>
         <ul class="tz-locks" id="ht-lock-list"></ul>
+
+        <!-- 실제 궁합 리포트 샘플 한 컷 -->
+        <div class="tz-cut" id="ht-cut">
+          <div class="tz-spec">
+            <b>총 6장</b><i>·</i><b>읽는 시간 약 24분 분량</b>
+            <span class="tz-spec-sub">각자 기질 · 조화 점수 · 소통법 · 관계별 조언 · 2027 함께하는 달 · 개운 — 실제 결제 리포트와 같은 구성</span>
+          </div>
+          <div class="tz-shot" id="ht-shot-score">
+            <div class="tz-shot-h"><span class="tz-shot-n">02장</span><b>조화 점수 · 합·충 분석</b><i>실제 리포트 화면</i></div>
+            <p class="tz-lead">두 사람 조화 점수</p>
+            <div class="tz-score"><b class="tz-blur" id="ht-score-cut">82점</b><div class="tz-meter"><i id="ht-score-bar" style="width:82%"></i></div></div>
+            <p class="tz-txt tz-blur" id="ht-shape-cut"></p>
+          </div>
+          <div class="tz-shot" id="ht-shot-talk">
+            <div class="tz-shot-h"><span class="tz-shot-n">03장</span><b>부딪히지 않는 소통법</b><i>본문 맛보기</i></div>
+            <p class="tz-lead">이렇게 말하면 통합니다</p>
+            <p class="tz-txt tz-blur" id="ht-talk-cut"></p>
+          </div>
+          <p class="tz-note">🔒 위 두 컷은 실제 리포트 화면을 그대로 가져와 흐리게 가린 것입니다.</p>
+        </div>
         <p class="tz-sx" id="ht-sx" hidden></p>
       </div>
 
@@ -1165,6 +1289,15 @@ body.viewing-teaser .topbar{padding-bottom:4px}
         </div>
       </div>
 
+      <!-- 안심 안내 -->
+      <div class="pay-assure" id="pay-assure">
+        <span class="pa-ico">✓</span>
+        <div>
+          <b>09:00~23:00 입금 확인 즉시 · 평균 10~30분 내 전용 링크 발송</b>
+          <span>입금 전 궁금한 점만 먼저 물어보셔도 됩니다. 당근 채팅·카카오톡 오픈채팅으로 편하게 물어보세요.</span>
+        </div>
+      </div>
+
       <div class="pay-product">
         <div class="nm" id="pay-product-name">사주당 정밀 사주 리포트<small id="pay-product-sub">총 6장 · 명식 · 신살 · 대운 · 월별 흐름</small></div>
         <div class="price-row">
@@ -1173,44 +1306,67 @@ body.viewing-teaser .topbar{padding-bottom:4px}
           <div class="amt" id="pay-price">4,900<span>원</span></div>
         </div>
       </div>
-
-      <div class="pay-account">
-        <div class="pay-row"><span class="pay-k">은행</span><span class="pay-v" id="pay-bank">토스뱅크</span></div>
-        <div class="pay-row"><span class="pay-k">계좌번호</span><span class="pay-v acct" id="pay-acct">1000-5592-7046</span></div>
-        <div class="pay-row"><span class="pay-k">예금주</span><span class="pay-v" id="pay-holder">유시은</span></div>
-        <div class="pay-copy">
-          <button type="button" class="btn-primary" id="btn-copy-acct" data-copy="1000-5592-7046">계좌번호 복사</button>
-          <button type="button" class="btn-ghost" id="btn-copy-acct-raw" data-copy="100055927046">숫자만 복사</button>
-        </div>
-        <p class="pay-help">토스 앱 → 송금 → 계좌번호 붙여넣기로 보내시면 됩니다.</p>
-      </div>
-
-      <div class="pay-guide" id="pay-guide">
-        <b id="pay-guide-amt">4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">홍길동</span>로 맞춰 주세요.
-        <span class="pay-alias">다르게 입금하셨다면 당근 채팅이나 카카오톡 오픈채팅으로 알려주시면 바로 확인해 드립니다.</span>
-      </div>
-
-      <div class="pay-notice" id="pay-notice">
-        <span>💬</span>
-        <div id="pay-notice-text">4,900원 송금 후 아래 <b>🥕 당근 채팅</b> 또는 <b>💬 카카오톡 오픈채팅</b> 버튼을 눌러 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.</div>
-      </div>
       <p class="hint" id="pay-hnote" hidden></p>
 
-      <button type="button" class="btn-saju" id="btn-copy-saju">
-        <span class="ico">📋</span>내 사주 정보 복사하기
-      </button>
+      <!-- ① 송금 → ② 정보 복사 → ③ 전송 : 3단계 -->
+      <ol class="pay-steps">
+        <li class="pay-step is-next" id="pay-step-1">
+          <div class="ps-head">
+            <span class="ps-n">1</span>
+            <div class="ps-t"><b>송금하기</b><span>아래 계좌로 보내면 됩니다. 입금자명은 실명으로 부탁드립니다.</span></div>
+          </div>
+          <div class="pay-account">
+            <div class="pay-row"><span class="pay-k">은행</span><span class="pay-v" id="pay-bank">토스뱅크</span></div>
+            <div class="pay-row"><span class="pay-k">계좌번호</span><span class="pay-v acct" id="pay-acct">1000-5592-7046</span></div>
+            <div class="pay-row"><span class="pay-k">예금주</span><span class="pay-v" id="pay-holder">유시은</span></div>
+            <button type="button" class="btn-primary" id="btn-copy-acct" data-copy="1000-5592-7046">계좌번호 복사</button>
+            <button type="button" class="pay-mini" id="btn-copy-acct-raw" data-copy="100055927046">숫자만 복사</button>
+            <p class="pay-help">토스 앱 → 송금 → 계좌번호 붙여넣기로 보내시면 됩니다.</p>
+          </div>
 
-      <!-- 입금 확인은 당근 채팅 또는 카카오톡 오픈채팅으로 받는다 (CONTACT) -->
-      <a class="btn-daangn" id="btn-daangn" href="https://www.daangn.com/kr/local-profile/20268808/" target="_blank" rel="noopener">
-        <span class="ico">🥕</span>당근 채팅으로 보내기
-      </a>
-      <a class="btn-kakao" id="btn-kakao" href="https://open.kakao.com/o/s0vagvZi" target="_blank" rel="noopener">
-        <span class="ico">💬</span>카카오톡 오픈채팅으로 보내기
-      </a>
-      <p class="pay-contact-note">당근 채팅과 카카오톡 오픈채팅 중 편한 곳으로 보내주시면 됩니다.</p>
-      <button type="button" class="pay-linkcopy" id="btn-copy-daangn">링크가 안 열리면 · 당근 채팅 주소 복사하기</button>
-      <button type="button" class="pay-linkcopy" id="btn-copy-kakao">링크가 안 열리면 · 오픈채팅 링크 복사하기</button>
-      <p class="pay-delay" id="pay-delay">오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송해 드립니다. (그 외 시간은 다음 날 오전 순차 발송)</p>
+          <div class="pay-guide" id="pay-guide">
+            <b id="pay-guide-amt">4,900원</b>을 보낼 때 입금자명을 <span class="name" id="pay-name">홍길동</span>로 맞춰 주세요.
+            <span class="pay-alias">다르게 입금하셨다면 당근 채팅이나 카카오톡 오픈채팅으로 알려주시면 바로 확인해 드립니다.</span>
+          </div>
+        </li>
+
+        <li class="pay-step" id="pay-step-2">
+          <div class="ps-head">
+            <span class="ps-n">2</span>
+            <div class="ps-t"><b>내 사주 정보 복사</b><span>보내실 정보가 한 번에 복사됩니다. 그대로 붙여넣기만 하세요.</span></div>
+          </div>
+          <button type="button" class="btn-saju" id="btn-copy-saju">
+            <span class="ico">📋</span>내 사주 정보 복사하기
+          </button>
+        </li>
+
+        <li class="pay-step" id="pay-step-3">
+          <div class="ps-head">
+            <span class="ps-n">3</span>
+            <div class="ps-t"><b>당근 · 카카오톡으로 전송</b><span>복사한 정보를 붙여넣어 보내주시면 전용 리포트 링크를 보내드립니다.</span></div>
+          </div>
+
+          <div class="pay-notice" id="pay-notice">
+            <span>💬</span>
+            <div id="pay-notice-text">4,900원 송금 후 아래 <b>🥕 당근 채팅</b> 또는 <b>💬 카카오톡 오픈채팅</b> 버튼을 눌러 <b>이름(입금자명) · 성별 · 생년월일 · 태어난 시간</b>을 보내주시면 전용 리포트 링크를 바로 보내드립니다.</div>
+          </div>
+
+          <!-- 입금 확인은 당근 채팅 또는 카카오톡 오픈채팅으로 받는다 (CONTACT) -->
+          <a class="btn-daangn" id="btn-daangn" href="https://www.daangn.com/kr/local-profile/20268808/" target="_blank" rel="noopener">
+            <span class="ico">🥕</span>당근 채팅으로 보내기
+          </a>
+          <a class="btn-kakao" id="btn-kakao" href="https://open.kakao.com/o/s0vagvZi" target="_blank" rel="noopener">
+            <span class="ico">💬</span>카카오톡 오픈채팅으로 보내기
+          </a>
+          <p class="pay-contact-note">당근 채팅과 카카오톡 오픈채팅 중 편한 곳으로 보내주시면 됩니다.</p>
+
+          <div class="pay-mini-row">
+            <button type="button" class="pay-linkcopy" id="btn-copy-daangn">링크가 안 열리면 · 당근 채팅 주소 복사하기</button>
+            <button type="button" class="pay-linkcopy" id="btn-copy-kakao">링크가 안 열리면 · 오픈채팅 링크 복사하기</button>
+          </div>
+          <p class="pay-delay" id="pay-delay">오전 9시~밤 11시 입금 건은 평균 10~30분 내로 발송해 드립니다. (그 외 시간은 다음 날 오전 순차 발송)</p>
+        </li>
+      </ol>
 
       <div class="pay-actions">
         <button type="button" class="btn-ghost" id="btn-pay-back">정보 다시 수정하기</button>
@@ -3779,7 +3935,12 @@ function harmonyTeaserData(hc){
     {no:"05", t:"2027년 함께하는 달", ln:"좋은 달 "+hc.best.map(function(x){ return x.m+"월"; }).join("·")+" · 조심할 달 "+hc.worst.m+"월"},
     {no:"06", t:"개운 컬러 · 생활 처방", ln:"함께 채우면 좋은 기운과 생활 습관"}
   ];
-  return {shape:shape, good:good, bad:bad, locks:locks, score:hc.overall, couple:isCouple};
+  return {shape:shape, good:good, bad:bad, locks:locks, score:hc.overall, couple:isCouple,
+    /* 실제 궁합 리포트 샘플 한 컷용 — 이미 보이는 문장과 겹치지 않게 2·3번째 문장을 쓴다 */
+    scoreSample:hc.overall,
+    shapeSample:(hc.pairs[0] && hc.pairs[0].good && (hc.pairs[0].good[1]||hc.pairs[0].good[0])) || good,
+    talkSample:(hc.pairs[0] && hc.pairs[0].bad && (hc.pairs[0].bad[1]||hc.pairs[0].bad[0])) || bad
+  };
 }
 function fillHarmonyTeaser(hc){
   var d=harmonyTeaserData(hc);
@@ -3803,6 +3964,15 @@ function fillHarmonyTeaser(hc){
     return '<li class="tz-lock"><span class="n">'+x.no+'</span><div><b>'+x.t+'</b>'+
       '<span class="ln tz-blur">'+x.ln+'</span></div><span class="lk">🔒</span></li>';
   }).join(""));
+  /* 실제 궁합 리포트 샘플 한 컷 */
+  var scEl=$("ht-score-cut");
+  if(scEl) scEl.textContent=d.scoreSample+"점";
+  var barEl=$("ht-score-bar");
+  if(barEl) barEl.style.width=Math.max(10,Math.min(100,d.scoreSample))+"%";
+  var shEl=$("ht-shape-cut");
+  if(shEl) shEl.textContent=d.shapeSample;
+  var tkEl=$("ht-talk-cut");
+  if(tkEl) tkEl.textContent=d.talkSample;
   var cta=$("btn-ht-cta");
   if(cta){
     var hp=harmonyInfo(hc.type);
@@ -5144,6 +5314,15 @@ function fillPayScreen(){
     b.textContent=COPY_LABELS[id];
     b.classList.remove("copied");
   });
+  payStepOn(1);
+}
+
+/* 결제 3단계 — 지금 해야 할 단계만 살짝 강조한다 */
+function payStepOn(n){
+  [1,2,3].forEach(function(i){
+    var el=document.getElementById("pay-step-"+i);
+    if(el) el.classList.toggle("is-next", i===n);
+  });
 }
 
 function copyText(text, done){
@@ -5788,8 +5967,23 @@ function teaserData(ctx){
     yearTG:y ? (y.stemTG+" · "+y.branchTG) : "",
     peak:{m:peak.m, gz:peak.gz, score:peak.score},
     low:{m:low1.m, gz:low1.gz, score:low1.score},
+    /* 실제 리포트 샘플 한 컷용 */
+    chart:ms.map(function(x){ return {m:x.m, score:x.score}; }),
+    chartPeak:peak.m, chartLow:low1.m,
+    loveText:LOVE_STYLE[ctx.dayStem]||"",
+    loveMonths:loveTiming(ctx).slice().sort(function(a,b){ return (b.w-a.w)||(a.m-b.m); }).slice(0,3).map(function(x){ return x.m+"월"; }),
     locks:locks
   };
+}
+/* 맛보기 — 05장 월별 그래프 미니어처 (실제 점수 그대로, 숫자만 블러) */
+function tzMiniChart(ms, peakM, lowM){
+  return ms.map(function(x){
+    var h=Math.max(8, Math.round((x.score-18)/82*100));
+    var cls=(x.m===peakM?" peak":"")+(x.m===lowM?" low":"");
+    return '<div class="mc-col'+cls+'"><span class="mc-v">'+x.score+'</span>'+
+           '<div class="mc-bar"><i style="height:'+h+'%"></i></div>'+
+           '<span class="mc-m">'+x.m+'월</span></div>';
+  }).join("");
 }
 function fillTeaser(ctx){
   var d=teaserData(ctx);
@@ -5811,6 +6005,13 @@ function fillTeaser(ctx){
     return '<li class="tz-lock"><span class="n">'+x.no+'</span><div><b>'+x.t+'</b>'+
            '<span class="ln tz-blur">'+x.ln+'</span></div><span class="lk">🔒</span></li>';
   }).join(""));
+  /* 실제 리포트 샘플 한 컷 — 분량·구성·화면 퀄리티 */
+  var chartEl=$("teaser-chart");
+  if(chartEl) chartEl.innerHTML=tzMiniChart(d.chart||[], d.chartPeak, d.chartLow);
+  var loveEl=$("teaser-love-cut");
+  if(loveEl) loveEl.textContent=d.loveText||"";
+  var monthsEl=$("teaser-love-months");
+  if(monthsEl) monthsEl.innerHTML=(d.loveMonths||[]).map(function(m){ return '<span>'+m+'</span>'; }).join("");
 }
 function teaserToPay(){
   if(!lastCtx){ showScreen("input"); return; }
@@ -6063,9 +6264,9 @@ function init(){
   });
   $("btn-teaser-cta").addEventListener("click", teaserToPay);
   $("btn-teaser-back").addEventListener("click", function(){ showScreen("input"); window.scrollTo({top:0,behavior:"smooth"}); });
-  $("btn-copy-acct").addEventListener("click", function(){ copyAccount(PAY.account, this); });
-  $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); });
-  $("btn-copy-saju").addEventListener("click", function(){ copyAccount(sajuInfoText(), this, "사주 정보를 복사했어요"); });
+  $("btn-copy-acct").addEventListener("click", function(){ copyAccount(PAY.account, this); payStepOn(2); });
+  $("btn-copy-acct-raw").addEventListener("click", function(){ copyAccount(PAY.accountRaw, this); payStepOn(2); });
+  $("btn-copy-saju").addEventListener("click", function(){ copyAccount(sajuInfoText(), this, "사주 정보를 복사했어요"); payStepOn(3); });
   $("btn-copy-daangn").addEventListener("click", function(){ copyAccount(CONTACT.daangn, this, "당근 채팅 주소를 복사했어요. 당근 채팅에 붙여넣어 주세요"); });
   $("btn-copy-kakao").addEventListener("click", function(){ copyAccount(CONTACT.kakao, this, "오픈채팅 링크를 복사했어요. 카카오톡에 붙여넣어 주세요"); });
   applyContactOptions();
